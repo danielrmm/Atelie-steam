@@ -8,7 +8,12 @@
 | 0.7.5 | Contrato de operações | schema versionado, operações CRUD, validação e exportação |
 | 0.7.6 | Integração de agente | MCP/API testado em ChatGPT, ou fallback de execução Python documentado; criação e revisão de projeto de ponta a ponta |
 | 0.8 | Fabricação | estoque, kerf, margens, restrição de rotação, sobras e alternativas dimensionais |
-| 0.9 | Documentação | pranchas e montagem a partir do mesmo modelo; auditoria visual |
+| 0.8.1 | Conexões e integridade da revisão | localizar contatos planares; registrar propostas; verificar plano de corte e identidade da revisão; guia didático |
+| 0.8.2 | Conexões no CAD | modelar reforços, fixadores, operações e revisar BOM/plano; validar montagem |
+| 0.8.3 | Documentação de fabricação | fichas individuais, cotas, plano de corte legível e sequência de montagem ilustrada |
+| 0.9 | Caderno consolidado | automatizar todos os produtos; revisão cruzada, visual e de conteúdo |
+| 0.9.1 | Visualização realista fiel | render derivado da geometria; não substituir o CAD por conceito |
+| Posterior a 1.0 | Interação | visualizador manipulável e moldes 1:1 |
 | 1.0 | Consolidação | teste de projetos reais e fluxo conversacional completo |
 
 Não confundir Pages com servidor de CAD. Priorizar operações leves locais no navegador e comparar motores remotos ou WASM antes de contratar infraestrutura. Nenhuma publicação ou licença aprovada neste estágio.

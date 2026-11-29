@@ -17,3 +17,8 @@
 - Contrato de estoque individual e ferramentas, triagem declaratória de processos; alocação retangular guilhotinada em múltiplos retalhos, com material, espessura, margem, kerf, orientação, rotação, sobras e peças não alocadas.
 - Cinco operações novas na CLI, incluindo comparação de alternativas e exportação gráfica do plano; 18 testes específicos incorporados à regressão. Exemplo fictício de estante em quatro larguras.
 - Sem baixa automática do estoque, otimização global, nesting de polígonos ou validação física. Plugin instalado e oficina web 0.4 não atualizados nesta rodada.
+
+## 0.8.1 — Conexões e integridade de entrega
+- Contatos planares por pares de sólidos, registro explícito das soluções candidatas, ferramenta faltante e reforço não modelado.
+- Guia PDF com ilustrações vetoriais didáticas próprias e auditoria de consistência entre revisão, conexões e plano de corte.
+- 13 novos testes locais e 18 testes de fabricação aprovados. Nenhuma alteração de geometria do motor nem integração MCP.

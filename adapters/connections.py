@@ -1,0 +1,75 @@
+"""0.8.1: auditoria de contatos planares e descrição explícita das uniões.
+Não dimensiona fixações, não gera automaticamente reforços nem libera fabricação.
+"""
+import hashlib, json, itertools, math, re
+from pathlib import Path
+
+METHODS={
+ 'glue': {'title':'Colagem direta de topo','tools':['esquadro','grampos'],'materials':['cola PVA para madeira'], 'steps':['Faça montagem a seco e confira o contato entre as superfícies.','Aplique a cola conforme o fabricante; mantenha o esquadro e prense pelo tempo indicado.','Após a cura, inspecione folgas e teste a união em retalho.'], 'limits':'Contato estreito de borda; resistência depende do material e da colagem.'},
+ 'cleat': {'title':'Sarrafo interno colado','tools':['serra','esquadro','grampos'],'materials':['sarrafo de madeira','cola PVA para madeira'], 'steps':['Corte e ajuste o sarrafo; teste a posição sem cola.','Aplique cola nas duas faces de contato com os painéis.','Mantenha o ângulo com esquadro e grampos; aguarde a cura e inspecione.'], 'limits':'Dimensionar e modelar o reforço, conferir acesso e interferências; não presumir resistência.'},
+ 'screw': {'title':'União com parafusos','tools':['furadeira','parafusadeira','esquadro','grampos'],'materials':['parafusos adequados ao material'], 'steps':['Confira material, espessura e comprimento do fixador; nenhuma ponta pode sair.','Marque e faça pré-furos adequados, com limitador de profundidade quando necessário.','Prenda as peças, parafuse com torque moderado e inspecione rachaduras e pontas.'], 'limits':'Não especifica diâmetro, comprimento, espaçamento ou capacidade do parafuso.'},
+ 'angled': {'title':'Encontro inclinado a detalhar','tools':['serra com capacidade angular confirmada','esquadro','grampos'],'materials':['cola PVA para madeira','reforço a definir'], 'steps':['Confira o ângulo e faça amostra em retalho.','Teste a montagem a seco, inclusive acesso para prensagem.','Defina o reforço e o adesivo antes da fabricação.'], 'limits':'Não é solução de fixação definitiva; chanfros, tolerâncias e reforços ainda a definir.'},
+ 'contact_only': {'title':'Contato sem fixação nesta interface','tools':[],'materials':[],'steps':['Confirme como cada peça será sustentada ou fixada em outra interface.'], 'limits':'Não demonstra estabilidade nem dispensa a verificação das demais uniões.'}
+}
+
+def fingerprint(project):
+    return hashlib.sha256(json.dumps(project,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+
+def planar_contacts(project):
+    from project_cli import check
+    shapes=check(project); rows=[]
+    for (p,(a,_)),(q,(b,_)) in itertools.combinations(zip(project['parts'],shapes),2):
+        ab=a.BoundingBox();bb=b.BoundingBox()
+        if any(getattr(ab,axis+'max')<getattr(bb,axis+'min')-1e-6 or getattr(bb,axis+'max')<getattr(ab,axis+'min')-1e-6 for axis in ('x','y','z')):continue
+        patches=[]
+        for f in a.Faces():
+            if f.geomType()!='PLANE':continue
+            n=f.normalAt()
+            for g in b.Faces():
+                if g.geomType()!='PLANE' or n.dot(g.normalAt())>-.99999999 or abs((g.Center()-f.Center()).dot(n))>1e-6:continue
+                ar=sum(face.Area() for face in f.intersect(g).Faces())
+                if ar>1e-5:patches.append(ar)
+        if patches:
+            rows.append({'parts':sorted([p['id'],q['id']]),'area_mm2':round(sum(patches),6),'patches':len(patches)})
+    return sorted(rows,key=lambda x:x['parts'])
+
+def review_connections(project, records=None, available_tools=None):
+    contacts=planar_contacts(project); records=[] if records is None else records; available_tools=[] if available_tools is None else available_tools
+    if not isinstance(records,list) or not isinstance(available_tools,list) or any(not isinstance(x,str) or not x.strip() for x in available_tools):raise ValueError('registros/ferramentas inválidos')
+    known={tuple(c['parts']):c for c in contacts}; declared={}; ids={p['id'] for p in project['parts']}
+    for r in records:
+        if not isinstance(r,dict) or set(r)-{'parts','method','rationale','reinforcements'} or not {'parts','method','rationale'}<=set(r):raise ValueError('registro incompleto ou campo desconhecido')
+        ps=r['parts']; method=r['method']; rationale=r['rationale']; supports=r.get('reinforcements',[])
+        if not isinstance(ps,list) or len(ps)!=2 or any(not isinstance(x,str) for x in ps) or ps[0]==ps[1] or not isinstance(method,str) or method not in METHODS or not isinstance(rationale,str) or not rationale.strip() or len(rationale)>1000:raise ValueError('união inválida')
+        key=tuple(sorted(ps))
+        if key not in known or key in declared:raise ValueError('contato planar inexistente ou duplicado: '+str(key))
+        if not isinstance(supports,list) or any(not isinstance(x,str) or x not in ids or x in key for x in supports) or len(set(supports))!=len(supports) or (supports and method!='cleat'):raise ValueError('reforço inválido')
+        for s in supports:
+            if any(tuple(sorted([s,p])) not in known for p in key):raise ValueError('reforço não toca os dois componentes')
+        declared[key]=dict(method=method,rationale=rationale,reinforcements=supports)
+    rows=[]
+    for c in contacts:
+        r=declared.get(tuple(c['parts'])); row=dict(c)
+        if r is None:row.update(method=None,status='sem decisão',missing_tools=[],limitations=['definir função e conexão'])
+        else:
+            spec=METHODS[r['method']]; missing=sorted(set(spec['tools'])-set(available_tools)); limits=[spec['limits']]
+            if r['method']=='cleat' and not r['reinforcements']:limits.append('sarrafo não modelado; falta incluir no CAD e no plano de corte')
+            row.update(r,status='proposta preliminar',missing_tools=missing,limitations=limits)
+        rows.append(row)
+    touched={p for c in contacts for p in c['parts']}
+    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,contact_count=len(rows),reviewed_count=len(declared),unreviewed_count=len(rows)-len(declared),isolated_parts=sorted(ids-touched),available_tools=available_tools,status='preliminar',limitations=['somente contato planar nominal por área; não identifica juntas com folga, linhas, pontos ou superfícies curvas','contato não significa que a interface precise de fixação','não valida adesão, resistência, montagem ou segurança; propostas não liberam fabricação'])
+
+def audit_delivery(project, cut_plan=None, connection_report=None):
+    from project_cli import check
+    check(project); digest=fingerprint(project); ids={p['id'] for p in project['parts']}; checks={}
+    def current(x):return isinstance(x,dict) and x.get('project_id')==project['project_id'] and x.get('revision')==project['revision'] and x.get('project_sha256')==digest
+    checks['plano_corte_atual']=current(cut_plan)
+    assigned=[]
+    if checks['plano_corte_atual']:
+        assigned=[p['id'] for b in cut_plan.get('boards',[]) for p in b.get('placements',[])]
+    checks['todas_pecas_alocadas']=checks['plano_corte_atual'] and len(assigned)==len(ids) and set(assigned)==ids and not cut_plan.get('unplaced')
+    checks['conexoes_atualizadas']=current(connection_report)
+    expected={tuple(c['parts']) for c in planar_contacts(project)}
+    reviewed=[tuple(c['parts']) for c in connection_report.get('contacts',[]) if c.get('method') in METHODS] if checks['conexoes_atualizadas'] else []
+    checks['contatos_com_decisao']=checks['conexoes_atualizadas'] and set(reviewed)==expected and len(reviewed)==len(expected)
+    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=digest,checks=checks,pending=[k for k,v in checks.items() if not v],status='preliminar',limitations=['confere identidade, revisão e cobertura; não revalida arquivo de corte ou prova execução','fichas, montagem, render, fixadores e segurança exigem revisão própria','não libera fabricação'])

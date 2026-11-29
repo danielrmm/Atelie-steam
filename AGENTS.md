@@ -7,3 +7,9 @@
 - GitHub é fonte canônica do código após migração; Drive pessoal armazena projetos e produtos, sem sincronização automática até validação. Não incluir dados pessoais no repositório público. Não assumir disponibilidade de MCP externo nem licença de terceiros.
 - HTML deve mostrar prévia estática sem JS; exportar PNG independente. Testar em tablet e distinguir Chromium headless de Safari/iPad real.
 - Não criar novo plugin para cada mudança; atualizar o existente apenas quando necessário. O arquivo de manifesto do plugin não é a versão do aplicativo.
+
+## Lições de uso — documentação e fabricação
+- Cada revisão precisa regenerar/verificar o plano de corte e a análise de conexões. Use o hash do projeto e `audit_delivery`; não confundir cobertura de documentos com aprovação.
+- As conexões devem ter IDs de peças, decisão explícita, método, superfícies, acessórios, ferramentas, etapas, desenho didático, riscos e pendências. Reforços e ferragens não modelados devem ser marcados e incluídos no CAD/BOM/plano antes da fabricação.
+- Priorizar instruções para iniciantes, com desenhos originais incorporados ao PDF, quatro representações (realista fiel, técnica, explodida, cotada) e fichas individuais. Não usar imagens ilustrativas como prova CAD. Não presumir equipamentos nem comprar ferramentas sem justificativa.
+- Entregar produtos de consulta em PDF/PNG, links no Drive e arquivos computacionais em pasta separada. Visualizador interativo e moldes 1:1 são posteriores. O caderno deve separar tarefas do adulto e da criança.
