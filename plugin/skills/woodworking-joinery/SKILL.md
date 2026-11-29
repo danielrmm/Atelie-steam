@@ -1,0 +1,10 @@
+---
+name: woodworking-joinery
+description: "Selecione, modele e revise juntas e encaixes de marcenaria, cavilhas e interfaces de fixação, considerando material, ferramentas, geometria, desmontagem e segurança."
+---
+# Tecnologia construtiva de marcenaria
+Leia `../../references/juntas-0.6.md` para aplicações, restrições e roteiro de seleção. Não escolher pela complexidade visual; começar pela função e pela viabilidade com ferramentas existentes. Identificar dimensões de bruto, medidas reais, material, veio, umidade, solicitação, acesso e acabamento. Comparar duas soluções quando houver escolha relevante; identificar motivo de exclusão e dados bloqueantes. Não alegar resistência sem cálculo ou ensaio.
+
+Para juntas retangulares e amostras, `../parametric-cad/scripts/marcenaria.py` implementa topo, rasgo, rebaixo, meia-madeira, cavilhas, espiga passante, dentado, andorinha deslizante e meia-esquadria, mais envelope de parafuso. Exporte STEP e reimporte; valide interferências e volume, e verifique montagem possível. O envelope de parafuso não é furo piloto nem peça de catálogo. Andorinha deslizante não é junta de canto. As folgas e proporções são exemplos, não recomendações de fabricação. Não declarar teste de resistência, trajetória ou processo executado se ausente.
+
+Produza ficha por solução: função, material, ferramentas, peças, geometria, tolerância nominal versus de processo, risco, sequência a seco, inspeção, critérios de aceitação e limitações. Se útil, oferecer corte esquemático interativo diretamente na conversa, sem confundi-lo com geometria CAD validada. Sempre oferecer PNG estático e arquivo técnico quando gerados. Usar `../parametric-cad/scripts/detalhes_caixa.py` para perfis 1:1 em mm do piloto; não equivale a código CNC. Para dados reais, revise medida, ferragem de fabricante, raios de usinagem, sequência de montagem, resistência, estabilidade, adesivo e segurança.

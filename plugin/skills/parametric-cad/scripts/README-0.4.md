@@ -1,0 +1,9 @@
+# Biblioteca 0.4
+
+## Uso
+- `python export_biblioteca.py pasta_saida` (Python, Node, cairosvg) gera a oficina autônoma com PNG estático embutido, galeria, BOM, projeções montada/explodida e corte em PNG/SVG; parâmetros JSON, CSV e SCAD nominal de quatro famílias. A configuração inicial da casinha preserva IDs P01–P08 e balanço uniforme de 15 mm. Não há rede/CDN/conta. Abrir em navegador com JavaScript para interatividade; se o preview bloquear scripts, a imagem estática e BOM continuam no HTML. Se o preview bloquear o HTML ou imagens embutidas, disponibilizar PNG separado.
+- `python export_solid.py parametros.json pasta_saida` (Node, CadQuery) recalcula a geometria com os parâmetros do JSON exportado e gera STEP, CSV, SCAD e verificação. Arquivo STEP não contém histórico paramétrico. O fonte SCAD é uma fotografia geométrica em código, sem controles paramétricos próprios; editar dimensões na oficina e exportar novamente.
+- `python test_biblioteca.py pasta_saida` (Playwright, Chromium, CadQuery opcional) testa HTML com/sem JS, 16 cenários, geometria, corte e reimportação STEP. Navegação file:// foi bloqueada no ambiente; teste via HTML injetado. Não valida Safari/iPad real.
+
+## Limites
+Caixa de painéis com abertura retangular e balanço de teto simétrico; estante e miniatura abertas com prateleiras/pavimentos igualmente espaçados; bandeja sem pega. Não inclui juntas, parafusos, furos, curvas, cálculo de cargas, resistência ou ferramentas CNC. Projeção de faces com ordenação aproximada; explodido visual, não simulação de movimento. Chapa única com distribuição por faixas. Não altera nem elimina a oficina 0.3 ou os geradores anteriores; usar 0.2 para pranchas cotadas da casinha e 0.3 para receita WoodSketch (não validada no motor externo). Todos os protótipos são preliminares.

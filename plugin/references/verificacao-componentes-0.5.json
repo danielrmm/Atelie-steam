@@ -1,0 +1,83 @@
+{
+  "status": "preliminar; ensaio físico e dimensionamento de resistência não realizados",
+  "juntas": {
+    "topo": {
+      "tipo": "topo",
+      "espessura_mm": 18.0,
+      "profundidade_mm": 0,
+      "parede_residual_mm": 18.0,
+      "folga_total_mm": 0,
+      "interferencia_mm3": 0,
+      "volume_removido_mm3": 0.0,
+      "x_insercao": 18.0,
+      "z_insercao": 50.0,
+      "step": {
+        "solidos": 2,
+        "volume_mm3": 486000.0,
+        "validos": true
+      }
+    },
+    "rasgo": {
+      "tipo": "rasgo",
+      "espessura_mm": 18.0,
+      "profundidade_mm": 6.0,
+      "parede_residual_mm": 12.0,
+      "folga_total_mm": 0.3,
+      "interferencia_mm3": 0,
+      "volume_removido_mm3": 10980.0,
+      "x_insercao": 12.0,
+      "z_insercao": 50.15,
+      "step": {
+        "solidos": 2,
+        "volume_mm3": 475020.0,
+        "validos": true
+      }
+    },
+    "rebaixo": {
+      "tipo": "rebaixo",
+      "espessura_mm": 18.0,
+      "profundidade_mm": 6.0,
+      "parede_residual_mm": 12.0,
+      "folga_total_mm": 0.3,
+      "interferencia_mm3": 0,
+      "volume_removido_mm3": 10980.0,
+      "x_insercao": 12.0,
+      "z_insercao": 101.85,
+      "step": {
+        "solidos": 2,
+        "volume_mm3": 475020.0,
+        "validos": true
+      }
+    }
+  },
+  "painel": {
+    "furos": 5,
+    "volume_mm3": 345295.892,
+    "volume_removido_mm3": 77104.108,
+    "step": {
+      "solidos": 1,
+      "volume_mm3": 345295.892,
+      "validos": true
+    },
+    "dxf": {
+      "circulos": 5,
+      "contornos": 1,
+      "unidade": "mm",
+      "erros": 0
+    }
+  },
+  "engrenagens": {
+    "centros_mm": 60.0,
+    "reducao": 2.0,
+    "sentidos": "opostos",
+    "amostras": 25,
+    "maior_interferencia_mm2": 0.0,
+    "fase_g2_graus": 175.5,
+    "perfil": "evolvente poligonal aproximada; raiz radial sem filete",
+    "step": {
+      "solidos": 2,
+      "volume_mm3": 36666.357,
+      "validos": true
+    }
+  }
+}

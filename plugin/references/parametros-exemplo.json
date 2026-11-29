@@ -1,0 +1,16 @@
+{
+  "width": 450,
+  "depth": 400,
+  "height": 365,
+  "thickness": 15,
+  "roof_width": 480,
+  "roof_depth": 430,
+  "door_width": 250,
+  "door_height": 280,
+  "stock_width": 1220,
+  "stock_height": 2440,
+  "kerf": 3,
+  "margin": 5,
+  "allow_rotation": false,
+  "status": "hipotético; estoque e espessura não medidos"
+}

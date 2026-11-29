@@ -1,0 +1,7 @@
+{
+  "operation": "create_project",
+  "arguments": {
+    "project_id": "DEMO-CASINHA",
+    "parameters": {}
+  }
+}

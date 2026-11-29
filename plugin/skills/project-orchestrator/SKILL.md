@@ -1,0 +1,31 @@
+---
+name: project-orchestrator
+description: "Coordene projetos de marcenaria, engenharia DIY, mecanismos, maquetes, fabricação digital e STEAM, inclusive quando uma ideia ainda não tem dimensões."
+---
+
+# Orquestração de projetos
+- Identifique se o pedido é conceito, projeto preliminar, fabricação ou revisão. Selecione as skills relevantes; não imponha todo o processo a uma pergunta simples.
+- Leia `../../references/contrato-projeto.md` e `../../references/casos-teste.md` quando houver entrega técnica. Use project-requirements para levantar insumos, engineering-design para alternativas, woodworking quando madeira, parametric-cad e technical-drawing quando geometria, safety-assessment e design-review antes de liberar.
+- Mantenha uma fonte única de parâmetros (JSON ou tabela), IDs estáveis de componentes e revisão. Gere todos os artefatos a partir dela sempre que possível. Registre unidades, eixos e incertezas.
+- Separe conceito, hipóteses, verificações computacionais e testes físicos. Não invente resultados, arquivos, execuções, capacidades de ferramentas, fontes ou inventário. Se faltam dados, entregue alternativa parametrizada claramente preliminar e liste medições bloqueantes; não rotule como pronto para corte.
+- Para projetos com crianças, declare tarefas infantis e tarefas exclusivas do adulto. Não trate atividade pedagógica como substituto de análise de risco.
+- Entregue síntese, requisitos, solução e alternativas pertinentes, parâmetros, lista de peças, montagem, validação, riscos e próximos testes; inclua arquivos quando solicitados ou úteis. Aplique português brasileiro, milímetros, SI e clareza editorial. Guarde revisões sem sobrescrever trabalhos existentes sem autorização.
+
+## Entrega 0.2
+Selecionar motor por finalidade consultando `../../references/ferramentas-0.2.md`. Adotar o padrão gráfico revisado em technical-drawing e submeter o produto a design-review antes de entregar. Produzir pacote editável e PDF quando possível. Preferir programas gratuitos; distinguir recurso gratuito, limite freemium, crédito inicial e infraestrutura externa. Não tornar o plugin ou dados do usuário públicos automaticamente.
+
+## Entrega 0.3
+Consultar `../../references/integracoes-0.3.md` para o benchmark de motores gratuitos. Oferecer oficina HTML autônoma quando a geometria for compatível; gerar de parâmetros únicos e distinguir interface local de MCP real. Não afirmar que o usuário consegue executar JavaScript no app iOS sem teste.
+
+## Entrega 0.4
+Para projetos ortogonais de painéis, preferir a biblioteca 0.4. Antes de entregar qualquer HTML que desenha modelos, fornecer PNG estático independente, representação inicial embutida sem JavaScript e fallback legível. Não enviar apenas link de uma página com SVG vazio. Verificar abertura com e sem JavaScript em diferentes resoluções; distinguir teste headless de teste no dispositivo. Manter os modelos 0.3 para receitas WoodSketch e 0.2 para pranchas A3 quando compatíveis. Consulte `../parametric-cad/scripts/README-0.4.md`.
+
+## Evolução 0.5
+Priorize visualização interativa diretamente na conversa quando suportada (confirmada pelo usuário na versão 0.4); sempre disponibilize PNG estático independente. Se houver juntas ou usinagem, modele sólidos brutos e operações de subtração; use mechanical-design para mecanismos. Leia ../../references/plano-0.5.md. Não force modelos de painéis em geometrias incompatíveis.
+
+## Prioridade 0.6
+Seguir roteiro `../../references/plano-0.6.md`: marcenaria até 1.0; mecânica preservada, sem expansão. Encaminhar seleção e geometria de juntas à skill woodworking-joinery. Oferecer visualização na conversa e prévia PNG, sempre distinguir resultados reais e hipóteses.
+
+
+## Evolução 0.7 — painéis livres
+Priorizar marcenaria nas versões 0.7–1.0, preservar mecânica existente. Para geometrias não retangulares, ler ../../references/plano-0.7.md e usar motor de perfis livres quando compatível. Entregar visualização direta na conversa e PNG estático; não depender de HTML para visualização.

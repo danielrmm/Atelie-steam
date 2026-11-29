@@ -1,0 +1,111 @@
+{
+  "total": 24,
+  "aprovados": 24,
+  "casos": [
+    {
+      "teste": "topo espessura 18",
+      "status": "passou"
+    },
+    {
+      "teste": "topo espessura 12",
+      "status": "passou"
+    },
+    {
+      "teste": "topo espessura 24",
+      "status": "passou"
+    },
+    {
+      "teste": "rasgo espessura 18",
+      "status": "passou"
+    },
+    {
+      "teste": "rasgo espessura 12",
+      "status": "passou"
+    },
+    {
+      "teste": "rasgo espessura 24",
+      "status": "passou"
+    },
+    {
+      "teste": "rebaixo espessura 18",
+      "status": "passou"
+    },
+    {
+      "teste": "rebaixo espessura 12",
+      "status": "passou"
+    },
+    {
+      "teste": "rebaixo espessura 24",
+      "status": "passou"
+    },
+    {
+      "teste": "rasgo igual à espessura",
+      "status": "passou",
+      "rejeicao": "Junta fora dos limites"
+    },
+    {
+      "teste": "folga negativa",
+      "status": "passou",
+      "rejeicao": "Junta fora dos limites"
+    },
+    {
+      "teste": "rasgo fora da altura",
+      "status": "passou",
+      "rejeicao": "Junta fora dos limites"
+    },
+    {
+      "teste": "painel nominal",
+      "status": "passou"
+    },
+    {
+      "teste": "painel alterado",
+      "status": "passou"
+    },
+    {
+      "teste": "abertura fora do painel",
+      "status": "passou",
+      "rejeicao": "Furos fora dos limites"
+    },
+    {
+      "teste": "furo próximo da borda",
+      "status": "passou",
+      "rejeicao": "Furos fora dos limites"
+    },
+    {
+      "teste": "furos cruzados",
+      "status": "passou",
+      "rejeicao": "Furos sobrepostos"
+    },
+    {
+      "teste": "perfil 20/40 módulo 2",
+      "status": "passou"
+    },
+    {
+      "teste": "perfil 18/36 módulo 1.5",
+      "status": "passou"
+    },
+    {
+      "teste": "perfil 24/36 módulo 3",
+      "status": "passou"
+    },
+    {
+      "teste": "perfil 30/30 módulo 2",
+      "status": "passou"
+    },
+    {
+      "teste": "dentes abaixo do limite",
+      "status": "passou",
+      "rejeicao": "Protótipo: 20 graus e 18–80 dentes inteiros"
+    },
+    {
+      "teste": "furo compromete raiz",
+      "status": "passou",
+      "rejeicao": "Furo compromete raiz"
+    },
+    {
+      "teste": "módulo zero",
+      "status": "passou",
+      "rejeicao": "Parâmetros de engrenagem inválidos"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "scenarios": [
+    {
+      "type": "cat",
+      "scenario": "nominal",
+      "pieces": 8,
+      "missing": 0,
+      "area_mm2": 865800,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "cat",
+      "scenario": "redimensionado",
+      "pieces": 8,
+      "missing": 0,
+      "area_mm2": 1015800,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "cat",
+      "scenario": "estoque insuficiente",
+      "pieces": 8,
+      "missing": 8,
+      "area_mm2": 865800,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "cat",
+      "scenario": "rotacao",
+      "pieces": 8,
+      "missing": 0,
+      "area_mm2": 865800,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "shelf",
+      "scenario": "nominal",
+      "pieces": 7,
+      "missing": 0,
+      "area_mm2": 1214992,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "shelf",
+      "scenario": "redimensionado",
+      "pieces": 7,
+      "missing": 0,
+      "area_mm2": 1372792,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "shelf",
+      "scenario": "estoque insuficiente",
+      "pieces": 7,
+      "missing": 7,
+      "area_mm2": 1214992,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "shelf",
+      "scenario": "rotacao",
+      "pieces": 7,
+      "missing": 0,
+      "area_mm2": 1214992,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "tray",
+      "scenario": "nominal",
+      "pieces": 5,
+      "missing": 0,
+      "area_mm2": 148556,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "tray",
+      "scenario": "redimensionado",
+      "pieces": 5,
+      "missing": 0,
+      "area_mm2": 184156,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "tray",
+      "scenario": "estoque insuficiente",
+      "pieces": 5,
+      "missing": 5,
+      "area_mm2": 148556,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "tray",
+      "scenario": "rotacao",
+      "pieces": 5,
+      "missing": 0,
+      "area_mm2": 148556,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "mini",
+      "scenario": "nominal",
+      "pieces": 6,
+      "missing": 0,
+      "area_mm2": 579450,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "mini",
+      "scenario": "redimensionado",
+      "pieces": 6,
+      "missing": 0,
+      "area_mm2": 684950,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "mini",
+      "scenario": "estoque insuficiente",
+      "pieces": 6,
+      "missing": 6,
+      "area_mm2": 579450,
+      "geometry_and_stock_checks": true
+    },
+    {
+      "type": "mini",
+      "scenario": "rotacao",
+      "pieces": 6,
+      "missing": 0,
+      "area_mm2": 579450,
+      "geometry_and_stock_checks": true
+    }
+  ],
+  "browsers": [
+    {
+      "width": 390,
+      "javascript": false,
+      "static_model_visible": true,
+      "all_gallery_images_loaded": true
+    },
+    {
+      "width": 834,
+      "javascript": false,
+      "static_model_visible": true,
+      "all_gallery_images_loaded": true
+    },
+    {
+      "width": 1200,
+      "javascript": false,
+      "static_model_visible": true,
+      "all_gallery_images_loaded": true
+    },
+    {
+      "width": 834,
+      "javascript": true,
+      "models_tested": 4,
+      "errors": [],
+      "invalid_inputs_blocked": true,
+      "explode_and_stage": true
+    }
+  ],
+  "cad": [
+    {
+      "type": "cat",
+      "solids_reimported": 8,
+      "volume_match": true
+    },
+    {
+      "type": "shelf",
+      "solids_reimported": 7,
+      "volume_match": true
+    },
+    {
+      "type": "tray",
+      "solids_reimported": 5,
+      "volume_match": true
+    },
+    {
+      "type": "mini",
+      "solids_reimported": 6,
+      "volume_match": true
+    }
+  ],
+  "navigation": "HTML injetado no Chromium (file:// bloqueado por política do ambiente)",
+  "regeneration": {
+    "model": "shelf",
+    "solids_reimported": 8,
+    "volume_mm3": 29112120.0,
+    "geometria_nominal_verificada": true,
+    "missing_stock": [],
+    "status": "preliminar; fixações e segurança pendentes"
+  }
+}

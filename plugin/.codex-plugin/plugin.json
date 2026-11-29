@@ -1,0 +1,27 @@
+{
+  "interface": {
+    "displayName": "Ateliê & STEAM",
+    "shortDescription": "Engenharia e marcenaria DIY",
+    "longDescription": "Projetos DIY de marcenaria com CAD, STEP, DXF, juntas e painéis livres orientáveis com recortes. Sem servidor CAD remoto integrado.",
+    "developerName": "Ateliê & STEAM",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Projete um objeto de madeira com base nas minhas medidas.",
+      "Desenvolva um mecanismo simples e verifique sua montagem.",
+      "Revise meu projeto e gere desenhos cotados."
+    ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
+  "name": "atelie-steam",
+  "version": "0.7.0",
+  "description": "Metodologia e ferramentas de apoio para pequenos projetos de engenharia, marcenaria, modelagem paramétrica e STEAM.",
+  "author": {
+    "name": "Ateliê & STEAM"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

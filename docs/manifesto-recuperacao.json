@@ -1,0 +1,291 @@
+{
+  "baseline_plugin": "0.7.0",
+  "files_count": 57,
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 1002,
+      "sha256": "9b8712581170d98796d1ba6c2eace0fb9dfb353b3c58b240730de9a82053b86a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 974,
+      "sha256": "b41bf52218d447735013c4b5e1aa74ed884624b15981649ad571c1b9761e87d1"
+    },
+    {
+      "path": "assets/icon.svg",
+      "bytes": 409,
+      "sha256": "2f64933a142101e7dadfded2a0ea98a52784a3196388264727c9d1d07d674aac"
+    },
+    {
+      "path": "plugin.json",
+      "bytes": 1151,
+      "sha256": "2448ba0460743c68f9e6931a880a853eff4ae3eb270d23f1684074f4ccf566ec"
+    },
+    {
+      "path": "references/casos-teste.md",
+      "bytes": 1432,
+      "sha256": "41dd7d2c38d97ad7b7e9afebeeaaa4242881dd7758fd3552c4d29ccef3545572"
+    },
+    {
+      "path": "references/contrato-projeto.md",
+      "bytes": 1395,
+      "sha256": "df3de46c33e77f71f02ad6a5037183c676858bbb8ff5c2f5fbc5b8078959a45d"
+    },
+    {
+      "path": "references/ferramentas-0.2.md",
+      "bytes": 3113,
+      "sha256": "5c9d1800f66d00ba3e3ba3a221e17566fe810b65d3f915e4871952b2faac2b8c"
+    },
+    {
+      "path": "references/ficha-projeto.md",
+      "bytes": 691,
+      "sha256": "4183c54adaea8d06e933cac6e05a7ae177c294df35477ed93d2dc53af39b7b65"
+    },
+    {
+      "path": "references/integracoes-0.3.md",
+      "bytes": 3962,
+      "sha256": "a027acd1c4399a3edcb952ec48e755861fff5a076d01c1ff07045397df927583"
+    },
+    {
+      "path": "references/juntas-0.6.md",
+      "bytes": 6596,
+      "sha256": "9551f6d5a8678ff44b560bc9ebd639549d7943877b4c44c6cac691d49f1e9a33"
+    },
+    {
+      "path": "references/parametros-exemplo.json",
+      "bytes": 319,
+      "sha256": "8c8c25814f69470e55314ece1fe9a4a9bf119112c89cadd26c321f2d3a7d579f"
+    },
+    {
+      "path": "references/plano-0.4.md",
+      "bytes": 708,
+      "sha256": "92fa76baadd5ad129069ca717708f89564de3658bc18e69aaea79324b9ea83f7"
+    },
+    {
+      "path": "references/plano-0.5.md",
+      "bytes": 762,
+      "sha256": "a92b0562f761da3cd8db8cfad14a7e6acbfb3a981c397d9d81d52f32541ee0fe"
+    },
+    {
+      "path": "references/plano-0.6.md",
+      "bytes": 917,
+      "sha256": "8c7b3006f5dbea14478f6180abea7deab7b3ad5916df0399b4a487cd8da22a19"
+    },
+    {
+      "path": "references/plano-0.7.md",
+      "bytes": 650,
+      "sha256": "a6b5a50adb5cddc64e13fdcc52715848b8a7f3b05fbccc7232b529761debfadd"
+    },
+    {
+      "path": "references/testes-componentes-0.5.json",
+      "bytes": 2304,
+      "sha256": "ea8c4df7f50b9236a075f2a23e261c0075bf917de32d796e91c903505e4cae90"
+    },
+    {
+      "path": "references/testes-oficina-0.3.json",
+      "bytes": 1018,
+      "sha256": "ef248f89903d77de77944b374a49923b16faef1a628e36be45117027ff75a374"
+    },
+    {
+      "path": "references/testes-oficina-0.4.json",
+      "bytes": 4124,
+      "sha256": "037d285edab31b9ea32fa97d0ff3d95fe5a742a3083b1478d6fa3030c6a4422a"
+    },
+    {
+      "path": "references/testes-paineis-0.7.json",
+      "bytes": 1799,
+      "sha256": "70b427304f866daddaebc5751206ecc277a54e9bda8ba05ea11fac31c07346ac"
+    },
+    {
+      "path": "references/testes-verificacao-0.6.json",
+      "bytes": 7237,
+      "sha256": "d33cb9000e38a108d1b0caaa503eb5858e63ee71ab497d1e16ae2d37ef3b78df"
+    },
+    {
+      "path": "references/testes-verificacao-contornos-0.6.json",
+      "bytes": 377,
+      "sha256": "ca5f35601b1714fab207b40f92f45e5e6ccbd190445a1cd4be3d4d4f76376dbb"
+    },
+    {
+      "path": "references/verificacao-componentes-0.5.json",
+      "bytes": 1917,
+      "sha256": "a168963e4236a9ff1afc85b2328006aef9865d104d86dde96515410362ea5205"
+    },
+    {
+      "path": "references/verificacao-paineis-0.7.json",
+      "bytes": 368,
+      "sha256": "e4f7da7f5229e29e903e938e95aa438049be3f6ef294a27de7eff1a8925b184d"
+    },
+    {
+      "path": "skills/design-review/SKILL.md",
+      "bytes": 4485,
+      "sha256": "ece3d958c013c894dae40f148166aa756dfc9f8d9787f1a30ecffaa0b8b01a13"
+    },
+    {
+      "path": "skills/engineering-design/SKILL.md",
+      "bytes": 1987,
+      "sha256": "3b698303e42fd863fcebdb617cfcb4a2120567336ab92868b95797ccdd93ae72"
+    },
+    {
+      "path": "skills/mechanical-design/SKILL.md",
+      "bytes": 1779,
+      "sha256": "3aa2fbe0909eb39bcd13d5bb7cf0b1e36ab611e166563c403a4b551f8cbee0e8"
+    },
+    {
+      "path": "skills/parametric-cad/SKILL.md",
+      "bytes": 5515,
+      "sha256": "0bedb270fc81602bae0ed50819a3304410f7841b645300f3d88638cd0205d29e"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.2.md",
+      "bytes": 943,
+      "sha256": "477c9d3a1963df75c1a8416c9fb5a83b2e53ee1e04e23f23e90969049367697e"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.3.md",
+      "bytes": 1428,
+      "sha256": "478ae4fbbf90ac2104a19e44c6eee9e5ed56dfd8287a0b58cf931c829743f716"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.4.md",
+      "bytes": 1856,
+      "sha256": "468a1c467f3d6b0bc1865d4d30779368be871839717e32ec1eb2a46661b99a0d"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.5.md",
+      "bytes": 2014,
+      "sha256": "e52c34d84eb1d53e479fe848e8494768c299939fdf6fc37c5aa16a61df897971"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.6.md",
+      "bytes": 1016,
+      "sha256": "e6c2247e783b46f402c46b66b96d7965976ce9358524a4092199efc86840fc06"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README-0.7.md",
+      "bytes": 1013,
+      "sha256": "27a9ba7f8801923665de139e735309beaa8d298d419702da4342f504cc73c20e"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/README.md",
+      "bytes": 837,
+      "sha256": "2db5359f1e6d6e69c2b203bdee0907c6227d72f00137528048c8b79cfbc076ad"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/biblioteca-template.html",
+      "bytes": 8824,
+      "sha256": "0858b13ea900c01238e259b55a07295df87bde93e5eb2516491876a3ce8bfed1"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/biblioteca.js",
+      "bytes": 7200,
+      "sha256": "ff1aff23f8ec71f14a84178692a9d339ff9467fb67d6917659d914986973cb38"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/componentes.py",
+      "bytes": 12493,
+      "sha256": "47f39499831175f611abf848439eb70cdb221f522015b9248a79400c12ea5237"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/desenhos_livres.py",
+      "bytes": 3985,
+      "sha256": "fa9d2035db114fd9c3e651c9c3d6b830dac7feafeb53eed1c732b69ce51cdb37"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/detalhes_caixa.py",
+      "bytes": 3015,
+      "sha256": "5376e7f58b735517953519341b706803ce0a9f716b7ddc7a55deb1373b7d9b2f"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/export_biblioteca.py",
+      "bytes": 2186,
+      "sha256": "eeff8c7fb254876a09789b112010c15f0d03eaea23746b8de995e10bb6a0ce7e"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/export_oficina.py",
+      "bytes": 1329,
+      "sha256": "cbf541461d16e1753da80ed25fbc6e5ab7c7d1b9bcfecd9f5efea0405566d293"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/export_solid.py",
+      "bytes": 1742,
+      "sha256": "e7ec8589609039bff9087174efceb41c435689fc5635ed3ce7a95248505e1960"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/marcenaria.py",
+      "bytes": 9344,
+      "sha256": "4a1f044711e3b1a4c47b94fffe9ee97d97dba4dacbe74c6a02c662a71966e3ad"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/oficina.html",
+      "bytes": 16113,
+      "sha256": "f0e30aaa7e60c332f2d5f78ce888b6e2ceb27f9dc94cc5d455dea11efc4daa20"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/paineis_livres.py",
+      "bytes": 6194,
+      "sha256": "59e80948b69638f0a65e4b7a8ab31792a50f5cdc892c107955b92e479ab1e96a"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/painel_box.py",
+      "bytes": 7421,
+      "sha256": "e3ee6f6a447f1235f0d08e4b6ff46e602744e0238edf27eb9e7e49b1042a0bc3"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/pranchas_box.py",
+      "bytes": 11925,
+      "sha256": "e4892044fd9e311e49ac8d91f5c2edb12d31ccba069366f50a53ae6877e38d41"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/test_biblioteca.py",
+      "bytes": 5166,
+      "sha256": "f2ffa1df3a6bc81e3a146a49eabc221864d0ead4dae48554d10484864bdd0342"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/test_componentes.py",
+      "bytes": 2903,
+      "sha256": "873628b069e61306285c7a01782f68a0a3c77a427580d6eb009973ff402c333a"
+    },
+    {
+      "path": "skills/parametric-cad/scripts/test_paineis_livres.py",
+      "bytes": 1763,
+      "sha256": "e05beea97c73803a8d49093522b584b6dac8e31e5e9ccb541b466daa74f7d7c4"
+    },
+    {
+      "path": "skills/project-orchestrator/SKILL.md",
+      "bytes": 4126,
+      "sha256": "6dc2d5401375816c767abd032e38632a8fd67ba4f9b061dde765ecec9cbadbe9"
+    },
+    {
+      "path": "skills/project-requirements/SKILL.md",
+      "bytes": 1531,
+      "sha256": "31c2f6c634dc0ea237cc90f82315efcbf8ce00c4184cdd66254f02906a365418"
+    },
+    {
+      "path": "skills/safety-assessment/SKILL.md",
+      "bytes": 1867,
+      "sha256": "30e411b04d968bac864ecfbfac5ca6217fb41feafb879829105d453d0489c183"
+    },
+    {
+      "path": "skills/technical-drawing/SKILL.md",
+      "bytes": 5543,
+      "sha256": "c93144295dd8a682d5804a5f139d062926b4e222a8e5d8f6a73346c6f5dd1004"
+    },
+    {
+      "path": "skills/woodworking/SKILL.md",
+      "bytes": 4424,
+      "sha256": "1cfc125430e29b485b560e883a50259e826c60a1afce76367b1a4c1328d188d7"
+    },
+    {
+      "path": "skills/woodworking-freeform/SKILL.md",
+      "bytes": 1455,
+      "sha256": "87159cd50011cc07a93e68cc7606c1123615be1c81b24998a5087b42130c030d"
+    },
+    {
+      "path": "skills/woodworking-joinery/SKILL.md",
+      "bytes": 1971,
+      "sha256": "840d5a2b6e9605fded20614f96e1e5b0f08823fb854a7ba493b262f0470c61f3"
+    }
+  ]
+}

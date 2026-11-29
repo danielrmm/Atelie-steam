@@ -1,0 +1,4 @@
+# Ateliê & STEAM 0.1.0
+Plugin privado de skills. Oito fluxos: orquestração, requisitos, concepção, marcenaria, CAD paramétrico, desenho técnico, segurança e revisão. Não contém servidor remoto, CAD incorporado, conexão externa nem app interativo próprio. O código de referência pode ser executado se o ambiente disponibilizar Python; exportação STL requer OpenSCAD instalado e acesso ao arquivo. As skills podem usar ferramentas do host quando disponíveis. Exemplos não são projetos liberados para fabricação.
+Comece com uma foto ou medidas e diga a finalidade. Para auditoria, peça revisão cruzada de parâmetros, BOM, CAD e desenho. Referências em `references/`; script de exemplo em `skills/parametric-cad/scripts/`.
+Próximas versões: rotinas mais gerais, geometria CAD, conectores remotos verificáveis, UI, pilotos físicos. O status de compatibilidade com iPad depende da seleção/ativação do plugin e das ferramentas oferecidas no chat.

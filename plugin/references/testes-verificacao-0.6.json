@@ -1,0 +1,346 @@
+{
+  "status": "Verificação geométrica apenas",
+  "modelos": {
+    "topo": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "tipo": "topo",
+        "espessura_mm": 18.0,
+        "profundidade_mm": 0,
+        "parede_residual_mm": 18.0,
+        "folga_total_mm": 0,
+        "interferencia_mm3": 0,
+        "volume_removido_mm3": 0.0,
+        "x_insercao": 18.0,
+        "z_insercao": 36.0
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 192456.0,
+        "validos": true
+      }
+    },
+    "rasgo": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "tipo": "rasgo",
+        "espessura_mm": 18.0,
+        "profundidade_mm": 6.0,
+        "parede_residual_mm": 12.0,
+        "folga_total_mm": 0.2,
+        "interferencia_mm3": 0,
+        "volume_removido_mm3": 5896.8,
+        "x_insercao": 12.0,
+        "z_insercao": 36.1
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 186559.2,
+        "validos": true
+      }
+    },
+    "rebaixo": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "tipo": "rebaixo",
+        "espessura_mm": 18.0,
+        "profundidade_mm": 6.0,
+        "parede_residual_mm": 12.0,
+        "folga_total_mm": 0.2,
+        "interferencia_mm3": 0,
+        "volume_removido_mm3": 5896.8,
+        "x_insercao": 12.0,
+        "z_insercao": 71.9
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 186559.2,
+        "validos": true
+      }
+    },
+    "meia-madeira": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "profundidade": 9.0,
+        "sobreposicao": 54
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 157269.6,
+        "validos": true
+      }
+    },
+    "cavilhas": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "diametro_cavilha": 6.0,
+        "comprimento_cavilha": 28.8,
+        "diametro_furo": 6.2,
+        "profundidade_furo": 14.9,
+        "distancia_centros": 27.0
+      },
+      "verificacao": {
+        "solidos": 4,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 209781.236,
+        "validos": true
+      }
+    },
+    "espiga": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "largura_espiga": 6.0,
+        "altura_espiga": 18,
+        "comprimento_espiga": 18
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 122384.88,
+        "validos": true
+      }
+    },
+    "dentado": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "faixas": 5,
+        "passo": 18.0,
+        "altura": 90
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 320500.8,
+        "validos": true
+      }
+    },
+    "andorinha": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "profundidade": 8.1,
+        "boca": 13.5,
+        "fundo": 20.7,
+        "nota": "Andorinha deslizante pelo eixo Y, não de canto"
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 192368.52,
+        "validos": true
+      }
+    },
+    "meia-esquadria": {
+      "parametros": {
+        "t": 18,
+        "folga": 0,
+        "angulo_graus": 45
+      },
+      "verificacao": {
+        "solidos": 2,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 320760.0,
+        "validos": true
+      }
+    },
+    "parafuso": {
+      "parametros": {
+        "t": 18,
+        "folga": 0.2,
+        "diametro_envelope": 4.5,
+        "comprimento_envelope": 36,
+        "diametro_cabeca": 7.6499999999999995,
+        "nota": "Envelope sem rosca; NÃO é diâmetro piloto ou recomendação de fabricação"
+      },
+      "verificacao": {
+        "solidos": 4,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 192662.836,
+        "validos": true
+      }
+    },
+    "caixa": {
+      "parametros": {
+        "W": 320,
+        "D": 240,
+        "H": 160,
+        "t": 12,
+        "folga": 0.2,
+        "faixas": 7,
+        "passo": 19.428571428571427,
+        "nota": "Tampa apoiada sem retenção; fixação do fundo e segurança de uso pendentes"
+      },
+      "verificacao": {
+        "solidos": 6,
+        "interferencia_mm3": 0.0,
+        "volume_mm3": 3592012.8,
+        "validos": true
+      }
+    }
+  },
+  "testes": [
+    {
+      "caso": "topo nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "topo 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "topo 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "rasgo nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "rasgo 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "rasgo 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "rebaixo nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "rebaixo 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "rebaixo 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-madeira nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-madeira 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-madeira 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "cavilhas nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "cavilhas 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "cavilhas 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "espiga nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "espiga 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "espiga 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "dentado nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "dentado 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "dentado 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "andorinha nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "andorinha 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "andorinha 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-esquadria nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-esquadria 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "meia-esquadria 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "parafuso nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "parafuso 12/0",
+      "aprovado": true
+    },
+    {
+      "caso": "parafuso 24/0.4",
+      "aprovado": true
+    },
+    {
+      "caso": "caixa nominal",
+      "aprovado": true
+    },
+    {
+      "caso": "caixa (250, 180, 120, 9, 0, 5)",
+      "aprovado": true
+    },
+    {
+      "caso": "caixa (450, 320, 210, 18, 0.4, 9)",
+      "aprovado": true
+    },
+    {
+      "caso": "rejeição de entrada inválida",
+      "aprovado": true
+    },
+    {
+      "caso": "rejeição de entrada inválida",
+      "aprovado": true
+    },
+    {
+      "caso": "rejeição de entrada inválida",
+      "aprovado": true
+    },
+    {
+      "caso": "rejeição de entrada inválida",
+      "aprovado": true
+    },
+    {
+      "caso": "rejeição de entrada inválida",
+      "aprovado": true
+    }
+  ]
+}

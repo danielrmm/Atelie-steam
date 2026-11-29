@@ -1,0 +1,34 @@
+---
+name: technical-drawing
+description: "Gere desenhos técnicos, vistas ortogonais, cotas, detalhes construtivos, explodidos e manuais de montagem coerentes com a geometria."
+---
+
+# Desenho técnico e montagem
+- Derive planta, frente, lateral, cortes e perspectiva da geometria paramétrica, escolhendo projeção explicitamente. Especifique unidades, revisão, identificação, escala nominal ou sem escala, material e tolerâncias. Não medir pela imagem se não estiver em escala. Use cotas com linhas auxiliares, setas e números legíveis; não omitir dimensões críticas.
+- Identifique peças por IDs iguais aos da lista de materiais e do CAD. Mostre espessuras, interfaces, furos, orientação, abertura e fixações; distinguir arestas ocultas e detalhes. Não duplicar cotas contraditórias.
+- Faça desenho vetorial SVG/DXF gerado matematicamente quando possível; renderize para inspeção. Não chamar um SVG de DXF; não afirmar conformidade normativa sem verificar norma vigente e escopo.
+- Manual: ferramentas, preparação, sequência de montagem, referências às peças, checagens intermediárias, tarefas do adulto e tarefas seguras da criança, inspeção final e manutenção. Perspectiva explodida ajuda a compreensão, mas não substitui vistas cotadas.
+- Entregar arquivos editáveis e visualização quando possível; incluir legenda de hipóteses e versão. Use `../../references/ficha-projeto.md` como índice e `../parametric-cad/scripts/painel_box.py` para exemplo específico de vistas.
+
+## Padrão gráfico 0.2 — obrigatório para entregáveis de fabricação
+- Separar uma prancha de conjunto com perspectiva montada e explodida, vistas gerais cotadas, fichas de cada peça, plano de corte e sequência de montagem quando pertinente. Para projetos reais, especificar interfaces, furos, fixadores, tolerâncias, detalhes e seções que esclareçam juntas; não inventar parâmetros ausentes.
+- Preferir vetores técnicos de um modelo CAD, com projeção ortográfica, linha de contorno mais forte, linhas auxiliares e cotas finas, linhas ocultas tracejadas quando necessárias; hierarquia de texto, contraste, espaços em branco, escala declarada, unidades, legenda e carimbo com revisão e status. Não usar imagem sintética generativa como desenho de fabricação.
+- Utilizar PDF A3/A4 em escala de impressão declarada quando possível. Cotas legíveis e associadas aos pontos geométricos reais; comparar dimensões com BOM; impedir cortes/arestas ou textos fora da página. Evitar cotas atravessando detalhes, etiquetas ocultas e perspectivas ambíguas. Revisar renderização de todas as páginas, inclusive zoom para cotas. Corrigir e renderizar novamente. Distinguir perspectiva ilustrativa de projeção CAD, não alegar conformidade formal com ABNT/ISO sem validação.
+- Preferir DXF com entidades DIMENSION reais e contornos fechados em milímetros; exportar contornos de corte separados de anotações quando destinados a CNC, verificar unidade e importar novamente. Um DXF de peças cotadas não é um programa de usinagem.
+- Exemplo novo: `../parametric-cad/scripts/pranchas_box.py` gera pranchas A3 vetoriais, STEP, DXF e CSV de uma caixa de oito painéis com abertura retangular. Leia `../parametric-cad/scripts/README-0.2.md`; não use a geometria restrita como gerador universal. Sem motor disponível, indicar claramente a limitação e não produzir um desenho fictício.
+
+## Montagem 0.3
+Quando houver conjunto, derive sequência gráfica da geometria; uma etapa por quadro, destaque peças novas, mantenha IDs e orientação, declare escala ou ausência dela, explicite contato e fixação. Incluir vistas de juntas com referência às peças, mas não inventar ferragens. Verificar explodida sem etiquetas sobrepostas; reavaliar oclusão e contraste. Para projeto de painéis, usar oficina.html como protótipo de vistas interativas, com revisão visual antes da entrega.
+
+## Visualização acessível 0.4
+Entregar uma representação estática de cada modelo em PNG, além de SVG/STEP quando úteis. O HTML deve incorporar a primeira imagem raster e a BOM nominal antes da execução de scripts; controles só aparecem quando a inicialização termina. Oferecer links separados para vista montada, explodida e corte. Evitar divergência entre modelo impresso e BOM modificada. Projeções de caixas não substituem pranchas cotadas nem HLR de CAD; manter requisitos 0.2/0.3 para documentação de fabricação.
+
+## Evolução 0.5
+Fornecer cortes dimensionados e detalhes ampliados mostrando profundidade e largura de usinagem, espessura residual, referências de centros e diâmetros de furos. Entregar PNG/SVG e STEP, DXF de contorno quando aplicável. Para engrenagem indicar módulo, dentes, círculo primitivo, distância entre centros, espessura, furo e limites do perfil. Manter interface na conversa com desenho matemático e fallback estático.
+
+## Detalhamento 0.6
+Fornecer perfis complementares com IDs, passo, profundidade, folga, unidades e escala; separar contorno fechado DXF sem anotações e desenho cotado. Verificar a geometria contra BREP, revisar imagens e distinguir perspectiva de desenho executivo.
+
+
+## Evolução 0.7 — painéis livres
+Para perfis inclinados, mostrar seção transversal e ângulo relativo à horizontal, espessura normal e cotas do bruto; distinguir seção de desenho de fabricação. Usar scripts/desenhos_livres.py dentro da skill parametric-cad para exemplo de projeção OCP, conferir orientação, legibilidade e escala declarada.

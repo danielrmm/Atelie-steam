@@ -1,0 +1,92 @@
+[
+  {
+    "name": "nominal",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "inclinação menor",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "inclinação maior",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "espessura maior",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "sem beiral",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "mais larga",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "perfil livre e rotação 3D",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "exportação livre STEP/DXF",
+    "passed": true,
+    "detail": "executado"
+  },
+  {
+    "name": "espessura negativa",
+    "passed": true,
+    "detail": "Q01: perfil/espessura inválido"
+  },
+  {
+    "name": "autointerseção",
+    "passed": true,
+    "detail": "Q01: perfil/espessura inválido"
+  },
+  {
+    "name": "furo externo",
+    "passed": true,
+    "detail": "furo fora do perfil ou tangente"
+  },
+  {
+    "name": "furo tangente",
+    "passed": true,
+    "detail": "furo fora do perfil ou tangente"
+  },
+  {
+    "name": "furos sobrepostos",
+    "passed": true,
+    "detail": "recortes sobrepostos"
+  },
+  {
+    "name": "recorte sobreposto",
+    "passed": true,
+    "detail": "recorte inválido/sobreposto"
+  },
+  {
+    "name": "eixos não ortogonais",
+    "passed": true,
+    "detail": "eixos devem ser unitários e ortogonais"
+  },
+  {
+    "name": "IDs duplicados",
+    "passed": true,
+    "detail": "IDs duplicados"
+  },
+  {
+    "name": "interferência",
+    "passed": true,
+    "detail": "Interferências: [['Q01', 'Q03', 349117.69983530755]]"
+  },
+  {
+    "name": "altura insuficiente",
+    "passed": true,
+    "detail": "dimensões incompatíveis com piloto"
+  }
+]

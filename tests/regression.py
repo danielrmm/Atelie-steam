@@ -1,0 +1,16 @@
+"""Executa testes legados em diretório temporário, sem sobrescrever projetos."""
+import argparse, subprocess, sys, tempfile, os
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+S=ROOT/'plugin/skills/parametric-cad/scripts'
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--browser',action='store_true');args=parser.parse_args()
+    env=dict(os.environ, MPLBACKEND='Agg', PYTHONDONTWRITEBYTECODE='1')
+    with tempfile.TemporaryDirectory(prefix='atelie-regressao-') as d:
+        p=Path(d);v06=p/'v06';v04=p/'v04';v06.mkdir();v04.mkdir()
+        jobs=[['test_componentes.py',str(p/'v05.json')],['marcenaria.py',str(v06)],['detalhes_caixa.py',str(v06)],['test_paineis_livres.py']]
+        if args.browser:jobs.extend([['export_biblioteca.py',str(v04)],['test_biblioteca.py',str(v04)]])
+        for job in jobs:subprocess.run([sys.executable,*job],cwd=S,env=env,check=True)
+    subprocess.run([sys.executable,str(ROOT/'adapters/test_project_cli.py')],cwd=ROOT,env=env,check=True)
+    print('Regressões concluídas')
+if __name__=='__main__':main()

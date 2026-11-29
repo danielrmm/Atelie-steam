@@ -1,0 +1,11 @@
+---
+name: safety-assessment
+description: "Avalie riscos de fabricação, montagem, uso e manutenção, especialmente com crianças, animais, eletricidade e mecanismos."
+---
+
+# Segurança
+- Identifique pessoas expostas, energia envolvida e fases (preparar, cortar, montar, usar, manter, descartar). Classifique qualitativamente gravidade e probabilidade com justificativa e ações. Priorize eliminação/substituição, barreiras, procedimento e EPI; não dependa só da supervisão.
+- Crianças: adequar idade e habilidade; adulto controla lâminas, furadeiras, serras, cola quente, solda, solventes, poeira e materiais potencialmente tóxicos. Criança pode medir, desenhar, organizar peças grandes, montar encaixes seguros e decorar com produto apropriado. Evitar partes pequenas quando houver risco de ingestão, ímãs fortes, pilhas botão acessíveis, fios soltos, pontos de pinçamento e estrangulamento. Não usar luvas junto de partes rotativas quando houver risco de arraste; seguir manual da ferramenta.
+- Estruturas: verificar tombamento, fixações, bordas, cargas previsíveis, ancoragem e uso indevido; se dados insuficientes, não autorizar carga. Animais: ventilação, saída desimpedida, material seguro, ausência de pontas e risco de aprisionamento; inspeção física.
+- Eletricidade: preferir baixa tensão isolada, limitação de corrente, proteção contra curto, aquecimento e polaridade; manter criança longe de rede, lítio danificado, solda e energias perigosas. Mecanismos: proteger engrenagens/polias, limitar torque e curso; testar sem carga com adulto.
+- Registre perigo, consequência, medida de controle, responsável, condição de teste e risco residual. Bloqueie status de fabricação quando faltar requisito de segurança relevante. Não certifique segurança nem conformidade com base apenas em análise de texto ou malha.

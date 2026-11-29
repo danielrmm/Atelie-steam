@@ -1,0 +1,31 @@
+---
+name: design-review
+description: "Audite projetos e artefatos de engenharia, marcenaria e STEAM, verificando dimensões, geometria, fabricação, segurança e documentação."
+---
+
+# Revisão de engenharia
+- Revisar requisitos e premissas antes de avaliar a solução. Conferir IDs, unidades, equações, dimensões internas/externas, tolerâncias e lista de peças. Recompor dimensões com cálculo independente; diferenciar contato de interferência.
+- Inspecionar desenho, modelo, BOM e plano de corte cruzando mesma revisão; verificar contagem, área, kerf, margens, rotações permitidas, sequência de montagem, acesso a fixadores e ferramentas, material e condições de uso. Verificar funcionalidade e segurança com safety-assessment.
+- Testar artefatos executáveis realmente disponíveis. Registrar comando, entradas, saída, erros e critérios. A renderização e uma malha fechada não comprovam resistência nem segurança. Faça inspeção visual além de testes numéricos quando possível.
+- Classifique achados: bloqueante (impede fabricação/uso), maior (afeta função, precisão ou fabricação), menor (documentação), oportunidade. Corrija, repita testes e registre antes/depois; não declare aprovação se houve bloqueante não resolvido.
+- Relatório final: matriz critério/evidência/status; status `preliminar`, `verificado geometricamente`, `pendente de ensaio físico` ou `testado fisicamente` apenas com evidência. Não atribuir status de certificação. Use `../../references/casos-teste.md` e `../../references/contrato-projeto.md`.
+
+## Portão de qualidade visual 0.2
+- Verificar cada prancha renderizada: enquadramento, contraste, texto, linhas de cota, escala, IDs, orientação, visibilidade da abertura e das peças na explodida. Corrigir sobreposição, corte e ambiguidades antes da entrega. Não chamar de desenho executivo se dados de junta, fixação, tolerância ou segurança faltarem.
+- Reimportar STEP e conferir número de sólidos, volume e limites; executar auditoria DXF e verificar cotas; comparar BOM/contornos/plano de corte com o modelo. Informar quais checagens foram realmente feitas. Revisão visual não substitui dimensionamento mecânico nem protótipo físico.
+
+## Verificação 0.3
+Cruzar resultados de cada interface ou adaptador com a fonte de parâmetros; testar nominal, alteração dimensional, dados inválidos e estoque insuficiente. Testar responsividade e erros de execução; renderizar etapas e conferir textos/IDs. Declarar motor, versão, caso e nível de evidência; separar avaliação documental de execução, integração ao ChatGPT e teste físico. Não validar construção só porque projeção ou cálculo funcionou.
+
+## Teste de regressão 0.4
+Executar `../parametric-cad/scripts/test_biblioteca.py` quando a biblioteca mudar. Verificar PNG embutido e carregado sem JavaScript, fallback e ausência de overflow; testar seleção de modelos, dimensões, estágios, explodido, estoque insuficiente, parâmetros inválidos e reimportação STEP. Conferir contagens, volumes, IDs, margens, kerf e interferências. Registrar quando file:// é bloqueado, se HTML foi injetado e dispositivo não testado. Renderização aproximada pode apresentar artefatos de oclusão.
+
+## Evolução 0.5
+Testar operações booleanas, volumes removidos versus cálculos analíticos, validade dos sólidos, reimportação STEP, limites de furos, folgas, interferências de montagem e cinemática amostrada. Distinguir validação de geometria, amostragem de movimento e ensaio físico. Registrar testes aprovados e falhas sem extrapolar. Para novos projetos, repetir casos inválidos e variações. Verificar visualização no host quando possível; confirmação do laboratório 0.4 não garante funcionamento de futuras interfaces.
+
+## Revisão 0.6
+Conferir furos, seção residual, perfis complementares e ordem de montagem; checar área de perfis vezes espessura contra sólidos e auditoria DXF. Conferir interferência volumétrica e reimportação STEP. Não aprovar junta por ausência de interferência apenas. Fixações, esforços e processo permanecem independentes.
+
+
+## Evolução 0.7 — painéis livres
+Testar eixos locais, perfis autocruzados, aberturas tangentes ou externas, sobreposição, IDs e dimensões. Distinguir projeções de arestas visíveis do CAD e representação esquemática da conversa. Zero interferência nominal não prova trajetória de montagem, resistência ou segurança.

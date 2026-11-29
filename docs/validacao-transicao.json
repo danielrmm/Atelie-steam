@@ -1,0 +1,748 @@
+{
+  "v04": {
+    "scenarios": [
+      {
+        "type": "cat",
+        "scenario": "nominal",
+        "pieces": 8,
+        "missing": 0,
+        "area_mm2": 865800,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "cat",
+        "scenario": "redimensionado",
+        "pieces": 8,
+        "missing": 0,
+        "area_mm2": 1015800,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "cat",
+        "scenario": "estoque insuficiente",
+        "pieces": 8,
+        "missing": 8,
+        "area_mm2": 865800,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "cat",
+        "scenario": "rotacao",
+        "pieces": 8,
+        "missing": 0,
+        "area_mm2": 865800,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "shelf",
+        "scenario": "nominal",
+        "pieces": 7,
+        "missing": 0,
+        "area_mm2": 1214992,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "shelf",
+        "scenario": "redimensionado",
+        "pieces": 7,
+        "missing": 0,
+        "area_mm2": 1372792,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "shelf",
+        "scenario": "estoque insuficiente",
+        "pieces": 7,
+        "missing": 7,
+        "area_mm2": 1214992,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "shelf",
+        "scenario": "rotacao",
+        "pieces": 7,
+        "missing": 0,
+        "area_mm2": 1214992,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "tray",
+        "scenario": "nominal",
+        "pieces": 5,
+        "missing": 0,
+        "area_mm2": 148556,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "tray",
+        "scenario": "redimensionado",
+        "pieces": 5,
+        "missing": 0,
+        "area_mm2": 184156,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "tray",
+        "scenario": "estoque insuficiente",
+        "pieces": 5,
+        "missing": 5,
+        "area_mm2": 148556,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "tray",
+        "scenario": "rotacao",
+        "pieces": 5,
+        "missing": 0,
+        "area_mm2": 148556,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "mini",
+        "scenario": "nominal",
+        "pieces": 6,
+        "missing": 0,
+        "area_mm2": 579450,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "mini",
+        "scenario": "redimensionado",
+        "pieces": 6,
+        "missing": 0,
+        "area_mm2": 684950,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "mini",
+        "scenario": "estoque insuficiente",
+        "pieces": 6,
+        "missing": 6,
+        "area_mm2": 579450,
+        "geometry_and_stock_checks": true
+      },
+      {
+        "type": "mini",
+        "scenario": "rotacao",
+        "pieces": 6,
+        "missing": 0,
+        "area_mm2": 579450,
+        "geometry_and_stock_checks": true
+      }
+    ],
+    "browsers": [
+      {
+        "width": 390,
+        "javascript": false,
+        "static_model_visible": true,
+        "all_gallery_images_loaded": true
+      },
+      {
+        "width": 834,
+        "javascript": false,
+        "static_model_visible": true,
+        "all_gallery_images_loaded": true
+      },
+      {
+        "width": 1200,
+        "javascript": false,
+        "static_model_visible": true,
+        "all_gallery_images_loaded": true
+      },
+      {
+        "width": 834,
+        "javascript": true,
+        "models_tested": 4,
+        "errors": [],
+        "invalid_inputs_blocked": true,
+        "explode_and_stage": true
+      }
+    ],
+    "cad": [
+      {
+        "type": "cat",
+        "solids_reimported": 8,
+        "volume_match": true
+      },
+      {
+        "type": "shelf",
+        "solids_reimported": 7,
+        "volume_match": true
+      },
+      {
+        "type": "tray",
+        "solids_reimported": 5,
+        "volume_match": true
+      },
+      {
+        "type": "mini",
+        "solids_reimported": 6,
+        "volume_match": true
+      }
+    ],
+    "navigation": "HTML injetado no Chromium (file:// bloqueado por política do ambiente)"
+  },
+  "v05": {
+    "total": 24,
+    "aprovados": 24,
+    "casos": [
+      {
+        "teste": "topo espessura 18",
+        "status": "passou"
+      },
+      {
+        "teste": "topo espessura 12",
+        "status": "passou"
+      },
+      {
+        "teste": "topo espessura 24",
+        "status": "passou"
+      },
+      {
+        "teste": "rasgo espessura 18",
+        "status": "passou"
+      },
+      {
+        "teste": "rasgo espessura 12",
+        "status": "passou"
+      },
+      {
+        "teste": "rasgo espessura 24",
+        "status": "passou"
+      },
+      {
+        "teste": "rebaixo espessura 18",
+        "status": "passou"
+      },
+      {
+        "teste": "rebaixo espessura 12",
+        "status": "passou"
+      },
+      {
+        "teste": "rebaixo espessura 24",
+        "status": "passou"
+      },
+      {
+        "teste": "rasgo igual à espessura",
+        "status": "passou",
+        "rejeicao": "Junta fora dos limites"
+      },
+      {
+        "teste": "folga negativa",
+        "status": "passou",
+        "rejeicao": "Junta fora dos limites"
+      },
+      {
+        "teste": "rasgo fora da altura",
+        "status": "passou",
+        "rejeicao": "Junta fora dos limites"
+      },
+      {
+        "teste": "painel nominal",
+        "status": "passou"
+      },
+      {
+        "teste": "painel alterado",
+        "status": "passou"
+      },
+      {
+        "teste": "abertura fora do painel",
+        "status": "passou",
+        "rejeicao": "Furos fora dos limites"
+      },
+      {
+        "teste": "furo próximo da borda",
+        "status": "passou",
+        "rejeicao": "Furos fora dos limites"
+      },
+      {
+        "teste": "furos cruzados",
+        "status": "passou",
+        "rejeicao": "Furos sobrepostos"
+      },
+      {
+        "teste": "perfil 20/40 módulo 2",
+        "status": "passou"
+      },
+      {
+        "teste": "perfil 18/36 módulo 1.5",
+        "status": "passou"
+      },
+      {
+        "teste": "perfil 24/36 módulo 3",
+        "status": "passou"
+      },
+      {
+        "teste": "perfil 30/30 módulo 2",
+        "status": "passou"
+      },
+      {
+        "teste": "dentes abaixo do limite",
+        "status": "passou",
+        "rejeicao": "Protótipo: 20 graus e 18–80 dentes inteiros"
+      },
+      {
+        "teste": "furo compromete raiz",
+        "status": "passou",
+        "rejeicao": "Furo compromete raiz"
+      },
+      {
+        "teste": "módulo zero",
+        "status": "passou",
+        "rejeicao": "Parâmetros de engrenagem inválidos"
+      }
+    ]
+  },
+  "v06": {
+    "status": "Verificação geométrica apenas",
+    "modelos": {
+      "topo": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "tipo": "topo",
+          "espessura_mm": 18.0,
+          "profundidade_mm": 0,
+          "parede_residual_mm": 18.0,
+          "folga_total_mm": 0,
+          "interferencia_mm3": 0,
+          "volume_removido_mm3": 0.0,
+          "x_insercao": 18.0,
+          "z_insercao": 36.0
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 192456.0,
+          "validos": true
+        }
+      },
+      "rasgo": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "tipo": "rasgo",
+          "espessura_mm": 18.0,
+          "profundidade_mm": 6.0,
+          "parede_residual_mm": 12.0,
+          "folga_total_mm": 0.2,
+          "interferencia_mm3": 0,
+          "volume_removido_mm3": 5896.8,
+          "x_insercao": 12.0,
+          "z_insercao": 36.1
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 186559.2,
+          "validos": true
+        }
+      },
+      "rebaixo": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "tipo": "rebaixo",
+          "espessura_mm": 18.0,
+          "profundidade_mm": 6.0,
+          "parede_residual_mm": 12.0,
+          "folga_total_mm": 0.2,
+          "interferencia_mm3": 0,
+          "volume_removido_mm3": 5896.8,
+          "x_insercao": 12.0,
+          "z_insercao": 71.9
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 186559.2,
+          "validos": true
+        }
+      },
+      "meia-madeira": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "profundidade": 9.0,
+          "sobreposicao": 54
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 157269.6,
+          "validos": true
+        }
+      },
+      "cavilhas": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "diametro_cavilha": 6.0,
+          "comprimento_cavilha": 28.8,
+          "diametro_furo": 6.2,
+          "profundidade_furo": 14.9,
+          "distancia_centros": 27.0
+        },
+        "verificacao": {
+          "solidos": 4,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 209781.236,
+          "validos": true
+        }
+      },
+      "espiga": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "largura_espiga": 6.0,
+          "altura_espiga": 18,
+          "comprimento_espiga": 18
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 122384.88,
+          "validos": true
+        }
+      },
+      "dentado": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "faixas": 5,
+          "passo": 18.0,
+          "altura": 90
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 320500.8,
+          "validos": true
+        }
+      },
+      "andorinha": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "profundidade": 8.1,
+          "boca": 13.5,
+          "fundo": 20.7,
+          "nota": "Andorinha deslizante pelo eixo Y, não de canto"
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 192368.52,
+          "validos": true
+        }
+      },
+      "meia-esquadria": {
+        "parametros": {
+          "t": 18,
+          "folga": 0,
+          "angulo_graus": 45
+        },
+        "verificacao": {
+          "solidos": 2,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 320760.0,
+          "validos": true
+        }
+      },
+      "parafuso": {
+        "parametros": {
+          "t": 18,
+          "folga": 0.2,
+          "diametro_envelope": 4.5,
+          "comprimento_envelope": 36,
+          "diametro_cabeca": 7.6499999999999995,
+          "nota": "Envelope sem rosca; NÃO é diâmetro piloto ou recomendação de fabricação"
+        },
+        "verificacao": {
+          "solidos": 4,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 192662.836,
+          "validos": true
+        }
+      },
+      "caixa": {
+        "parametros": {
+          "W": 320,
+          "D": 240,
+          "H": 160,
+          "t": 12,
+          "folga": 0.2,
+          "faixas": 7,
+          "passo": 19.428571428571427,
+          "nota": "Tampa apoiada sem retenção; fixação do fundo e segurança de uso pendentes"
+        },
+        "verificacao": {
+          "solidos": 6,
+          "interferencia_mm3": 0.0,
+          "volume_mm3": 3592012.8,
+          "validos": true
+        }
+      }
+    },
+    "testes": [
+      {
+        "caso": "topo nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "topo 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "topo 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "rasgo nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "rasgo 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "rasgo 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "rebaixo nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "rebaixo 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "rebaixo 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-madeira nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-madeira 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-madeira 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "cavilhas nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "cavilhas 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "cavilhas 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "espiga nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "espiga 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "espiga 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "dentado nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "dentado 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "dentado 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "andorinha nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "andorinha 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "andorinha 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-esquadria nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-esquadria 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "meia-esquadria 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "parafuso nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "parafuso 12/0",
+        "aprovado": true
+      },
+      {
+        "caso": "parafuso 24/0.4",
+        "aprovado": true
+      },
+      {
+        "caso": "caixa nominal",
+        "aprovado": true
+      },
+      {
+        "caso": "caixa (250, 180, 120, 9, 0, 5)",
+        "aprovado": true
+      },
+      {
+        "caso": "caixa (450, 320, 210, 18, 0.4, 9)",
+        "aprovado": true
+      },
+      {
+        "caso": "rejeição de entrada inválida",
+        "aprovado": true
+      },
+      {
+        "caso": "rejeição de entrada inválida",
+        "aprovado": true
+      },
+      {
+        "caso": "rejeição de entrada inválida",
+        "aprovado": true
+      },
+      {
+        "caso": "rejeição de entrada inválida",
+        "aprovado": true
+      },
+      {
+        "caso": "rejeição de entrada inválida",
+        "aprovado": true
+      }
+    ]
+  },
+  "v06_contornos": {
+    "unidade": "mm",
+    "contornos_fechados": 6,
+    "DXF_auditados": 6,
+    "erros_area_x_t_vs_CAD_mm3": {
+      "P02": 1.1641532182693481e-10,
+      "P03": 1.1641532182693481e-10,
+      "P04": 5.820766091346741e-11,
+      "P05": 5.820766091346741e-11,
+      "P01": 0.0,
+      "P06": 0.0
+    },
+    "observacao": "sem compensação de fresa, raio interno, folga de processo ou programação CNC"
+  },
+  "v07": [
+    {
+      "name": "nominal",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "inclinação menor",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "inclinação maior",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "espessura maior",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "sem beiral",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "mais larga",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "perfil livre e rotação 3D",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "exportação livre STEP/DXF",
+      "passed": true,
+      "detail": "executado"
+    },
+    {
+      "name": "espessura negativa",
+      "passed": true,
+      "detail": "Q01: perfil/espessura inválido"
+    },
+    {
+      "name": "autointerseção",
+      "passed": true,
+      "detail": "Q01: perfil/espessura inválido"
+    },
+    {
+      "name": "furo externo",
+      "passed": true,
+      "detail": "furo fora do perfil ou tangente"
+    },
+    {
+      "name": "furo tangente",
+      "passed": true,
+      "detail": "furo fora do perfil ou tangente"
+    },
+    {
+      "name": "furos sobrepostos",
+      "passed": true,
+      "detail": "recortes sobrepostos"
+    },
+    {
+      "name": "recorte sobreposto",
+      "passed": true,
+      "detail": "recorte inválido/sobreposto"
+    },
+    {
+      "name": "eixos não ortogonais",
+      "passed": true,
+      "detail": "eixos devem ser unitários e ortogonais"
+    },
+    {
+      "name": "IDs duplicados",
+      "passed": true,
+      "detail": "IDs duplicados"
+    },
+    {
+      "name": "interferência",
+      "passed": true,
+      "detail": "Interferências: [['Q01', 'Q03', 349117.69983530755]]"
+    },
+    {
+      "name": "altura insuficiente",
+      "passed": true,
+      "detail": "dimensões incompatíveis com piloto"
+    }
+  ]
+}

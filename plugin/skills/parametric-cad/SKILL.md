@@ -1,0 +1,33 @@
+---
+name: parametric-cad
+description: "Modele peças e conjuntos paramétricos, gere código OpenSCAD, modelos geométricos e arquivos de intercâmbio quando houver motor disponível."
+---
+
+# CAD paramétrico
+- Defina unidades mm, origem, eixos, parâmetros independentes, fórmulas derivadas e IDs. Use dimensões positivas, espessuras, folgas e tolerâncias explícitas. Separe geometria nominal de operação de usinagem.
+- Prefira código OpenSCAD ou Python CAD (CadQuery/build123d) conforme motor realmente disponível. Não declare que executou motor não acessível. Um .scad é fonte editável; STL é malha, não CAD paramétrico; STEP exige exportador sólido verificado. Não mude extensão para simular conversão.
+- Gere vistas e BOM da mesma geometria. Valide volumes, caixa envolvente, contagem, interferências não intencionais (contato de faces permitido) e abertura/curso quando aplicável. Verifique sólidos e malha após exportação; descreva o que a verificação não cobre.
+- Com OpenSCAD instalado: execute `openscad -o modelo.stl modelo.scad`, capture código de retorno, verifique saída e unidades. Para peças separadas preserve IDs e não una componentes com movimento relativo. Para biblioteca Python, confira importação e versão antes de usar. Sem motor, entregue fonte e desenho derivado com status não renderizado.
+- O script `scripts/painel_box.py` produz exemplo determinístico de caixa retangular com porta inferior retangular e teto sobreposto: JSON de parâmetros, BOM CSV, OpenSCAD, SVG e plano de corte ilustrativo. Leia `scripts/README.md` antes de usar; não extrapole para geometrias não suportadas.
+- Sempre documente revisão, hipóteses, parâmetros e testes. Não use imagem generativa como desenho cotado ou prova de geometria.
+
+## Roteamento 0.2
+- Detectar bibliotecas e binários reais antes de executar. Priorizar CadQuery/OpenCASCADE quando disponível para sólidos BREP, STEP, montagens nomeadas e projeções ocultas/visíveis; ezdxf para contornos e cotas 2D; OpenSCAD como alternativa paramétrica baseada em código. Separar fonte paramétrica de STEP (geometria sólida editável por operações CAD, mas sem histórico paramétrico original) e STL (malha). Não assumir que bibliotecas estarão presentes em toda conversa.
+- Para exemplo de caixa nominal, execute `python scripts/pranchas_box.py caminho/parametros.json pasta_saida` a partir da pasta da skill ou use caminhos absolutos. O script reutiliza painel_box.py, gera PDF, STEP, SVG, DXF, CSV e relatório. Escopo limitado a painéis ortogonais e dimensões compatíveis com layout A3; adapte o gerador para outros casos.
+- Para soluções externas, leia `../../references/ferramentas-0.2.md`. Priorizar uso gratuito; projetos caseiros podem ser públicos se o usuário autorizar a publicação daquele conteúdo. Não transmitir fotos familiares, credenciais, dados privados ou documentos profissionais a serviços públicos. Não instalar servidores sem autorização e não alegar integração não verificada. MCP local/CLI exige host compatível; WebMCP depende do navegador e da aplicação; MCP remoto precisa de endpoint e autenticação comprovados.
+
+## Roteamento 0.3
+Leia `scripts/README-0.3.md` e `../../references/integracoes-0.3.md`. Para caixa ortogonal, `python scripts/export_oficina.py parametros.json saida` gera interface paramétrica autônoma e receita WoodSketch. Verificar compatibilidade de geometria e cruzar resultados com Python. Para outras formas usar motor CAD apropriado. Receita JSON não equivale a arquivo nativo nem prova execução. Quando possível, validar o schema vivo e executar CLI ou chamada MCP autorizada. Não confundir WebMCP de navegador com endpoint remoto.
+
+## Roteamento 0.4
+`biblioteca.js` calcula quatro famílias ortogonais: casinha, estante, bandeja e miniatura aberta. `export_biblioteca.py` gera HTML autônomo, PNG/SVG, CSV, fonte SCAD nominal e parâmetros JSON. `export_solid.py` recebe JSON exportado, recalcula a partir dos parâmetros (não confia nas peças serializadas), exporta STEP e verifica sólidos, volume e interseções. Leia `scripts/README-0.4.md`; a interface é projeção esquemática de caixas, não CAD BREP interativo. Preserve os IDs da casinha 0.1–0.3; outros modelos usam IDs próprios. Não extrapole para curvas, engrenagens ou geometrias inclinadas.
+
+## Evolução 0.5
+Para juntas de topo, rasgos e rebaixos, painéis com furos e engrenagens externas, consulte scripts/README-0.5.md e execute scripts/componentes.py. Preserve operações e parâmetros; STEP deve ser reimportado e comparado em contagem e volume. DXF de contornos não é usinagem. Para novo tipo de operação, testar com motor CAD real. Engrenagem aproximada não é perfil de produção; reportar amostragem e limites.
+
+## Roteamento 0.6
+Usar `scripts/marcenaria.py` e `scripts/detalhes_caixa.py` conforme `scripts/README-0.6.md`; respeitar escopo, verificar STEP e DXF. Separar modelo geométrico, trajetória e teste físico.
+
+
+## Evolução 0.7 — painéis livres
+Usar scripts/paineis_livres.py para perfis poligonais simples extrudados com furos circulares e recortes poligonais passantes, eixos locais ortonormais e posicionamento espacial. Leia scripts/README-0.7.md. Separar espessura física de comprimento de extrusão em seções longitudinais. Não apresentar perfil DXF de seção como contorno de corte de chapa. Validar sólidos, volumes, interferências e reimportação; exportar somente com motor disponível.

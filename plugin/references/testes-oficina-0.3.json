@@ -1,0 +1,52 @@
+{
+  "browser": "Chromium headless",
+  "cross_check_cases": [
+    {
+      "width": 450,
+      "stock_width": 1220,
+      "rotation": false,
+      "pieces": 8,
+      "missing": [],
+      "match_python": true
+    },
+    {
+      "width": 520,
+      "stock_width": 1220,
+      "rotation": false,
+      "pieces": 8,
+      "missing": [],
+      "match_python": true
+    },
+    {
+      "width": 450,
+      "stock_width": 200,
+      "rotation": false,
+      "pieces": 8,
+      "missing": [
+        "P02",
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "match_python": true
+    },
+    {
+      "width": 450,
+      "stock_width": 1220,
+      "rotation": true,
+      "pieces": 8,
+      "missing": [],
+      "match_python": true
+    }
+  ],
+  "invalid_input_rejected": true,
+  "interactive_recalculation": true,
+  "assembly_steps": 4,
+  "tablet_viewport_834": true,
+  "javascript_errors": [],
+  "woodsketch_recipe": "gerada conforme guia; motor não executado"
+}

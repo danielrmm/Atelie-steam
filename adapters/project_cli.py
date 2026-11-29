@@ -1,0 +1,76 @@
+"""Interface local JSON para agentes. Sem rede, sem autenticação ou servidor MCP."""
+from pathlib import Path
+import sys, json, re, copy, math, argparse, tempfile, os
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'plugin/skills/parametric-cad/scripts'))
+from paineis_livres import house, validate, export
+from jsonschema import Draft202012Validator
+SCHEMA=json.loads(Path(__file__).with_name('project.schema.json').read_text())
+V=Draft202012Validator(SCHEMA)
+PARAMS=dict(w=450,d=400,e=320,t=15,r=100,o=20,door=180)
+
+def check(p):
+    V.validate(p)
+    def finite(x):
+        if isinstance(x,float) and not math.isfinite(x): raise ValueError('número não finito')
+        if isinstance(x,dict):
+            for v in x.values(): finite(v)
+        if isinstance(x,list):
+            for v in x: finite(v)
+    finite(p)
+    if p['kind']=='house' and p['parts']!=json.loads(json.dumps(house(**p['parameters']))): raise ValueError('parâmetros e componentes divergentes')
+    return validate(p['parts'])
+
+def create_project(project_id, parameters=None, parts=None):
+    if (parameters is None)==(parts is None): raise ValueError('forneça parâmetros da casinha ou peças livres')
+    params={**PARAMS,**parameters} if parameters is not None else None
+    p=dict(schema_version='1.0',project_id=project_id,revision=1,units='mm',kind='house' if params is not None else 'freeform',parameters=params,parts=house(**params) if params is not None else parts,status='preliminar')
+    p=json.loads(json.dumps(p,allow_nan=False));check(p);return p
+
+def modify_project(project, expected_revision, changes):
+    check(project)
+    if expected_revision!=project['revision']: raise ValueError('conflito de revisão')
+    p=copy.deepcopy(project)
+    if p['kind']=='house':
+        if set(changes)-set(PARAMS): raise ValueError('parâmetro desconhecido')
+        p['parameters'].update(changes);p['parts']=house(**p['parameters'])
+    else:
+        if set(changes)!={'parts'}: raise ValueError('modo livre: forneça a lista completa de peças')
+        p['parts']=changes['parts']
+    p['revision']+=1
+    p=json.loads(json.dumps(p,allow_nan=False));check(p);return p
+
+def verify_project(project):
+    shapes=check(project)
+    return dict(project_id=project['project_id'],revision=project['revision'],parts=len(shapes),volume_mm3=sum(s.Volume() for s,a in shapes),interferences=0,status='verificado_geometricamente',limitations=['sem ensaio físico','fixações e resistência não verificadas'])
+
+def export_project(project, root):
+    check(project);root=Path(root);root.mkdir(parents=True,exist_ok=True)
+    dest=root/f"{project['project_id']}-R{project['revision']:03d}"
+    if dest.exists(): raise FileExistsError('revisão já exportada; não sobrescrever')
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        stage=Path(tmp)/'export';stage.mkdir();result=export(project['parts'],stage)
+        (stage/'revision.json').write_text(json.dumps(project,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        # mkdir reserva o destino, impedindo substituição de revisão existente.
+        dest.mkdir();
+        try:
+            for item in stage.iterdir(): os.replace(item,dest/item.name)
+        except Exception:
+            import shutil;shutil.rmtree(dest);raise
+    return dict(directory=str(dest),verification=result,files=sorted(x.name for x in dest.iterdir()))
+
+def dispatch(req, root):
+    op=req['operation']; args=req.get('arguments',{})
+    if op=='create_project': return create_project(**args)
+    if op=='modify_project': return modify_project(**args)
+    if op=='verify_project': return verify_project(**args)
+    if op=='export_project': return export_project(root=root,**args)
+    raise ValueError('operação desconhecida')
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
+    try:
+        request=json.loads(Path(a.request).read_text(encoding='utf-8'));result=dispatch(request,a.output_root)
+        print(json.dumps({'ok':True,'result':result},ensure_ascii=False,allow_nan=False));return 0
+    except Exception as e:
+        print(json.dumps({'ok':False,'error':type(e).__name__,'message':str(e)},ensure_ascii=False));return 1
+if __name__=='__main__':sys.exit(main())

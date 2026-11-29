@@ -1,0 +1,14 @@
+{
+  "parts": 7,
+  "reimported": 7,
+  "interferences": 0,
+  "volume_mm3": 14072319.396034235,
+  "step_volume_error_mm3": 5.811452865600586e-07,
+  "bounds_mm": [
+    490.0,
+    440.0,
+    436.4147630029935
+  ],
+  "dxf_audit": 7,
+  "notes": "DXF = perfil de extrusão local, NÃO plano de corte de todas as chapas. Brutos estimados; não inclui tolerâncias ou juntas."
+}

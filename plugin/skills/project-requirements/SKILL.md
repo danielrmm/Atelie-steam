@@ -1,0 +1,12 @@
+---
+name: project-requirements
+description: "Levante requisitos, dimensões, inventário de materiais, ferramentas, restrições e critérios de aceitação de projetos físicos."
+---
+
+# Requisitos e inventário
+1. Especifique finalidade, ambiente, usuário, cargas/uso, dimensões externas ou internas, restrições e critério de sucesso. Diferencie obrigatórios, desejáveis e negociáveis.
+2. Inventarie materiais por ID, quantidade, comprimento, largura, espessura real, espécie/tipo se conhecida, condição, orientação do veio, defeitos e origem. Foto sem escala não fornece medidas confiáveis. Mesmo com escala, confirme medidas antes de corte.
+3. Registre ferramentas, capacidade de corte e furação, largura real do corte (kerf), tolerância, orçamento, experiência, supervisão e EPI adequado. Para eletrônica registre tensão, corrente, fonte, torque, carga e interface.
+4. Classifique cada parâmetro: confirmado pelo usuário, medido, referência externa, hipótese de projeto, calculado ou pendente. Use unidade explícita e fonte. Não converta hipótese em medição.
+5. Pergunte apenas informações que bloqueiam a próxima etapa; se viável, prossiga com cenário ilustrativo explicitamente identificado. Use `../../references/ficha-projeto.md` e `../../references/parametros-exemplo.json` como modelos, nunca como dados reais.
+6. Defina critérios verificáveis (encaixe, volume interno, estabilidade, ausência de arestas, resistência quando justificável). Revalide mudanças e mantenha registro.

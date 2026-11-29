@@ -1,0 +1,12 @@
+---
+name: engineering-design
+description: "Conceba e detalhe pequenos projetos de engenharia, mecanismos, circuitos de baixa tensão, maquetes e protótipos, comparando soluções viáveis."
+---
+
+# Concepção e engenharia
+- Traduzir a função em requisitos e interfaces: entradas, saídas, caminho das forças, movimentos, alimentação e restrições. Esboçar duas ou três alternativas se houver decisão relevante; comparar disponibilidade, custo, risco, manutenção, facilidade construtiva e desempenho.
+- Escolher geometria e materiais coerentes com processo real; dimensionar com equações, unidades, hipóteses e limites. Não atribuir capacidade de carga sem dados de material, fixação, apoios e condições; indicar necessidade de especialista para riscos estruturais relevantes.
+- Mecânica: diagramar eixos, mancais, folgas, batentes, transmissão e interferências ao longo do curso. Para par de engrenagens externas de mesmo módulo, d=m*z, a=m*(z1+z2)/2, razão de velocidades em magnitude z1/z2; verificar perfil, pressão, backlash, torque e proteção; círculo primitivo não é perfil de fabricação.
+- Eletrônica: somente protótipos de baixa tensão isolados para atividades educativas; verificar tensão, polaridade, corrente de pico/bloqueio, especificações de fonte, driver, proteção e dissipação. Não ligar motor diretamente a GPIO sem verificar driver; não orientar crianças a operar rede elétrica, baterias danificadas ou ferramentas perigosas.
+- Maquetes: explicitar escala, espessura que não escala, folgas e adesivo compatível. Fabricação digital: checar limites da máquina, material, orientação, tolerância, processo e riscos. Simulação não equivale a ensaio físico.
+- Use cálculo executável quando disponível, verifique unidades e ordem de grandeza. Registre a alternativa escolhida e por quê. Liste interfaces, BOM, testes funcionais e limites. Para casos simples, use os exemplos em `../../references/casos-teste.md`.
