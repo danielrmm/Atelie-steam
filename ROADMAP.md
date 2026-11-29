@@ -9,7 +9,7 @@
 | 0.7.6 | Integração de agente | MCP/API testado em ChatGPT, ou fallback de execução Python documentado; criação e revisão de projeto de ponta a ponta |
 | 0.8 | Fabricação | estoque, kerf, margens, restrição de rotação, sobras e alternativas dimensionais |
 | 0.8.1 | Conexões e integridade da revisão | localizar contatos planares; registrar propostas; verificar plano de corte e identidade da revisão; guia didático |
-| 0.8.2 | Conexões no CAD | modelar reforços, fixadores, operações e revisar BOM/plano; validar montagem |
+| 0.8.2 | Conexões no CAD — incremento inicial | sarrafos e furos passantes, BOM e plano linear; fixadores, furos cegos e trajetória permanecem pendentes |
 | 0.8.3 | Documentação de fabricação | fichas individuais, cotas, plano de corte legível e sequência de montagem ilustrada |
 | 0.9 | Caderno consolidado | automatizar todos os produtos; revisão cruzada, visual e de conteúdo |
 | 0.9.1 | Visualização realista fiel | render derivado da geometria; não substituir o CAD por conceito |

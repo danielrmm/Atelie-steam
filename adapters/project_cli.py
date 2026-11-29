@@ -76,6 +76,9 @@ def dispatch(req, root):
     if op in ('review_connections','audit_delivery'):
         import connections
         return getattr(connections,op)(**args)
+    if op in ('model_connections','plan_cleat_stock'):
+        import physical_connections
+        return getattr(physical_connections,op)(**args)
     if op=='export_connection_guide':
         from connection_guide import export_connection_guide
         return export_connection_guide(root=root,**args)

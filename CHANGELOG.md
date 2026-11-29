@@ -22,3 +22,8 @@
 - Contatos planares por pares de sólidos, registro explícito das soluções candidatas, ferramenta faltante e reforço não modelado.
 - Guia PDF com ilustrações vetoriais didáticas próprias e auditoria de consistência entre revisão, conexões e plano de corte.
 - 13 novos testes locais e 18 testes de fabricação aprovados. Nenhuma alteração de geometria do motor nem integração MCP.
+
+## 0.8.2 — Conexões físicas (incremento inicial)
+- Sarrafos de seção quadrada e posicionamento explícito, validação de contatos e interferências; revisão independente e inclusão no BOM.
+- Furações passantes em painéis planos; sem especificação automática de fixadores ou furação cega. Planejamento linear de sarrafos de seção comprada pronta.
+- Guia de conexões agora identifica IDs dos reforços. Doze novos testes específicos adicionados à regressão. Não valida resistência ou montagem física.

@@ -41,7 +41,8 @@ def export_connection_guide(project,root,records=None,available_tools=None):
     data=[[P(x,'Small') for x in ['Peças','Área (mm²)','Solução candidata','Pendência']]]
     for r in report['contacts']:
         pending=('; '.join(r['missing_tools']) if r['missing_tools'] else '—')
-        if r.get('method')=='cleat' and not r.get('reinforcements'):pending=('Sarrafo não modelado; '+pending)
+        if r.get('method')=='cleat':
+            pending=(('Sarrafos: '+', '.join(r['reinforcements'])+'; ') if r.get('reinforcements') else 'Sarrafo não modelado; ')+pending
         if r.get('method')=='angled':pending='Detalhar ângulo/reforço; '+pending
         if not r.get('method'):pending='Decidir a ligação'
         data.append([P(' / '.join(r['parts']),'Small'),P(f"{r['area_mm2']:.1f}",'Small'),P(METHODS[r['method']]['title'] if r['method'] else 'Sem decisão','Small'),P(pending,'Small')])
@@ -52,7 +53,7 @@ def export_connection_guide(project,root,records=None,available_tools=None):
         s=METHODS[method];story += [PageBreak(),P(s['title'],'Heading1'),P('Ilustração didática genérica (não é desenho cotado da união).','Small'),diagram(method),P('Como executar','Heading2')]
         for i,step in enumerate(s['steps'],1):story.append(P(f'{i}. {step}'))
         story += [P('Materiais e ferramentas','Heading2'),P('Materiais: '+(', '.join(s['materials']) or 'nenhum nesta interface')),P('Ferramentas: '+(', '.join(s['tools']) or 'nenhuma nesta interface')),P('Pendentes de confirmação: '+(', '.join(sorted(set(x for r in rs for x in r['missing_tools']))) or 'nenhuma declarada')) ,P('Aplicação no projeto','Heading2')]
-        for r in rs:story.append(P(' / '.join(r['parts'])+': '+r['rationale'],'Small'))
+        for r in rs:story.append(P(' / '.join(r['parts'])+': '+r['rationale']+(' | Reforços: '+', '.join(r['reinforcements']) if r.get('reinforcements') else ''),'Small'))
         story += [P('Limites e segurança','Heading2'),P(s['limits']),P('Adulto executa cortes, furos e colagem; criança participa da marcação e decoração sem acesso às ferramentas perigosas. Não usar antes de verificar estabilidade e ausência de pontas/farpas.')]
     story += [Spacer(1,8),P('Status: preliminar. Nenhuma validação estrutural ou física foi realizada.','Small')]
     def footer(c,doc):
