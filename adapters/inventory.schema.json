@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "units": {
+      "const": "mm"
+    },
+    "stock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$"
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10000
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10000
+          },
+          "thickness": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10000
+          },
+          "grain": {
+            "enum": [
+              "x",
+              "y",
+              "none"
+            ]
+          },
+          "status": {
+            "enum": [
+              "usable",
+              "reserved",
+              "inspect",
+              "discard"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "id",
+          "material",
+          "width",
+          "height",
+          "thickness",
+          "grain",
+          "status",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable",
+              "inspect"
+            ]
+          },
+          "processes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "processes",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "schema_version",
+    "revision",
+    "units",
+    "stock",
+    "tools"
+  ],
+  "additionalProperties": false
+}

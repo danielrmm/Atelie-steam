@@ -12,3 +12,8 @@
 ## 0.7.6 — Fluxo conversacional local
 - Operação `render_model` com projeções CAD reais e PNG estático; teste específico de casa, peça livre, preservação de revisão e rejeição de dados inválidos/sobrescrita.
 - Demonstração de criação/revisão de estante por comandos JSON, exportação de ambas as revisões e validação geométrica. Não é integração MCP remota.
+
+## 0.8 — Inventário e fabricação (primeiro incremento)
+- Contrato de estoque individual e ferramentas, triagem declaratória de processos; alocação retangular guilhotinada em múltiplos retalhos, com material, espessura, margem, kerf, orientação, rotação, sobras e peças não alocadas.
+- Cinco operações novas na CLI, incluindo comparação de alternativas e exportação gráfica do plano; 18 testes específicos incorporados à regressão. Exemplo fictício de estante em quatro larguras.
+- Sem baixa automática do estoque, otimização global, nesting de polígonos ou validação física. Plugin instalado e oficina web 0.4 não atualizados nesta rodada.

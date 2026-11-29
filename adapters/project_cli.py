@@ -67,6 +67,12 @@ def dispatch(req, root):
     if op=='render_model':
         from render_project import render_model
         return render_model(root=root,**args)
+    if op in ('validate_inventory','plan_cut','compare_alternatives','assess_processes'):
+        import fabrication
+        return getattr(fabrication,op)(**args)
+    if op=='export_cut_plan':
+        from render_cut_plan import export_cut_plan
+        return export_cut_plan(root=root,**args)
     raise ValueError('operação desconhecida')
 
 def main():
