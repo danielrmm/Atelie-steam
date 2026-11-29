@@ -12,5 +12,6 @@ def main():
         if args.browser:jobs.extend([['export_biblioteca.py',str(v04)],['test_biblioteca.py',str(v04)]])
         for job in jobs:subprocess.run([sys.executable,*job],cwd=S,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_project_cli.py')],cwd=ROOT,env=env,check=True)
+    subprocess.run([sys.executable,str(ROOT/'adapters/test_render_project.py')],cwd=ROOT,env=env,check=True)
     print('Regressões concluídas')
 if __name__=='__main__':main()

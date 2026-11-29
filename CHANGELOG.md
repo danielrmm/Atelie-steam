@@ -8,3 +8,7 @@
 - 0.3: oficina paramétrica e receita WoodSketch não validada externamente.
 - 0.2: pranchas, STEP e DXF.
 - 0.1: metodologia, requisitos, segurança, CAD inicial.
+
+## 0.7.6 — Fluxo conversacional local
+- Operação `render_model` com projeções CAD reais e PNG estático; teste específico de casa, peça livre, preservação de revisão e rejeição de dados inválidos/sobrescrita.
+- Demonstração de criação/revisão de estante por comandos JSON, exportação de ambas as revisões e validação geométrica. Não é integração MCP remota.

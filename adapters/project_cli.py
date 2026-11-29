@@ -64,6 +64,9 @@ def dispatch(req, root):
     if op=='modify_project': return modify_project(**args)
     if op=='verify_project': return verify_project(**args)
     if op=='export_project': return export_project(root=root,**args)
+    if op=='render_model':
+        from render_project import render_model
+        return render_model(root=root,**args)
     raise ValueError('operação desconhecida')
 
 def main():
