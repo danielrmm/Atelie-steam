@@ -59,7 +59,7 @@ def review_connections(project, records=None, available_tools=None):
     touched={p for c in contacts for p in c['parts']}
     return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,contact_count=len(rows),reviewed_count=len(declared),unreviewed_count=len(rows)-len(declared),isolated_parts=sorted(ids-touched),available_tools=available_tools,status='preliminar',limitations=['somente contato planar nominal por área; não identifica juntas com folga, linhas, pontos ou superfícies curvas','contato não significa que a interface precise de fixação','não valida adesão, resistência, montagem ou segurança; propostas não liberam fabricação'])
 
-def audit_delivery(project, cut_plan=None, connection_report=None):
+def audit_delivery(project, cut_plan=None, connection_report=None, hardware_result=None, hardware_required=False):
     from project_cli import check
     check(project); digest=fingerprint(project); ids={p['id'] for p in project['parts']}; checks={}
     def current(x):return isinstance(x,dict) and x.get('project_id')==project['project_id'] and x.get('revision')==project['revision'] and x.get('project_sha256')==digest
@@ -72,4 +72,12 @@ def audit_delivery(project, cut_plan=None, connection_report=None):
     expected={tuple(c['parts']) for c in planar_contacts(project)}
     reviewed=[tuple(c['parts']) for c in connection_report.get('contacts',[]) if c.get('method') in METHODS] if checks['conexoes_atualizadas'] else []
     checks['contatos_com_decisao']=checks['conexoes_atualizadas'] and set(reviewed)==expected and len(reviewed)==len(expected)
+    if hardware_required or hardware_result is not None or any(p.get('bores') for p in project['parts']):
+        checks['ferragens_atualizadas']=False
+        if isinstance(hardware_result,dict):
+            from hardware import model_hardware
+            try:
+                src=hardware_result['source_project']; fresh=model_hardware(src,src['revision'],hardware_result['hardware'])
+                checks['ferragens_atualizadas']=fresh==hardware_result and fresh['project']==project
+            except (KeyError,TypeError,ValueError):pass
     return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=digest,checks=checks,pending=[k for k,v in checks.items() if not v],status='preliminar',limitations=['confere identidade, revisão e cobertura; não revalida arquivo de corte ou prova execução','fichas, montagem, render, fixadores e segurança exigem revisão própria','não libera fabricação'])

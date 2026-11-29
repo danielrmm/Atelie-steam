@@ -27,3 +27,8 @@
 - Sarrafos de seção quadrada e posicionamento explícito, validação de contatos e interferências; revisão independente e inclusão no BOM.
 - Furações passantes em painéis planos; sem especificação automática de fixadores ou furação cega. Planejamento linear de sarrafos de seção comprada pronta.
 - Guia de conexões agora identifica IDs dos reforços. Doze novos testes específicos adicionados à regressão. Não valida resistência ou montagem física.
+
+## 0.8.2b
+- Furos cilíndricos espaciais reais, com validação de entrada e volume removido.
+- Envelopes nominais de parafuso, cavilha e cantoneira; registro de engajamento intencional, BOM separado, exportação e guia didático.
+- Auditoria de identidade das ferragens e regressão adicional; não constitui projeto executivo.

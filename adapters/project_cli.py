@@ -79,6 +79,12 @@ def dispatch(req, root):
     if op in ('model_connections','plan_cleat_stock'):
         import physical_connections
         return getattr(physical_connections,op)(**args)
+    if op in ('model_hardware','export_hardware'):
+        import hardware
+        return hardware.model_hardware(**args) if op=='model_hardware' else hardware.export_hardware(root=root,**args)
+    if op=='export_hardware_guide':
+        from hardware_guide import export_hardware_guide
+        return export_hardware_guide(root=root,**args)
     if op=='export_connection_guide':
         from connection_guide import export_connection_guide
         return export_connection_guide(root=root,**args)

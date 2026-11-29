@@ -32,7 +32,19 @@ def build(p):
         used.append(hole); a-=area(v2)
         solid=solid.cut(cq.Workplane(plane).polyline(v2).close().extrude(t).val())
     if not solid.isValid() or len(solid.Solids())!=1 or abs(solid.Volume()-a*t)>max(1e-5,a*t*1e-8): raise ValueError('sólido ou volume inválido')
-    return solid,a
+    # World-space straight bores; full cylindrical volume must be in remaining wood.
+    for bore in p.get('bores',[]):
+        entry,axis=map(cq.Vector,[bore['entry'],bore['axis']]); r=bore['diameter']/2; depth=bore['depth']
+        if abs(axis.Length-1)>1e-7 or not all(math.isfinite(x) for x in (*entry.toTuple(),*axis.toTuple(),r,depth)) or min(r,depth)<=0:raise ValueError('furação cilíndrica inválida')
+        # Entry must lie on a planar exterior face normal to the drill axis.
+        point=cq.Vertex.makeVertex(*entry.toTuple())
+        if not any(f.geomType()=='PLANE' and f.normalAt().dot(axis)<-.9999999 and f.distance(point)<1e-6 for f in solid.Faces()):raise ValueError('entrada de furação não está em face plana perpendicular')
+        tool=cq.Solid.makeCylinder(r,depth,entry,axis)
+        expected=math.pi*r*r*depth; removed=solid.intersect(tool).Volume()
+        if abs(removed-expected)>max(1e-6,expected*1e-7):raise ValueError('furação sai da madeira ou cruza recorte existente')
+        before=solid.Volume(); solid=solid.cut(tool)
+        if not solid.isValid() or len(solid.Solids())!=1 or abs(before-solid.Volume()-expected)>max(1e-6,expected*1e-7):raise ValueError('usinagem inválida')
+    return solid,solid.Volume()/t
 
 def house(w=450,d=400,e=320,t=15,r=100,o=20,door=180):
     if not all(math.isfinite(v) for v in (w,d,e,t,r,o,door)) or min(w,d,e,t,r,door)<=0 or o<0 or w<=4*t or d<=2*t or e<=t+door+20 or door>=w-4*t: raise ValueError('dimensões incompatíveis com piloto')
@@ -70,11 +82,13 @@ def export(parts,out):
     with (out/'pecas.csv').open('w',newline='',encoding='utf-8-sig') as f:
         wr=csv.writer(f,delimiter=';');wr.writerow(['ID','Peça','Bruto A mm','Bruto B mm','Espessura madeira mm','Volume líquido mm³','Observação'])
         for p,(shape,a) in zip(parts,shapes):
-            wr.writerow([p['id'],p['name'],*[round(v,3) if v is not None else '' for v in (p.get('blank') or [None,None,None])],round(shape.Volume(),3),p.get('note','')])
+            wr.writerow([p['id'],p['name'],*[round(v,3) if v is not None else '' for v in (p.get('blank') or [None,None,None])],round(shape.Volume(),3),p.get('note','')+(' | Furos espaciais: consultar furacoes.json; DXF não os representa.' if p.get('bores') else '')])
             doc=ezdxf.new();doc.units=4; m=doc.modelspace(); m.add_lwpolyline(p['profile'],close=True)
             for x,y,r in p.get('holes',[]):m.add_circle((x,y),r)
             for h in p.get('cutouts',[]):m.add_lwpolyline(h,close=True)
             path=out/f"{p['id']}-perfil-extrusao.dxf"; doc.saveas(path); assert not ezdxf.readfile(path).audit().errors
+    if any(p.get('bores') for p in parts):
+        (out/'furacoes.json').write_text(json.dumps({p['id']:p['bores'] for p in parts if p.get('bores')},ensure_ascii=False,indent=2))
     (out/'projeto.json').write_text(json.dumps({'units':'mm','parts':parts},ensure_ascii=False,indent=2))
     bb=compound.BoundingBox(); result=dict(parts=len(parts),reimported=len(loaded),interferences=0,volume_mm3=vol,step_volume_error_mm3=err,bounds_mm=[bb.xlen,bb.ylen,bb.zlen],dxf_audit=len(parts),notes='DXF = perfil de extrusão local, NÃO plano de corte de todas as chapas. Brutos estimados; não inclui tolerâncias ou juntas.')
     (out/'verificacao.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)); return result
