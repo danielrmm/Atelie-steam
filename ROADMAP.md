@@ -55,3 +55,7 @@ Massa/centro de gravidade, equilíbrio estático, caminhos de compressão, flex�
 
 ### 0.9.1d — documentação em duas camadas
 Implementação inicial: caderno do construtor, anexo técnico, moldes A4, mapa de furação, compras/tempo e histórico. Próxima 0.9.1e: validação integral dos 17 achados, quatro classes/casos previstos, testes humanos e correções.
+
+
+## 0.9.1e — validação integrada
+Quatro casos sintéticos e nove testes de aceitação; auditoria de documentos ampliada. Consulte `docs/validacao-0.9.1e.md`. Não encerrar o ciclo sem teste de host, engenharia resolvida e avaliação humana; 0.9.1e.1 prioriza essas lacunas.

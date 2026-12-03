@@ -72,3 +72,7 @@ Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integ
 
 ## 0.9.1d
 - export_print_templates, review_execution_plan, export_builder_documents, audit_builder_documents. Moldes vetoriais, documentos separados, validação de identidade e entradas; 17 testes específicos. Sem liberação de fabricação ou teste de impressão física.
+
+
+## 0.9.1e — validação integrada
+Quatro casos sintéticos e nove testes de aceitação; auditoria de documentos ampliada. Consulte `docs/validacao-0.9.1e.md`. Não encerrar o ciclo sem teste de host, engenharia resolvida e avaliação humana; 0.9.1e.1 prioriza essas lacunas.

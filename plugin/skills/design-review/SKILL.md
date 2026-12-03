@@ -57,3 +57,7 @@ Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na
 
 ## Prioridade 0.9.1d — documentação de construção em duas camadas
 Para projeto detalhado use `workflow.py` com `export_builder_documents`, conforme `docs/documentacao-0.9.1d.md`. Reutilize o caderno integrado e gere caderno do construtor, anexo técnico, mapa de furação e moldes A4 selecionados. Não invente dimensões, confirmação, preços, tempo, ferramentas, inspeções ou fixações. Revalide entradas de construção e triagem, mostre bloqueios e ações específicas; M2/M3 não liberam fabricação. Imprimir moldes a 100%, verificar 100 mm horizontal e 50 mm vertical fisicamente; distinguir perfil de seção de bruto, face A espelhada, furação lateral em XYZ. Criança somente em atividades seguras sem ferramentas, com adulto; sem tarefas obrigatórias. Custos/tempos parciais com base declarada. Preservar histórico e dados privados no Drive; no GitHub apenas código e testes.
+
+
+## Validação 0.9.1e
+Usar os critérios de `parametric-cad/engine/docs/validacao-0.9.1e.md` (relativos à raiz skills). Os testes sintéticos não comprovam projeto construível. Distinguir detecção, resolução e verificação; solicitar dados críticos específicos, propor alternativa e repetir o cálculo, sem transformar a lista de bloqueios em projeto final. Conferir seleção de moldes, contagem dos PDFs e etapas práticas ausentes. Nunca atribuir confirmação real, estoque medido ou ensaio a um cenário simulado.

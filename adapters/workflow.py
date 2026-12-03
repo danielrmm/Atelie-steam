@@ -82,7 +82,7 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     r.pop('current_operation',None);r.update(status='completed_preliminary',execution_mode='native',engine=engine_identity());return finish()
 
 def main():
-    parser=argparse.ArgumentParser(description='Fluxo 0.9.1d: verifique antes de modelar/entregar.');parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
+    parser=argparse.ArgumentParser(description='Fluxo 0.9.1e: verifique antes de modelar/entregar.');parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
     try:
         req=json.loads(Path(a.request).read_text(encoding='utf-8'));op=req['operation'];args=req.get('arguments',{})
         if op=='preflight':result=probe(**args);ok=result['native_available']
