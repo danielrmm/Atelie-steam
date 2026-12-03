@@ -38,3 +38,6 @@ Acione product-concept-design quando identidade visual, arranjo ou forma importa
 
 ## Consolidação visual 0.8.2f
 Use `export_visual_guide` para produtos de consulta quando VTK estiver disponível. Preserve `render_model` e `render_solid`. Use conceitos completos antes de detalhar quando houver decisão de forma; não forçar geração de imagens em alterações simples. Priorize visão de conjunto, vista de acesso, explodido identificável e detalhe de união com seção real. Apresente PNG diretamente, mantenha os dados computacionais separados. Regere planos de corte e conexões quando o CAD mudar; o guia visual não substitui os demais produtos.
+
+## Manual construtivo 0.8.3
+Para entrega de fabricação, use review_assembly e export_assembly_manual depois de modelagem e conexões. Defina sequência explícita (IDs, instrução e conferência); não deduza trajetória. Inclua técnicas, ferramentas e pendências por etapa. Preserve revisão, revalide planos de corte separadamente e entregue PDF/PNG antes dos dados computacionais.

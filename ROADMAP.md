@@ -28,3 +28,6 @@ Incremento 0.8.2de: concepção e renderização sólida VTK + GLB, mantendo 0.8
 
 ### Consolidação visual 0.8.2f
 Generalização das amostras: conceito completo, acabamento ilustrativo, chamadas ancoradas e setas de retorno nominal, seção CAD e recorte 3D, fichas iniciais com coordenadas. Próxima 0.8.3: cotas e furações detalhadas, montagem por etapas com conexões e ferramentas; 0.9 caderno integrado. Fotorrealismo avançado depois.
+
+### 0.8.3 — manual por etapas
+Implementação inicial do manual com sequência explícita, preparação, imagens CAD, técnicas e fichas, relatórios de conexões e ferragens revalidados. Próxima 0.9: caderno de fabricação integrado, planos de corte, BOM de chapas/sarrafos/ferragens, referências, revisão cruzada e experiência de consulta. Ensaios físicos e host/iPad permanecem pendentes.

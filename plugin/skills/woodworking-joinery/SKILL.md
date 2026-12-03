@@ -11,3 +11,6 @@ Produza ficha por solução: função, material, ferramentas, peças, geometria,
 
 ## Referências externas — 0.8.2c
 Consultar reference-library quando seleção de junta for incerta; distinguir experimento de autor de especificação validada. Usar manuais de fabricantes e fontes técnicas, validar em retalho e não generalizar capacidade.
+
+## Manual construtivo 0.8.3
+Defina técnicas e interfaces explícitas no relatório de conexões; o manual deve explicar as uniões no momento em que as peças e reforços aparecem. Incluir furo de passagem, pré-furo e profundidade a partir do registro nominal, ferramenta e ensaio. Não presumir grampos, adesivos, ferragens comerciais ou resistência; colagem proposta requer confirmação.

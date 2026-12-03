@@ -40,3 +40,6 @@ Use render_solid do motor empacotado (VTK opcional; leia docs/design-visual-0.8.
 
 ## Consolidação visual 0.8.2f
 `export_visual_guide` usa o CAD verificado sem editar geometria. Leia `engine/docs/visual-0.8.2f.md` no pacote (checkout: docs/visual-0.8.2f.md). Forneça acabamentos por ID, deslocamentos XYZ explícitos, plano/recorte de detalhe e seleção de fichas; nunca trate textura como especificação física. Preserve export_project, render_model e render_solid. O guia não substitui CAD, DXF, planos de corte e manual executivo.
+
+## Manual construtivo 0.8.3
+O motor inclui `review_assembly` e `export_assembly_manual`; leia `engine/docs/manual-0.8.3.md`. Usam os sólidos e relatórios existentes, sem alterar schema. VTK necessário à exportação visual; revisão textual independente. Não inventar render se indisponível.

@@ -25,3 +25,6 @@ Use product-concept-design antes do CAD quando forma/identidade forem relevantes
 
 ## 0.8.2f
 Priorizar conceitos completos, acabamento simulado e guia visual por revisão; `export_visual_guide` usa CAD e não aprova montagem. Separar dados pessoais, manter fallback HLR e revisar imagens.
+
+## Manual construtivo 0.8.3
+Para fabricação, defina explicitamente etapas, IDs novos, instrução e conferência. Use review_assembly e export_assembly_manual; não deduza trajetórias nem invente fixações. Recalcule contatos e ferragens, mostre pendências, ferramentas ausentes e tarefas familiares. Entregue manual PDF, imagens e fichas separadas; plano de corte da mesma revisão continua obrigatório.

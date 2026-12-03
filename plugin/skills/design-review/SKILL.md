@@ -38,3 +38,6 @@ Conferir identidade do objeto, distinção real das alternativas, legibilidade d
 
 ## Consolidação visual 0.8.2f
 Conferir relatório guia-visual.json e hash da revisão, materiais ilustrativos, IDs visíveis/ocultos, chamadas e setas, seções e tabelas de coordenadas. Corrigir imagens ilegíveis antes da entrega. Uma seta inversa não é prova de montagem; seção 2D não prova resistência. Não usar conceito gerado para verificar geometria. Se VTK não disponível, declarar fallback e não inventar imagens. Status de fabricação permanece independente.
+
+## Manual construtivo 0.8.3
+Conferir cobertura de IDs exatamente uma vez, integridade de relatórios e hash, contatos sem decisão, acessórios não disponíveis, fixadores e bores, detalhes e legibilidade do PDF. Não confundir ordem nominal com trajetória, nem relatório de pendências com liberação. Revisar em retalhos e montagem a seco por adulto.

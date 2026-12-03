@@ -41,3 +41,6 @@ Entregue perspectiva preenchida legível e vistas de interior quando úteis; res
 
 ## Consolidação visual 0.8.2f
 Gerar `export_visual_guide` com cores/acabamentos explícitos por peça e textura indicativa, IDs ancorados em pixels visíveis, deslocamentos fornecidos, seções reais e recortes 3D de uniões quando pertinentes. Revisar todas as PNG, indicar oclusões, usar chamadas legíveis; setas são deslocamentos ilustrativos, não trajetórias comprovadas. Para fichas, usar perfil local e tabelas de vértices, recortes, furos e bores espaciais; verificar bruto e distinção entre extrusão longitudinal e espessura. Não inferir áreas de colagem: indicar interfaces selecionadas e verificadas na seção. Explicar a técnica para iniciante, identificar ferramentas/grampos ausentes, sem liberar fabricação. Complementar cotas e sequência com documentação específica quando necessário.
+
+## Manual construtivo 0.8.3
+Use export_assembly_manual com etapas explícitas, registros de conexão e ferragens validados e detalhes de seção quando pertinentes. Cada etapa mostra peças novas em verde, duas vistas CAD e IDs; conferir oclusão e legibilidade. Incorporar esquemas de técnica e seção nominal de fixadores, explicar preparação e conferência. Fichas completas em PNG separados; o manual não inclui o plano de corte.

@@ -53,3 +53,6 @@ Novas operações: review_concepts, link_concept, render_solid. Consulte ../docs
 
 ### export_visual_guide — 0.8.2f
 Gera PNG de acabamento principal/posterior, explodido identificado opcional, seção e recorte 3D de união opcionais, fichas por componente e relatório de revisão. Argumentos e exemplo: [visual-0.8.2f.md](../docs/visual-0.8.2f.md). VTK opcional, não altera CAD, sem liberação de fabricação.
+
+## 0.8.3 — manual construtivo
+`review_assembly(project, stages, records, available_tools, hardware_result, connection_report, family)` verifica cobertura, revisão e pendências. `export_assembly_manual` adiciona PDF, PNG de etapas, detalhes opcionais e fichas; `root` é fornecido pelo CLI. Consulte `docs/manual-0.8.3.md`. Não libera fabricação.

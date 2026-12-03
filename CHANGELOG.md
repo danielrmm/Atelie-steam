@@ -44,3 +44,8 @@
 - Consolidado fluxo de conceito completo e guia visual reutilizável com acabamento, explodido identificado, seção/recorte de união e fichas por perfil.
 - Regressão gráfica com Mesa/EGL no runner.
 - 11 testes específicos novos; documentação executiva integral permanece em 0.8.3.
+
+## 0.8.3
+- `review_assembly` e `export_assembly_manual`, sequência explícita e cobertura de peças, conexões e ferragens revalidadas.
+- PDF por etapas, duas vistas CAD, detalhes de seção, esquemas didáticos e fichas separadas, pendências e tarefas familiares.
+- 14 novos testes; nenhum novo motor CAD ou alteração do schema.
