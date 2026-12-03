@@ -13,3 +13,6 @@ description: "Conceba e detalhe pequenos projetos de engenharia, mecanismos, cir
 
 ## Referências externas — 0.8.2c
 Use reference-library para comparar soluções e transferir princípios, não copiar planos. Riscos bloqueantes não são compensados por custo; justificar alternativas e recalcular todas as dimensões, cargas e interfaces.
+
+## Design e visualização 0.8.2de
+Separe conceito de dimensionamento. Transforme atributos em geometria e registre quais permanecem apenas visuais ou pendentes. Use review_concepts e link_concept; não atribua aprovação estética automática.

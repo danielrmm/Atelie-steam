@@ -91,6 +91,12 @@ def dispatch(req, root):
     if op in ('plan_reference_search','validate_reference','compare_reference_solutions','catalog_references','search_reference_catalog','link_reference_decisions'):
         import reference_library
         return getattr(reference_library,op)(**args)
+    if op in ('review_concepts','link_concept'):
+        import concept_design
+        return getattr(concept_design,op)(**args)
+    if op=='render_solid':
+        from render_solid import render_solid
+        return render_solid(root=root,**args)
     raise ValueError('operação desconhecida')
 
 def main():

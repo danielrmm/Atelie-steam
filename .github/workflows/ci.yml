@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install -r requirements-observed.txt
+      - run: python -m pip install -r requirements-observed.txt -r requirements-visual.txt
       - run: python -m playwright install --with-deps chromium
       - name: Regressão completa
         env:

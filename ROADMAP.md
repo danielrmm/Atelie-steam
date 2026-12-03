@@ -21,3 +21,7 @@ Não confundir Pages com servidor de CAD. Priorizar operações leves locais no 
 
 ### Incremento transversal 0.8.2c
 Biblioteca de referências: pesquisa PT/EN, análise, comparação e adaptação rastreável, catálogo privado. Mantém 0.8.3 como documentação construtiva; expansão de domínios, Sheets e busca semântica posteriores.
+
+
+## 0.8.2de
+Incremento 0.8.2de: concepção e renderização sólida VTK + GLB, mantendo 0.8.2c. Próximo 0.8.2f: comunicação visual, explodido identificado, detalhes; 0.8.3 fichas e manual, 0.9 caderno.

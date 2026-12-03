@@ -35,3 +35,6 @@ Para perfis inclinados, mostrar seção transversal e ângulo relativo à horizo
 
 ## Referências externas — 0.8.2c
 Documentos devem atribuir fontes e explicar decisões de adaptação. Preferir desenhos próprios derivados do CAD; imagens externas somente se pertinentes e direitos permitirem. Não confundir imagem de referência com modelo verificado.
+
+## Design e visualização 0.8.2de
+Entregue perspectiva preenchida legível e vistas de interior quando úteis; reserve HLR para desenho técnico. Explodido com deslocamentos explícitos e folha de peças, IDs e legenda; cores não são acabamento. Não usar imagens de outra geometria. Renderizar e revisar; indicar se ferragens omitidas.

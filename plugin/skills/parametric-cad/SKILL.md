@@ -34,3 +34,6 @@ Usar scripts/paineis_livres.py para perfis poligonais simples extrudados com fur
 
 ## Referências externas — 0.8.2c
 Use `engine/adapters/reference_library.py` via CLI conforme documentação. `link_reference_decisions` mantém sidecar e hash/revisão; não altera schema geométrico. Executar CAD, cortes e revisão das conexões com ferramentas existentes.
+
+## Design e visualização 0.8.2de
+Use render_solid do motor empacotado (VTK opcional; leia docs/design-visual-0.8.2de.md). Exporta PNG preenchido, GLB em metros Y-up, folha de peças; valide contra CAD. Não substituir STEP por malha, nem fingir ferragens externas incluídas.

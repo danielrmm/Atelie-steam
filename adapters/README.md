@@ -46,3 +46,7 @@ Teste: `python adapters/test_connections.py`; exemplo público: `python examples
 
 ## Referências 0.8.2c
 Seis operações locais: `plan_reference_search`, `validate_reference`, `compare_reference_solutions`, `catalog_references`, `search_reference_catalog`, `link_reference_decisions`. Consulte `../docs/referencias-0.8.2c.md`. Pesquisa real é executada pelo agente via web, não pela CLI.
+
+
+## 0.8.2de
+Novas operações: review_concepts, link_concept, render_solid. Consulte ../docs/design-visual-0.8.2de.md. Instale requirements-visual.txt da raiz quando possível; render_model permanece alternativa sem VTK.

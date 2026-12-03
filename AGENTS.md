@@ -18,3 +18,7 @@
 
 ## Referências 0.8.2c
 - Use reference-library e docs/referencias-0.8.2c.md; pesquisa nativa PT/EN, nível de acesso e origem por afirmação, segurança independente, catálogo privado seletivo, sidecar vinculado à revisão; nenhuma API ou scraper novo.
+
+
+## 0.8.2de
+Use product-concept-design antes do CAD quando forma/identidade forem relevantes. VTK opcional em render_solid; fallback render_model, sem falsa alegação. Preserve rastreabilidade e revisão; imagens conceituais separadas.

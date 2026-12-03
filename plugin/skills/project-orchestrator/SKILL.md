@@ -32,3 +32,6 @@ Priorizar marcenaria nas versões 0.7–1.0, preservar mecânica existente. Para
 
 ## Pesquisa de referências — 0.8.2c
 Quando referências contribuírem materialmente, acione `reference-library` após requisitos e antes da concepção, ou retome em qualquer fase. Exploração independente não exige CAD. Integre decisões rastreáveis ao motor; não repetir pesquisa se uma alteração simples já está definida. Registre origem, acesso, licença, pendências e sidecar da revisão.
+
+## Design e visualização 0.8.2de
+Acione product-concept-design quando identidade visual, arranjo ou forma importarem; compare conceitos antes do CAD. Use referência e requisitos existentes, não force em ajustes simples. Escolha provisória explicitamente. Use render_solid quando disponível; preserve render_model como fallback.

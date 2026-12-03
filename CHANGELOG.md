@@ -35,3 +35,7 @@
 
 ## 0.8.2c — Biblioteca de referências
 - Skill transversal, registro configurável de fontes, seis operações locais de planejamento, análise, comparação, catálogo e rastreabilidade. Sem API ou scraper, sem mudança no schema CAD. 18 testes iniciais; regressão remota a executar.
+
+
+## 0.8.2de
+0.8.2de: skill de conceito, review_concepts/link_concept, render_solid com VTK headless opcional, GLB e folha de componentes; 12 testes novos.
