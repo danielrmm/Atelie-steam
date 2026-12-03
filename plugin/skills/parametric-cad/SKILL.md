@@ -49,3 +49,6 @@ Leia `engine/docs/caderno-0.9.md` e acione a CLI com `plan_materials`, `export_f
 
 ## 0.9.1a — execução comprovada (prioridade sobre roteamento anterior)
 Para detalhamento, criação/revisão e caderno use `engine/adapters/workflow.py` (stdlib) e o contrato `engine/docs/fluxo-0.9.1a.md`. Valide brief; `run_workflow` lança preflight e CLI nativa, guarda requisições/saídas e retorno. `preflight` independente testa CAD ou caderno. Preserve CLI de baixo nível para operações auxiliares. Não usar fallback como caderno normal. Se indisponível ou interrompido, declarar causa conhecida e modo degradado, sem afirmar execução. Verificar que `workflow-report.json` está em `completed_preliminary`, hash correto e outputs existentes; maturidade M2 é geometria, não segurança.
+
+## Ciclo corretivo 0.9.1b
+Leia engine/docs/construtibilidade-0.9.1b.md. Reuse model_connections e model_hardware; execute review_construction pelo workflow.py e revalide após cada revisão. As tolerâncias referenciam blank A/B/T, não XYZ; não alterar automaticamente CAD ou inventar medida real. Preservar JSON de revisão e registros separados.

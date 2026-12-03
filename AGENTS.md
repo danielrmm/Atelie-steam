@@ -34,3 +34,6 @@ Para projeto destinado à fabricação, use export_fabrication_book com sequênc
 
 ## 0.9.1a — fluxo corretivo
 Para projeto detalhado, use `adapters/workflow.py` com brief confirmado e `run_workflow` para criar, alterar e exportar caderno; veja `docs/fluxo-0.9.1a.md`. Operações de baixo nível continuam para exploração/testes. Reutilize dados, confirme classe/envelope e casos de uso, não invente ferramentas ou confirmação. Registre execução nativa ou falha/mode degradado na capa e resposta; não substitua silenciosamente. Maturidade M0–M2 não aprova fabricação. Guarde brief, relatório e histórico de revisão no Drive; não no GitHub.
+
+## 0.9.1b — Engenharia construtiva
+Use `construction_design` após M2. Pesquise materiais e técnicas, compare candidatos, defina funções de cada interface, dados reais ou pendências específicas, referências comerciais e parâmetros de instalação. Não chamar um envelope de ferragem de fixação especificada. Vincule tolerâncias ao bruto CAD e ao processo, não aceite cálculo irrelevante. Reavalie após alteração de revisão. No fluxo protegido, `review_construction` registra M3 apenas para completude declarativa; `require_construction=true` para entrega que exige especificações, nunca liberação. Preserve caderno preliminar para estudo explicitamente rotulado; registros do anexo técnico ainda separados. Não publicar dados pessoais.

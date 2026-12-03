@@ -4,15 +4,17 @@ from pathlib import Path
 from project_brief import validate_brief,readiness,compare_revisions,digest
 from environment_check import probe,call_native,engine_identity
 
-def run_workflow(brief,request,root,timeout=180):
+def run_workflow(brief,request,root,timeout=180,construction=None,require_construction=False):
     gate=validate_brief(brief);root=Path(root);root.mkdir(parents=True,exist_ok=True);run=Path(tempfile.mkdtemp(prefix=brief['project_id']+'-exec-',dir=root));r=dict(brief=gate,execution_mode='not_run',status='blocked_requirements',calls=[],fabrication_released=False)
     (run/'brief.json').write_text(json.dumps(brief,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
     def finish():
         tmp=run/'workflow-report.tmp';tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');os.replace(tmp,run/'workflow-report.json');return dict(directory=str(run),**r)
     op=request.get('operation');a=request.get('arguments',{})
-    if op not in ('create_project','modify_project','export_fabrication_book'):raise ValueError('operação de alto nível não suportada')
+    if op not in ('create_project','modify_project','export_fabrication_book','review_construction'):raise ValueError('operação de alto nível não suportada')
     pid=a.get('project_id') if op=='create_project' else a.get('project',{}).get('project_id')
     if pid!=brief['project_id']:raise ValueError('brief pertence a outro projeto')
+    if op=='review_construction' and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
+    if type(require_construction) is not bool:raise ValueError('require_construction deve ser booleano')
     r.update(operation=op,request_sha256=digest(request),maturity=readiness(brief))
     if not gate['ready_for_detailed_model']:return finish()
     # Persist progress before launching native processes; interruption is never success.
@@ -29,13 +31,33 @@ def run_workflow(brief,request,root,timeout=180):
     if op=='export_fabrication_book':
         p=a['project'];v=verify(p,'01-verify');r['maturity']=readiness(brief,p,v)
         if r['maturity']['maturity']!='M2':r.update(status='blocked_geometry_or_envelope',execution_mode='native_failed' if v is None else 'native');return finish()
+    if op=='export_fabrication_book' and (construction is not None or require_construction):
+        if not isinstance(construction,dict) or set(construction)-{'materials','decisions','fit_checks','catalog','hardware_result'}:
+            r.update(status='blocked_construction',execution_mode='native',construction_issue='fornecer especificações da revisão');return finish()
+        report=native(dict(operation='review_construction',arguments=dict(brief=brief,project=p,**construction)),'01-construction');r['construction']=report
+        if report is None or (require_construction and not report.get('specification_complete')):
+            r.update(status='blocked_construction',execution_mode='native_failed' if report is None else 'native');return finish()
+        if require_construction:
+            # The current PDF consumes legacy records, not the full construction sidecar.
+            actual=a.get('assignments',{});specs={x['part']:x['specification'] for x in report['materials']};expected=report.get('legacy_connection_report')
+            actual_records=a.get('records') or [];expected_records=[] if expected is None else [dict(parts=x['parts'],method=x['method'],rationale=x['rationale'],reinforcements=x.get('reinforcements',[])) for x in expected['contacts'] if x.get('method')]
+            def canonical(records):
+                return sorted([dict(parts=sorted(x['parts']),method=x['method'],rationale=x['rationale'],reinforcements=sorted(x.get('reinforcements',[]))) for x in records],key=lambda x:x['parts'])
+            compatible=expected is not None and set(actual)==set(specs) and all(actual[k].get('material')==specs[k]['material'] for k in specs) and canonical(actual_records)==canonical(expected_records) and a.get('hardware_result')==construction.get('hardware_result') and a.get('stock_basis') in ('measured','purchase_quote')
+            if not compatible:
+                r.update(status='blocked_construction',execution_mode='native',construction_issue='materiais, origem do estoque, conexões ou ferragens do caderno divergem da revisão construtiva');return finish()
+        r['maturity']['maturity']=report['maturity']
     result=native(request,'02-'+op)
     if result is None:
         r.update(status='native_failed',execution_mode='native_failed',degraded_label='MODO DEGRADADO — execução principal falhou; não substituir silenciosamente.');return finish()
     if op=='export_fabrication_book':
         r['maturity']=readiness(brief,p,v,result.get('audit'));r['result']=result
+        if r.get('construction',{}):r['maturity']['maturity']=r['construction']['maturity']
         bookdir=Path(result.get('directory','')).resolve()
         if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not (bookdir/'caderno.pdf').is_file() or not (bookdir/'manifesto.json').is_file():r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    elif op=='review_construction':
+        r['construction']=result;r['result']=result;r['maturity']={**result['geometry'],'maturity':result['maturity']}
+        if not result['specification_complete']:r.update(status='requires_construction_revision',execution_mode='native');return finish()
     else:
         p=result;v=verify(p,'03-verify');r['maturity']=readiness(brief,p,v);r['result']=p
         if op=='modify_project':r['revision_history']=compare_revisions(a['project'],p)

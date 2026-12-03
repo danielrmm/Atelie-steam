@@ -62,3 +62,6 @@ Consulte ../docs/caderno-0.9.md para plan_materials, export_fabrication_book e a
 
 ## Entrada de projeto detalhado 0.9.1a
 Leia `../docs/fluxo-0.9.1a.md`. Execute `python adapters/workflow.py requisicao.json --output-root pasta_nova` com `validate_brief`, `preflight` ou `run_workflow`. Este é o caminho de agente para criar, alterar e exportar caderno com brief e registro de execução. O `project_cli.py` permanece a interface nativa de baixo nível; não confundir chamada declarada com execução.
+
+## 0.9.1b
+Leia `docs/construtibilidade-0.9.1b.md`. Novas operações `search_material_catalog`, `propose_connection_methods`, `tolerance_stack`, `select_screw_candidates`, `review_construction`. Revisão protegida via workflow.py; `require_construction` opcional para exportação. Mantém modo preliminar e toda interface anterior.

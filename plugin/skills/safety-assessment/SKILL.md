@@ -15,3 +15,6 @@ Avaliar riscos de maneira independente das declarações de tutoriais; seguranç
 
 ## 0.9.1a — classificação e limites
 Classes A/B/C são internas e não normas. Tratar cargas e mau uso previsível conforme a função real, inclusive móveis de chão e brinquedos pequenos. Não aplicar automaticamente limites numéricos universais sem fonte e escopo. M0–M2 e integridade documental não aprovam fabricação nem uso. Obter informação bloqueante específica ou redesenhar alternativa, sem falsa garantia.
+
+## Ciclo corretivo 0.9.1b
+Avalie independentemente a segurança de métodos e peças, não deduza capacidade de carga ou ausência de pontas reais apenas pela triagem nominal. Limites de borda, engajamento, tolerância e apoio precisam de base contextual. M3 não libera fabricação ou uso; estrutura e estabilidade serão 0.9.1c.

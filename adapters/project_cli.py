@@ -109,6 +109,9 @@ def dispatch(req, root):
     if op in ('plan_materials','audit_fabrication_book','export_fabrication_book'):
         import fabrication_book
         return fabrication_book.export_fabrication_book(root=root,**args) if op=='export_fabrication_book' else getattr(fabrication_book,op)(**args)
+    if op in ('search_material_catalog','tolerance_stack','select_screw_candidates','review_construction','propose_connection_methods'):
+        import construction_design
+        return getattr(construction_design,op)(**args)
     raise ValueError('operação desconhecida')
 
 def main():

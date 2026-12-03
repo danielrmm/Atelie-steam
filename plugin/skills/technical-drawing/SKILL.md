@@ -50,3 +50,6 @@ O caderno 0.9 reúne vistas CAD, planos de corte identificados, medidas em tabel
 
 ## 0.9.1a — procedência da entrega
 Para caderno normal usar `run_workflow` com `export_fabrication_book`; conferir resultado real e relatório. Se o caminho nativo falhar e for produzido apenas um material alternativo, marcar MODO DEGRADADO na capa e resposta, informar exatamente verificações não executadas. Não entregar desenho inventado. Manter brief/histórico/relatório separados até integração editorial 0.9.1d.
+
+## Ciclo corretivo 0.9.1b
+Caderno com especificações deve usar gate require_construction, estoque medido/cotado e registros coerentes; as especificações ainda ficam em sidecar. Não omitir reservas de ajuste ou indicar corte final quando dependente de medição. Mapas de furação, moldes e integração editorial são 0.9.1d.

@@ -19,3 +19,6 @@ Separe conceito de dimensionamento. Transforme atributos em geometria e registre
 
 ## 0.9.1a — resolver requisitos antes do CAD
 Use brief de classe/escala confirmados; apresente consequências da alternativa e proponha decisões fundamentadas, alternativas e dados específicos faltantes. Identifique carga humana inclusive em classe B, uso previsível, condições de instalação, dimensões e restrições. Não deduza resistência do CAD. M2 não resolve M3; dimensionamento de juntas e verificações estruturais serão incrementos corretivos próprios.
+
+## Ciclo corretivo 0.9.1b
+Leia engine/docs/construtibilidade-0.9.1b.md na skill parametric-cad. Proponha e compare técnicas por função, materiais, ferramentas e riscos; use triagem de comprimento somente com critérios contextualizados. Vincule tolerâncias à geometria e processo. Revise decisões com CLI, preserve M3 declarativo e não prometa resistência.

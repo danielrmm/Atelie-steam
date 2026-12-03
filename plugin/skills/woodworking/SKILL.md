@@ -32,3 +32,6 @@ Para telhado inclinado, definir vão, elevação, ângulo, espessura normal, bei
 
 ## Referências externas — 0.8.2c
 Use reference-library para comparar juntas, métodos e materiais. Priorize pesquisa de Instructables, Woodgears, Ana White e fontes técnicas; verificar ferramentas, licenças, espessuras e fixações. Registre decisão por IDs e reexecute CAD e fabricação.
+
+## Ciclo corretivo 0.9.1b
+Consulte catálogo comercial e fontes técnicas, meça espessura e considere folga, acabamento e reserva. Use stock medido/cotado para decisões construtivas; distinguir peças de ajuste em montagem. Não presuma grampos, gabaritos ou ferramentas. Aplique técnicas compatíveis e teste em retalho por adulto.

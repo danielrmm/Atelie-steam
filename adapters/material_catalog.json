@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "consulted": "2026-12-03",
+  "items": [
+    {
+      "id": "GUARARAPES-MDF-STANDARD-12",
+      "kind": "sheet",
+      "label": "MDF cru Standard 12 mm",
+      "manufacturer": "Guararapes",
+      "material": "MDF",
+      "nominal_mm": [
+        2750,
+        1850,
+        12
+      ],
+      "source": "https://www.guararapes.com.br/produto/mdf-standard/",
+      "basis": "Página de produto: dimensão nominal 2750 × 1850 mm; 12 mm consta nas espessuras.",
+      "availability": "unconfirmed"
+    },
+    {
+      "id": "GUARARAPES-MDF-STANDARD-18",
+      "kind": "sheet",
+      "label": "MDF cru Standard 18 mm",
+      "manufacturer": "Guararapes",
+      "material": "MDF",
+      "nominal_mm": [
+        2750,
+        1850,
+        18
+      ],
+      "source": "https://www.guararapes.com.br/produto/mdf-standard/",
+      "basis": "Página de produto: dimensão nominal 2750 × 1850 mm; 18 mm consta nas espessuras.",
+      "availability": "unconfirmed"
+    },
+    {
+      "id": "BIGFER-CHIPBOARD-4X30",
+      "kind": "screw",
+      "label": "Parafuso madeira cabeça panela Chipboard 4 × 30 mm",
+      "manufacturer": "Bigfer",
+      "diameter_mm": 4,
+      "length_mm": 30,
+      "source": "https://www.bigfer.com.br/parafuso-p-madeira-cabecapanela-chipboard/",
+      "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
+      "availability": "unconfirmed",
+      "product_code": "CA10121891"
+    },
+    {
+      "id": "TEKBOND-MADEIRA-100",
+      "kind": "adhesive",
+      "label": "Cola Madeira 100 g",
+      "manufacturer": "Tekbond",
+      "pack_g": 100,
+      "source": "https://www.tekbond.com.br/produtos/colas-e-adesivos/cola-pva/cola-madeira",
+      "basis": "Fabricante indica união madeira-madeira e secagem total de 24–48 h conforme condições. Não estabelece capacidade estrutural da junta.",
+      "availability": "unconfirmed"
+    },
+    {
+      "id": "BIGFER-CHIPBOARD-4X20",
+      "kind": "screw",
+      "label": "Parafuso madeira cabeça panela Chipboard 4 × 20 mm",
+      "manufacturer": "Bigfer",
+      "diameter_mm": 4,
+      "length_mm": 20,
+      "source": "https://www.bigfer.com.br/parafuso-p-madeira-cabecapanela-chipboard/",
+      "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
+      "availability": "unconfirmed",
+      "product_code": "CA10121861"
+    },
+    {
+      "id": "BIGFER-CHIPBOARD-4X25",
+      "kind": "screw",
+      "label": "Parafuso madeira cabeça panela Chipboard 4 × 25 mm",
+      "manufacturer": "Bigfer",
+      "diameter_mm": 4,
+      "length_mm": 25,
+      "source": "https://www.bigfer.com.br/parafuso-p-madeira-cabecapanela-chipboard/",
+      "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
+      "availability": "unconfirmed",
+      "product_code": "CA10121881"
+    },
+    {
+      "id": "BIGFER-CHIPBOARD-4X35",
+      "kind": "screw",
+      "label": "Parafuso madeira cabeça panela Chipboard 4 × 35 mm",
+      "manufacturer": "Bigfer",
+      "diameter_mm": 4,
+      "length_mm": 35,
+      "source": "https://www.bigfer.com.br/parafuso-p-madeira-cabecapanela-chipboard/",
+      "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
+      "availability": "unconfirmed",
+      "product_code": "CA10121901"
+    },
+    {
+      "id": "BIGFER-CHIPBOARD-4X40",
+      "kind": "screw",
+      "label": "Parafuso madeira cabeça panela Chipboard 4 × 40 mm",
+      "manufacturer": "Bigfer",
+      "diameter_mm": 4,
+      "length_mm": 40,
+      "source": "https://www.bigfer.com.br/parafuso-p-madeira-cabecapanela-chipboard/",
+      "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
+      "availability": "unconfirmed",
+      "product_code": "CA10121911"
+    }
+  ]
+}

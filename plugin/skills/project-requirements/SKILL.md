@@ -16,3 +16,6 @@ Use reference-library para classificar fatos da fonte, estimativas e propostas; 
 
 ## 0.9.1a — ficha estruturada e confirmação
 Use `../parametric-cad/engine/docs/fluxo-0.9.1a.md` e `validate_brief` antes de detalhar. Classe A/B/C interna, confirmação explícita de finalidade/escala e envelope externo XYZ; classe C exige uso ocupável/escalável e ergonomia confirmada, cargas humanas declaradas. Classe B também pode suportar pessoas e exigir travamento/ancoragem. Não presumir apoio, ferramentas, usuários ou dimensões reais; registre fonte de cada dado. Orçamento/prazo podem permanecer pendentes quando não bloqueiam a próxima etapa. Não exigir formulário extenso de ideias simples; aproveite a conversa e mostre consequências de escala antes de confirmar.
+
+## Ciclo corretivo 0.9.1b
+Além do brief, registre material medido ou catálogo/cotação com evidência, dimensões reais e tolerâncias, capacidade de corte e furação. Não confunda disponibilidade nominal com estoque real. Reuse dados confirmados.

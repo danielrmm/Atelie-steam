@@ -42,3 +42,10 @@ Implementado: planos por tipo de material, PDF navegável, fichas paisagem, audi
 - 0.9.1d: caderno do construtor e anexo técnico, moldes A4, mapas de furação, tarefas, custo/prazo e histórico.
 - 0.9.1e: testes completos de objetos distintos e avaliação humana.
 - 0.9.2 e 0.9.3: inventário, integração e empacotamento após correções; 1.0 após validação prática.
+
+### Ciclo corretivo 0.9.1
+- 0.9.1a: requisitos, classe, preflight e registros de execução (implementado).
+- 0.9.1b: catálogo inicial, triagem de comprimentos, verificação construtiva e tolerâncias vinculadas ao CAD (implementação inicial; ferragens e apoios ainda exigem validação específica).
+- 0.9.1c: caminho de cargas, estabilidade, estrutura e critérios de segurança contextualizados.
+- 0.9.1d: caderno do construtor e anexo técnico, moldes A4 e mapa de furação, compras, custo e tempo, histórico.
+- 0.9.1e: testes integrados e validação humana dos achados, antes de 0.9.2 e 1.0.

@@ -14,3 +14,6 @@ Consultar reference-library quando seleção de junta for incerta; distinguir ex
 
 ## Manual construtivo 0.8.3
 Defina técnicas e interfaces explícitas no relatório de conexões; o manual deve explicar as uniões no momento em que as peças e reforços aparecem. Incluir furo de passagem, pré-furo e profundidade a partir do registro nominal, ferramenta e ensaio. Não presumir grampos, adesivos, ferragens comerciais ou resistência; colagem proposta requer confirmação.
+
+## Ciclo corretivo 0.9.1b
+Especifique função, técnica, adesivo, preparação, prensagem/cura, fixador e furações; use review_construction, model_hardware e a seleção dimensional. Cada face de sarrafo exige decisão física. Não adote mínimos universais de borda/engajamento. Ferragens nominais e contato livre ainda demandam verificações específicas. Explique etapas a iniciantes.

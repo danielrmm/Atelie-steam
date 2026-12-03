@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,subprocess,sys,tempfile,time
 from project_brief import digest
-VERSION='0.9.1a'
+VERSION='0.9.1b'
 CLI=Path(__file__).with_name('project_cli.py')
 
 def engine_identity():

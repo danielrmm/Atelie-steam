@@ -58,3 +58,8 @@ Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integ
 - Brief estruturado, classe e envelope confirmados, requisitos por uso, maturidade M0–M2 e registro de diferenças entre revisões.
 - `verify_project` acrescenta hash e limites XYZ, preservando interface existente.
 - Testes e fluxo de agente atualizados; aprovação de fabricação não automatizada.
+
+## 0.9.1b
+- Catálogo comercial inicial referenciado; pesquisa nominal, intervalos de tolerância e triagem dimensional de parafusos.
+- Propostas por contato, revisão construtiva vinculada ao CAD, materiais, ferramentas, conexões, ferragens revalidadas e ajustes.
+- M3 de completude declarativa, revisão nativa pelo lançador e gate opcional de caderno com coerência das entradas; não libera fabricação.
