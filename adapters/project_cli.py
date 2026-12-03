@@ -112,6 +112,12 @@ def dispatch(req, root):
     if op in ('search_material_catalog','tolerance_stack','select_screw_candidates','review_construction','propose_connection_methods'):
         import construction_design
         return getattr(construction_design,op)(**args)
+    if op in ('estimate_mass','screen_stability','beam_screen','review_technical'):
+        import structural_checks
+        return getattr(structural_checks,op)(**args)
+    if op=='review_safety_geometry':
+        from safety_geometry import review_safety_geometry
+        return review_safety_geometry(**args)
     raise ValueError('operação desconhecida')
 
 def main():

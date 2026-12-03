@@ -63,3 +63,9 @@ Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integ
 - Catálogo comercial inicial referenciado; pesquisa nominal, intervalos de tolerância e triagem dimensional de parafusos.
 - Propostas por contato, revisão construtiva vinculada ao CAD, materiais, ferramentas, conexões, ferragens revalidadas e ajustes.
 - M3 de completude declarativa, revisão nativa pelo lançador e gate opcional de caderno com coerência das entradas; não libera fabricação.
+
+## 0.9.1c
+- Massa e centro de gravidade dos sólidos, triagem de tombamento por polígono de apoio e cargas explícitas, caminho de compressão, flexão analítica restrita.
+- Inventário de aberturas e registro de riscos por classe e uso, critérios rastreáveis e benchmark de playground opt-in.
+- Cinco operações novas; revisão técnica integrada ao lançador e gate opcional de caderno; M2/M3 preservados, não libera fabricação.
+- 28 testes específicos; relatórios separados, verificação física e estrutural completa pendentes.

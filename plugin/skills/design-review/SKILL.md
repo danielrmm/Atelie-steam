@@ -50,3 +50,7 @@ Confira brief, classe/envelope confirmados, hash e relatório real do `workflow.
 
 ## Ciclo corretivo 0.9.1b
 Recalcule contatos e valide materiais, decisões, ferragens, tolerâncias e registros de revisão. Verifique que os cálculos de ajuste correspondam à função e peças reais. M3 é completude declarativa limitada, não resistência, ensaio, estabilidade ou aprovação. Não aprovar com pendências nem confundir caderno preliminar com executivo.
+
+
+## 0.9.1c — Estrutura e segurança
+Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na revisão CAD e brief confirmados. Verifique densidades e fontes, apoios, cargas de uso e mau uso, caminhos de compressão e flexão quando o modelo analítico couber. Revalide especificações construtivas com as entradas da 0.9.1b. Consulte `skills/parametric-cad/engine/docs/estrutura-0.9.1c.md` no pacote. Se houver bloqueios, proponha correções concretas e recalcule. `require_technical_screen=true` no fluxo de exportação implica também revisão construtiva; não equivale a liberação. Não use limiares universais de segurança; CPSC playground é benchmark opcional, nunca aprovação de brinquedos. Mantenha M2/M3; não atribua M4–M6 com esta triagem. Não ensaie carga com criança; considerar profissional quando houver carga humana/ocupação. Entregue o relatório de hipóteses, cálculos e bloqueios separado do caderno até 0.9.1d.

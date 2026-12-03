@@ -22,3 +22,7 @@ Use brief de classe/escala confirmados; apresente consequências da alternativa 
 
 ## Ciclo corretivo 0.9.1b
 Leia engine/docs/construtibilidade-0.9.1b.md na skill parametric-cad. Proponha e compare técnicas por função, materiais, ferramentas e riscos; use triagem de comprimento somente com critérios contextualizados. Vincule tolerâncias à geometria e processo. Revise decisões com CLI, preserve M3 declarativo e não prometa resistência.
+
+
+## 0.9.1c — Estrutura e segurança
+Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na revisão CAD e brief confirmados. Verifique densidades e fontes, apoios, cargas de uso e mau uso, caminhos de compressão e flexão quando o modelo analítico couber. Revalide especificações construtivas com as entradas da 0.9.1b. Consulte `skills/parametric-cad/engine/docs/estrutura-0.9.1c.md` no pacote. Se houver bloqueios, proponha correções concretas e recalcule. `require_technical_screen=true` no fluxo de exportação implica também revisão construtiva; não equivale a liberação. Não use limiares universais de segurança; CPSC playground é benchmark opcional, nunca aprovação de brinquedos. Mantenha M2/M3; não atribua M4–M6 com esta triagem. Não ensaie carga com criança; considerar profissional quando houver carga humana/ocupação. Entregue o relatório de hipóteses, cálculos e bloqueios separado do caderno até 0.9.1d.

@@ -50,3 +50,7 @@ Leia `../parametric-cad/engine/docs/fluxo-0.9.1a.md`. Exploração e design conc
 
 ## Ciclo corretivo 0.9.1b
 Após M2, use propose_connection_methods e review_construction pelo workflow.py. Resolva decisões e redesenhe em caso de bloqueio, não apenas repita avisos. Reaproveite os dados de ferramentas, não presuma grampos. Para entrega com especificações, forneça construction e require_construction=true ao lançador. Caderno preliminar pode ser solicitado para estudo; nunca liberação.
+
+
+## 0.9.1c — Estrutura e segurança
+Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na revisão CAD e brief confirmados. Verifique densidades e fontes, apoios, cargas de uso e mau uso, caminhos de compressão e flexão quando o modelo analítico couber. Revalide especificações construtivas com as entradas da 0.9.1b. Consulte `skills/parametric-cad/engine/docs/estrutura-0.9.1c.md` no pacote. Se houver bloqueios, proponha correções concretas e recalcule. `require_technical_screen=true` no fluxo de exportação implica também revisão construtiva; não equivale a liberação. Não use limiares universais de segurança; CPSC playground é benchmark opcional, nunca aprovação de brinquedos. Mantenha M2/M3; não atribua M4–M6 com esta triagem. Não ensaie carga com criança; considerar profissional quando houver carga humana/ocupação. Entregue o relatório de hipóteses, cálculos e bloqueios separado do caderno até 0.9.1d.

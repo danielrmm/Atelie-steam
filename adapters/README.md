@@ -65,3 +65,7 @@ Leia `../docs/fluxo-0.9.1a.md`. Execute `python adapters/workflow.py requisicao.
 
 ## 0.9.1b
 Leia `docs/construtibilidade-0.9.1b.md`. Novas operações `search_material_catalog`, `propose_connection_methods`, `tolerance_stack`, `select_screw_candidates`, `review_construction`. Revisão protegida via workflow.py; `require_construction` opcional para exportação. Mantém modo preliminar e toda interface anterior.
+
+
+## 0.9.1c — Estrutura e segurança
+Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na revisão CAD e brief confirmados. Verifique densidades e fontes, apoios, cargas de uso e mau uso, caminhos de compressão e flexão quando o modelo analítico couber. Revalide especificações construtivas com as entradas da 0.9.1b. Consulte `docs/estrutura-0.9.1c.md` no motor. Se houver bloqueios, proponha correções concretas e recalcule. `require_technical_screen=true` no fluxo de exportação implica também revisão construtiva; não equivale a liberação. Não use limiares universais de segurança; CPSC playground é benchmark opcional, nunca aprovação de brinquedos. Mantenha M2/M3; não atribua M4–M6 com esta triagem. Não ensaie carga com criança; considerar profissional quando houver carga humana/ocupação. Entregue o relatório de hipóteses, cálculos e bloqueios separado do caderno até 0.9.1d.
