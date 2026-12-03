@@ -52,3 +52,6 @@ Implementado: planos por tipo de material, PDF navegável, fichas paisagem, audi
 
 ### 0.9.1c — Triagem estrutural e segurança (implementação inicial)
 Massa/centro de gravidade, equilíbrio estático, caminhos de compressão, flexão de prisma, riscos e aberturas, revisão técnica vinculada ao fluxo. Não constitui dimensionamento completo. Próxima 0.9.1d: documentação em duas camadas, moldes A4/1:1, mapas de furação, compras, tarefas, custos/prazo e histórico; depois 0.9.1e: validação integral, inclusive limitações da engenharia estrutural, e teste direto no host.
+
+### 0.9.1d — documentação em duas camadas
+Implementação inicial: caderno do construtor, anexo técnico, moldes A4, mapa de furação, compras/tempo e histórico. Próxima 0.9.1e: validação integral dos 17 achados, quatro classes/casos previstos, testes humanos e correções.

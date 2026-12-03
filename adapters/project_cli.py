@@ -115,6 +115,12 @@ def dispatch(req, root):
     if op in ('estimate_mass','screen_stability','beam_screen','review_technical'):
         import structural_checks
         return getattr(structural_checks,op)(**args)
+    if op=='export_print_templates':
+        from print_templates import export_print_templates
+        return export_print_templates(root=root,**args)
+    if op in ('export_builder_documents','audit_builder_documents','review_execution_plan'):
+        import builder_documents as m
+        return getattr(m,op)(root=root,**args) if op=='export_builder_documents' else getattr(m,op)(**args)
     if op=='review_safety_geometry':
         from safety_geometry import review_safety_geometry
         return review_safety_geometry(**args)

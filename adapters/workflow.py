@@ -10,10 +10,10 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     def finish():
         tmp=run/'workflow-report.tmp';tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');os.replace(tmp,run/'workflow-report.json');return dict(directory=str(run),**r)
     op=request.get('operation');a=request.get('arguments',{})
-    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical'):raise ValueError('operação de alto nível não suportada')
+    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical','export_builder_documents'):raise ValueError('operação de alto nível não suportada')
     pid=a.get('project_id') if op=='create_project' else a.get('project',{}).get('project_id')
     if pid!=brief['project_id']:raise ValueError('brief pertence a outro projeto')
-    if op in ('review_construction','review_technical') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
+    if op in ('review_construction','review_technical','export_builder_documents') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
     if type(require_construction) is not bool or type(require_technical_screen) is not bool:raise ValueError('gates devem ser booleanos')
     if require_technical_screen:require_construction=True
     r.update(operation=op,request_sha256=digest(request),maturity=readiness(brief))
@@ -29,6 +29,10 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
         r.update(status='native_running',execution_mode='in_progress',current_operation=req['operation']);finish()
         c=call_native(req,run,label,timeout);result=c.pop('result');r['calls'].append(c);finish();return result if c['ok'] else None
     def verify(p,label):return native(dict(operation='verify_project',arguments=dict(project=p)),label)
+    if op=='export_builder_documents':
+        if construction is not None or technical is not None or require_construction or require_technical_screen:raise ValueError('fornecer construção e triagem nas entradas de export_builder_documents; esta entrega permanece estudo')
+        p=a['project'];v=verify(p,'01-verify');r['maturity']=readiness(brief,p,v)
+        if r['maturity']['maturity']!='M2':r.update(status='blocked_geometry_or_envelope',execution_mode='native_failed' if v is None else 'native');return finish()
     if op=='export_fabrication_book':
         p=a['project'];v=verify(p,'01-verify');r['maturity']=readiness(brief,p,v)
         if r['maturity']['maturity']!='M2':r.update(status='blocked_geometry_or_envelope',execution_mode='native_failed' if v is None else 'native');return finish()
@@ -62,6 +66,9 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
         if r.get('construction',{}):r['maturity']['maturity']=r['construction']['maturity']
         bookdir=Path(result.get('directory','')).resolve()
         if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not (bookdir/'caderno.pdf').is_file() or not (bookdir/'manifesto.json').is_file():r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    elif op=='export_builder_documents':
+        r['result']=result;r['maturity']['maturity']=result['maturity'];bookdir=Path(result.get('directory','')).resolve()
+        if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not all((bookdir/n).is_file() for n in ('caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf','manifesto.json')):r.update(status='document_integrity_failed',execution_mode='native');return finish()
     elif op=='review_technical':
         r['technical']=result;r['result']=result;r['maturity']=result['maturity']
         if result['blockers']:r.update(status='requires_technical_revision',execution_mode='native');return finish()
@@ -75,7 +82,7 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     r.pop('current_operation',None);r.update(status='completed_preliminary',execution_mode='native',engine=engine_identity());return finish()
 
 def main():
-    parser=argparse.ArgumentParser(description='Fluxo 0.9.1c: verifique antes de modelar/entregar.');parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
+    parser=argparse.ArgumentParser(description='Fluxo 0.9.1d: verifique antes de modelar/entregar.');parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
     try:
         req=json.loads(Path(a.request).read_text(encoding='utf-8'));op=req['operation'];args=req.get('arguments',{})
         if op=='preflight':result=probe(**args);ok=result['native_available']

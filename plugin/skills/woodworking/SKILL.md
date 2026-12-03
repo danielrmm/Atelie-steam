@@ -35,3 +35,6 @@ Use reference-library para comparar juntas, métodos e materiais. Priorize pesqu
 
 ## Ciclo corretivo 0.9.1b
 Consulte catálogo comercial e fontes técnicas, meça espessura e considere folga, acabamento e reserva. Use stock medido/cotado para decisões construtivas; distinguir peças de ajuste em montagem. Não presuma grampos, gabaritos ou ferramentas. Aplique técnicas compatíveis e teste em retalho por adulto.
+
+## Prioridade 0.9.1d — documentação de construção em duas camadas
+Para projeto detalhado use `workflow.py` com `export_builder_documents`, conforme `docs/documentacao-0.9.1d.md`. Reutilize o caderno integrado e gere caderno do construtor, anexo técnico, mapa de furação e moldes A4 selecionados. Não invente dimensões, confirmação, preços, tempo, ferramentas, inspeções ou fixações. Revalide entradas de construção e triagem, mostre bloqueios e ações específicas; M2/M3 não liberam fabricação. Imprimir moldes a 100%, verificar 100 mm horizontal e 50 mm vertical fisicamente; distinguir perfil de seção de bruto, face A espelhada, furação lateral em XYZ. Criança somente em atividades seguras sem ferramentas, com adulto; sem tarefas obrigatórias. Custos/tempos parciais com base declarada. Preservar histórico e dados privados no Drive; no GitHub apenas código e testes.

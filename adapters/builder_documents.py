@@ -1,0 +1,151 @@
+"""Practical and technical views of the same native fabrication revision."""
+from pathlib import Path
+import json,math,tempfile,os,hashlib
+from html import escape
+from collections import Counter
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak,Table,TableStyle,Image
+from pypdf import PdfReader,PdfWriter
+from pypdf.errors import PdfReadError
+from connections import fingerprint
+from project_brief import readiness,compare_revisions,digest
+from print_templates import export_print_templates,drilling_map,require
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write_json(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False))
+def load(p):return json.loads(Path(p).read_text())
+def number(x):return type(x) in (int,float) and math.isfinite(x) and x>=0
+
+def review_execution_plan(stages,plan=None,family=False):
+    """Only explicit estimates; no invented prices/durations or child operations."""
+    plan=plan or {};require(isinstance(plan,dict) and set(plan)<={'purchases','steps','difficulty','basis'},'planejamento inválido')
+    purchases=plan.get('purchases',[]);steps=plan.get('steps',[]);require(isinstance(purchases,list) and isinstance(steps,list),'listas de compras e atividades')
+    for x in purchases:
+        require(isinstance(x,dict) and set(x)=={'item','quantity','unit','unit_price_brl','basis'} and all(isinstance(x[k],str) and x[k].strip() for k in ('item','unit','basis')) and number(x['quantity']) and x['quantity']>0 and (x['unit_price_brl'] is None or number(x['unit_price_brl'])),'compra inválida')
+    indices=[]
+    for x in steps:
+        require(isinstance(x,dict) and set(x)=={'stage','minutes','basis','adult','child'} and type(x['stage']) is int and 1<=x['stage']<=len(stages) and x['stage'] not in indices and (x['minutes'] is None or number(x['minutes'])) and all(isinstance(x[k],str) and x[k].strip() for k in ('basis','adult')),'etapa prática inválida');indices.append(x['stage'])
+        # Child activity uses constrained non-tool options. No task is compulsory.
+        require(x['child'] in ('none','choose_colors','draw_ideas','identify_shapes','observe_from_safe_distance') and (family or x['child']=='none'),'atividade infantil inválida')
+    require(plan.get('difficulty','unknown') in ('unknown','beginner','intermediate','advanced'),'dificuldade inválida')
+    require(isinstance(plan.get('basis','não informado'),str) and plan.get('basis','não informado').strip(),'base de estimativa')
+    return dict(purchases=purchases,steps=steps,difficulty=plan.get('difficulty','unknown'),basis=plan.get('basis','não informado'),priced_subtotal_brl=round(sum(x['quantity']*x['unit_price_brl'] for x in purchases if x['unit_price_brl'] is not None),2) if any(x['unit_price_brl'] is not None for x in purchases) else None,unpriced_items=[x['item'] for x in purchases if x['unit_price_brl'] is None],minutes_known=sum(x['minutes'] for x in steps if x['minutes'] is not None) if any(x['minutes'] is not None for x in steps) else None,missing_time_stages=[i for i in range(1,len(stages)+1) if not any(x['stage']==i and x['minutes'] is not None for x in steps)],limitations=['subtotal parcial de itens declarados; não é orçamento completo','tempo parcial sem cura/espera/deslocamento se não registrados','criança afastada de ferramentas, corte, furação, cola e peças instáveis; atividade somente se adulto confirmar condição segura'])
+
+def _consistent(project,book,construction,report):
+    if report is None:return
+    specs={x['part']:x['specification'] for x in report['materials']}
+    require(set(specs)==set(book['assignments']) and all(s is not None and book['assignments'][k]['material']==s['material'] for k,s in specs.items()),'materiais do caderno divergem ou estão incompletos')
+    require(book.get('hardware_result')==construction.get('hardware_result'),'ferragens do caderno divergem')
+    old=report.get('legacy_connection_report');require(old is not None,'conexões ainda sem tradução fiel para manual legado; revisar')
+    def key(r):return (tuple(sorted(r['parts'])),r['method'],r['rationale'],tuple(sorted(r.get('reinforcements',[]))))
+    expected=sorted(key(x) for x in old['contacts'] if x.get('method'))
+    require(sorted(key(x) for x in book.get('records') or [])==expected,'conexões do caderno divergem')
+
+def pdf(path,title,project,story):
+    styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='TitleX',fontName='Helvetica-Bold',fontSize=23,leading=27,textColor=HexColor('#193e3c'),spaceAfter=15));styles.add(ParagraphStyle(name='HeadX',fontName='Helvetica-Bold',fontSize=15,leading=19,spaceBefore=12,spaceAfter=7,textColor=HexColor('#193e3c')));styles.add(ParagraphStyle(name='BodyX',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=6));styles.add(ParagraphStyle(name='SmallX',parent=styles['BodyX'],fontSize=8,leading=11))
+    p=lambda s,sty='BodyX':Paragraph(escape(str(s)),styles[sty]);flow=[p(title,'TitleX')]
+    for x in story:
+        if isinstance(x,tuple):flow.append(p(x[1],x[0]))
+        elif isinstance(x,str):flow.append(p(x))
+        else:flow.append(x)
+    def footer(c,d):c.setFont('Helvetica',8);c.setFillColor(HexColor('#52645f'));c.drawString(40,22,f"{project['project_id']} R{project['revision']:03d} | Estudo - não liberado");c.drawRightString(A4[0]-40,22,str(d.page))
+    SimpleDocTemplate(str(path),pagesize=A4,leftMargin=40,rightMargin=40,topMargin=40,bottomMargin=40).build(flow,onFirstPage=footer,onLaterPages=footer)
+
+def flat(x,prefix=''):
+    if isinstance(x,dict):
+        for k,v in x.items():yield from flat(v,prefix+'.'+k if prefix else k)
+    elif isinstance(x,list):
+        if all(not isinstance(v,(dict,list)) for v in x):yield f'{prefix}: '+', '.join(map(str,x))
+        else:
+            for i,v in enumerate(x,1):yield from flat(v,f'{prefix} [{i}]')
+    else:yield f'{prefix}: {x if x is not None else "não informado"}'
+
+def _audit_builder_documents(project,directory):
+    from fabrication_book import audit_fabrication_book
+    d=Path(directory);r=load(d/'manifesto.json');checks={}
+    checks['revision']=r['project_sha256']==fingerprint(project) and r['revision']==project['revision'] and r['project_id']==project['project_id']
+    actual={p.relative_to(d).as_posix() for p in d.rglob('*') if p.is_file() and p!=d/'manifesto.json'};checks['files']=actual==set(r['files']) and all((d/k).is_file() and sha(d/k)==v for k,v in r['files'].items())
+    checks['required']=all((d/k).is_file() for k in ('caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf','99-dados/entradas.json','99-dados/revisao.json','caderno-integrado/manifesto.json','moldes/moldes.json'))
+    checks['legacy']=audit_fabrication_book(project,d/'caderno-integrado')['document_integrity']
+    t=load(d/'moldes/moldes.json');checks['templates']=t['project_sha256']==fingerprint(project) and {p['id'] for p in t['parts']}==set(r['template_ids']) and all(len(PdfReader(d/'moldes'/p['file']).pages)==p['pages'] for p in t['parts'])
+    checks['pdf_pages']=all(len(PdfReader(d/k).pages)==n for k,n in r['pages'].items())
+    return dict(checks=checks,document_integrity=all(checks.values()),fabrication_released=False)
+
+def audit_builder_documents(project,directory):
+    try:return _audit_builder_documents(project,directory)
+    except (OSError,ValueError,KeyError,TypeError,IndexError,PdfReadError) as e:return dict(document_integrity=False,checks={},error=str(e),fabrication_released=False)
+
+def renumber(w):
+    from io import BytesIO
+    from reportlab.pdfgen import canvas
+    for i,p in enumerate(w.pages,1):
+        b=BytesIO();width,height=float(p.mediabox.width),float(p.mediabox.height);c=canvas.Canvas(b,pagesize=(width,height));c.setFillColor(HexColor('#ffffff'));c.rect(width-100,15,72,18,stroke=0,fill=1);c.setFillColor(HexColor('#52645f'));c.setFont('Helvetica',8);c.drawRightString(width-40,22,str(i));c.save();b.seek(0);p.merge_page(PdfReader(b).pages[0])
+
+def export_builder_documents(project,brief,book,root,construction=None,technical=None,execution_plan=None,previous_project=None,template_ids=None,overlap=15):
+    from project_cli import verify_project
+    from fabrication_book import export_fabrication_book
+    from construction_design import review_construction
+    from structural_checks import review_technical
+    import shutil
+    g=readiness(brief,project,verify_project(project));require(g['maturity']=='M2','requisitos/envelope/geom. não confirmados')
+    require(isinstance(book,dict) and not {'project','root'}&set(book),'entradas do caderno inválidas')
+    book=dict(book);confirmed_tools=brief['fields']['tools']['value'];require(book.get('available_tools') is None or set(book['available_tools'])==set(confirmed_tools),'ferramentas do caderno divergem do brief');book['available_tools']=confirmed_tools
+    con=review_construction(brief,project,**construction) if construction is not None else None;_consistent(project,book,construction,con)
+    tech=review_technical(brief,project,construction=construction,**technical) if technical is not None else None
+    if con:g['maturity']=con['maturity']
+    if previous_project is not None:verify_project(previous_project)
+    history=compare_revisions(previous_project,project) if previous_project is not None else None
+    plan=review_execution_plan(book['stages'],execution_plan,book.get('family',False));root=Path(root);root.mkdir(parents=True,exist_ok=True);dest=root/f"{project['project_id']}-R{project['revision']:03d}-construtor"
+    if dest.exists():raise FileExistsError('entrega já existe; preservar revisão')
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+      tmp=Path(tmp);out=tmp/'entrega';out.mkdir();data=out/'99-dados';data.mkdir()
+      old=export_fabrication_book(project=project,root=tmp,**book);shutil.move(old['directory'],out/'caderno-integrado');base=out/'caderno-integrado'
+      tpl=export_print_templates(project,tmp,template_ids,overlap);shutil.move(tpl['directory'],out/'moldes')
+      blocks=list(old['pending']);blocks+=['especificação construtiva não fornecida'] if con is None else con['blockers'];blocks+=['triagem técnica não fornecida'] if tech is None else tech['blockers'];blocks=list(dict.fromkeys(blocks))
+      headings=lambda x:('HeadX',x); small=lambda x:('SmallX',x)
+      # front matter for builder; use the existing native chapters, not copied stale PDF.
+      from PIL import Image as PILImage
+      with PILImage.open(base/'vistas/principal.png') as im: iw,ih=im.size
+      sc=min(480/iw,310/ih);hero=Image(str(base/'vistas/principal.png'),width=iw*sc,height=ih*sc)
+      stock_label={'hypothetical':'hipotético (não confirmado)','measured':'informado como medido','purchase_quote':'informado por cotação'}[old['stock_basis']]
+      difficulty={'unknown':'não estimada','beginner':'iniciante','intermediate':'intermediária','advanced':'avançada'}[plan['difficulty']]
+      s=[f"{book.get('title') or project['project_id']} | R{project['revision']:03d}",f"Maturidade {g['maturity']} — ESTUDO, NÃO LIBERADO PARA FABRICAÇÃO",hero,'Acabamento simulado a partir do CAD. Consulte as vistas e fichas para medidas.',headings('Como consultar'), 'Preparação e decisões · vistas · materiais e cortes · montagem. Anexo técnico e moldes em arquivos separados.',PageBreak(),headings('Antes de começar'),f"{old['allocated']}/{old['parts']} componentes alocados. Estoque: {stock_label}.", 'Confirme materiais, ferramentas, fixações e condições de segurança. Consulte os bloqueios do anexo técnico antes de cortar.',headings('Ferramentas confirmadas no brief'),', '.join(brief['fields']['tools']['value']) or 'Nenhuma informada',headings('Compras e tempo'),f"Dificuldade declarada: {difficulty}. Base: {plan['basis']}"]
+      for x in plan['purchases']:s.append(f"{x['item']} | {x['quantity']:g} {x['unit']} | preço unitário: {'não informado' if x['unit_price_brl'] is None else 'R$ %.2f'%x['unit_price_brl']} | {x['basis']}")
+      s += [f"Subtotal de itens precificados: {plan['priced_subtotal_brl'] if plan['priced_subtotal_brl'] is not None else 'não calculado'} BRL; não é orçamento total.",f"Tempo parcial conhecido: {plan['minutes_known'] if plan['minutes_known'] is not None else 'não estimado'} min. Etapas sem tempo: {plan['missing_time_stages']}.",headings('Montagem e participação familiar')]
+      for x in plan['steps']:s.append(f"Etapa {x['stage']}: adulto — {x['adult']}; criança — {dict(none='nenhuma tarefa',choose_colors='escolher cores',draw_ideas='desenhar ideias',identify_shapes='identificar formas seguras',observe_from_safe_distance='observar a distância segura')[x['child']]}. Tempo: {x['minutes'] if x['minutes'] is not None else 'não estimado'} min. {x['basis']}")
+      s+=plan['limitations'];s += [headings('Moldes e fichas'),'Moldes separados por peça, A4 a 100%. Medir 100 mm horizontal e 50 mm vertical em cada folha. Alinhar cruzes com mesmas coordenadas e sobrepor folhas. Perfil nominal, não compensar corte sem verificar tolerâncias. Fichas no caderno integrado; furos no mapa separado.']
+      if con:
+        s.append(headings('Como conectar as peças'))
+        for x in con['contacts']:
+            d=x['decision'];s += [f"{' / '.join(x['parts'])} — {dict(glue='colagem',cleat='reforço com sarrafo',screw='parafuso',dowel='cavilha',contact_only='contato livre',angled='encontro inclinado')[d['method']]}: {d['procedure']}",f"Conferência: {d['inspection']}; ferramentas: {', '.join(d['tools'])}"]+[small(i) for i in x['issues']]
+            if d['method'] in ('glue','cleat'):s.append('Preparação: '+d['spec']['surface_preparation']+'; prensagem: '+d['spec']['pressing']+'; cura: '+d['spec']['cure'])
+      front=tmp/'pratico.pdf';pdf(front,'Caderno do construtor',project,s)
+      w=PdfWriter();w.append(str(front),outline_item='Preparação e decisões',import_outline=False)
+      orig=PdfReader(base/'caderno.pdf');chap=old['chapters'];require(len(chap)>=5,'capítulos incompletos')
+      for i in range(3):w.append(orig,pages=(chap[i][1]-1,chap[i+1][1]-1),outline_item=chap[i][0],import_outline=False)
+      renumber(w);w.write(str(out/'caderno-construtor.pdf'));w.close()
+      # Full provenance and plain language summary; raw numeric results also JSON.
+      s=[f"Maturidade {g['maturity']}; integridade documental não é aprovação.",headings('Bloqueios e ações'),*blocks,headings('Requisitos e origem')]
+      for k,v in brief['fields'].items():s.append(f"{k} | {v['status']} | {v['value']} | {v['basis']}")
+      s += [headings('Histórico de revisões')]+(list(flat(history)) if history else ['Revisão anterior não fornecida; histórico não inferido.'])
+      if con:
+        s += [headings('Especificações e tolerâncias')]
+        for x in con['materials']:s.extend(small(q) for q in flat(x))
+        for x in con['contacts']:s.extend(small(q) for q in flat(x))
+        for x in con['fit_checks']:s.extend(small(q) for q in flat(x))
+      if tech:
+        for k in ('mass','stability','load_paths','beams','safety','limitations'):
+            s += [headings(k)]+[small(q) for q in flat(tech[k])]
+      s += [headings('Referências e rastreabilidade'),f"SHA-256 CAD: {fingerprint(project)}",'Entradas, registros completos e hashes em 99-dados. Referências de conceito e pesquisa também no caderno integrado.']
+      annex=tmp/'tecnico.pdf';pdf(annex,'Anexo técnico',project,s);w=PdfWriter();w.append(str(annex),outline_item='Requisitos e verificações',import_outline=False);w.append(orig,pages=(chap[3][1]-1,chap[4][1]-1),outline_item='Referências e verificações do caderno',import_outline=False);renumber(w);w.write(str(out/'anexo-tecnico.pdf'));w.close()
+      s=['Referência: face A = início da extrusão; B = final. Coordenadas locais u/v; no molde A espelhar em u. Para furo passante A/B, entrada e eixo tabelados a partir de A. Furos laterais exigem referência XYZ e gabarito específico. Profundidades nominais; confirme procedimento e limites de furação.']
+      for p in project['parts']:
+        s += [headings(p['id']+' — '+p['name']),small(f"Origem XYZ {p['origin']}; u {p['u']}; normal {p['normal']}")];rs=drilling_map(p)
+        if not rs:s.append('Nenhuma furação modelada.')
+        for r in rs:s.append(f"{r['id']} | face {r['face']} | Ø {r['diameter_mm']:g} mm | profundidade {r['depth_mm']:g} mm | u/v {r['local_uv_mm']} | entrada XYZ {r['entry_xyz_mm']} | eixo {r['axis_xyz']}")
+      pdf(out/'mapa-furacao.pdf','Mapa de furação',project,s)
+      write_json(data/'entradas.json',dict(project=project,brief=brief,book=book,construction=construction,technical=technical,execution_plan=execution_plan,previous_project=previous_project,template_ids=template_ids,overlap=overlap));write_json(data/'revisao.json',dict(maturity=g,construction=con,technical=tech,history=history,execution_plan=plan,blockers=blocks,fabrication_released=False))
+      r=dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),maturity=g['maturity'],template_ids=[x['id'] for x in tpl['parts']],pages={k:len(PdfReader(out/k).pages) for k in ('caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf')},template_pages=sum(x['pages'] for x in tpl['parts']),blockers=blocks,fabrication_released=False,files={p.relative_to(out).as_posix():sha(p) for p in out.rglob('*') if p.is_file()});write_json(out/'manifesto.json',r);audit=audit_builder_documents(project,out);require(audit['document_integrity'],'auditoria dos documentos falhou');os.replace(out,dest)
+    return dict(directory=str(dest),**r,audit=audit)

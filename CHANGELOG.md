@@ -69,3 +69,6 @@ Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integ
 - Inventário de aberturas e registro de riscos por classe e uso, critérios rastreáveis e benchmark de playground opt-in.
 - Cinco operações novas; revisão técnica integrada ao lançador e gate opcional de caderno; M2/M3 preservados, não libera fabricação.
 - 28 testes específicos; relatórios separados, verificação física e estrutural completa pendentes.
+
+## 0.9.1d
+- export_print_templates, review_execution_plan, export_builder_documents, audit_builder_documents. Moldes vetoriais, documentos separados, validação de identidade e entradas; 17 testes específicos. Sem liberação de fabricação ou teste de impressão física.
