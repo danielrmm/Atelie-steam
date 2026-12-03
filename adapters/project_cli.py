@@ -41,7 +41,10 @@ def modify_project(project, expected_revision, changes):
 
 def verify_project(project):
     shapes=check(project)
-    return dict(project_id=project['project_id'],revision=project['revision'],parts=len(shapes),volume_mm3=sum(s.Volume() for s,a in shapes),interferences=0,status='verificado_geometricamente',limitations=['sem ensaio físico','fixações e resistência não verificadas'])
+    from connections import fingerprint
+    boxes=[s.BoundingBox() for s,a in shapes]
+    dimensions=[max(getattr(b,axis+'max') for b in boxes)-min(getattr(b,axis+'min') for b in boxes) for axis in ('x','y','z')]
+    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),dimensions_mm=dimensions,parts=len(shapes),volume_mm3=sum(s.Volume() for s,a in shapes),interferences=0,status='verificado_geometricamente',limitations=['sem ensaio físico','fixações e resistência não verificadas'])
 
 def export_project(project, root):
     check(project);root=Path(root);root.mkdir(parents=True,exist_ok=True)

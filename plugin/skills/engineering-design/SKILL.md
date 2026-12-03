@@ -16,3 +16,6 @@ Use reference-library para comparar soluções e transferir princípios, não co
 
 ## Design e visualização 0.8.2de
 Separe conceito de dimensionamento. Transforme atributos em geometria e registre quais permanecem apenas visuais ou pendentes. Use review_concepts e link_concept; não atribua aprovação estética automática.
+
+## 0.9.1a — resolver requisitos antes do CAD
+Use brief de classe/escala confirmados; apresente consequências da alternativa e proponha decisões fundamentadas, alternativas e dados específicos faltantes. Identifique carga humana inclusive em classe B, uso previsível, condições de instalação, dimensões e restrições. Não deduza resistência do CAD. M2 não resolve M3; dimensionamento de juntas e verificações estruturais serão incrementos corretivos próprios.

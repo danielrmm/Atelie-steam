@@ -1,0 +1,78 @@
+"""Brief and revision records for the guarded workflow; no CAD dependency."""
+import hashlib,json,math,re
+CLASSES={'A':'mesa/miniatura','B':'chão/móvel','C':'ocupável ou escalável por intenção'}
+FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location','budget','deadline','ergonomics','loads'}
+REQUIRED={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location'}
+STATES={'confirmed','measured','assumption','pending','not_applicable'}
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def txt(x):return isinstance(x,str) and bool(x.strip())
+def positive(x):return type(x) in (int,float) and math.isfinite(x) and x>0
+
+def validate_brief(brief):
+    require(isinstance(brief,dict) and set(brief)=={'project_id','class_choice','fields'},'brief: project_id, class_choice, fields')
+    pid=brief['project_id'];require(isinstance(pid,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,39}',pid),'project_id inválido')
+    c=brief['class_choice'];require(isinstance(c,dict) and set(c)=={'value','confirmed_by_user','evidence'},'classe: value, confirmed_by_user, evidence')
+    require(c['value'] is None or c['value'] in CLASSES,'classe inválida')
+    require(type(c['confirmed_by_user']) is bool and (not c['confirmed_by_user'] or (c['value'] in CLASSES and txt(c['evidence']))),'confirmação exige classe e registro da resposta')
+    f=brief['fields'];require(isinstance(f,dict) and set(f)<=FIELDS,'campos desconhecidos')
+    required=set(REQUIRED);issues=[];questions=[];assumptions=[];optional=[]
+    if not c['confirmed_by_user']:issues.append('classe não confirmada');questions.append('O objeto é de mesa, de chão ou ocupável/escalável? Confirme a escala e finalidade.')
+    for k,r in f.items():
+        require(isinstance(r,dict) and set(r)=={'status','value','basis'} and r['status'] in STATES and txt(r['basis']),f'{k}: status, value e basis obrigatórios')
+        st=r['status'];v=r['value']
+        if st in ('pending','not_applicable'):require(v is None,f'{k}: valor deve ser nulo quando pendente/não aplicável');continue
+        require(v is not None,f'{k}: falta valor')
+        if st=='assumption':assumptions.append(k)
+        if k=='dimensions_mm':require(isinstance(v,list) and len(v)==3 and all(positive(x) for x in v),'dimensões máximas XYZ em mm positivas')
+        elif k=='tools':require(isinstance(v,list) and all(txt(x) for x in v) and len(v)==len(set(v)),'tools: lista sem duplicatas')
+        elif k=='experience':require(v in ('beginner','intermediate','advanced'),'experiência inválida')
+        elif k=='use':require(isinstance(v,dict) and set(v)=={'occupiable','intended_climbing','human_load','child_use','ergonomic_fit','anchored'} and all(type(x) is bool for x in v.values()),'use: seis flags booleanas explícitas')
+        elif k=='users':require(isinstance(v,list) and len(v)>0 and all(txt(x) for x in v),'users: lista de perfis, sem dados pessoais necessários')
+        elif k in ('budget','deadline'):require(txt(v),f'{k}: texto com unidade/prazo')
+        else:require(txt(v),f'{k}: descrição necessária')
+    u=f.get('use',{});uv=u.get('value') if u.get('status') not in ('pending','not_applicable') else None
+    if isinstance(uv,dict):
+        if uv['occupiable'] or uv['intended_climbing']:
+            if c['value']!='C':issues.append('uso ocupável/escalável incompatível com classe A/B')
+            if not uv['human_load']:issues.append('ocupação/escalada intencional exige declarar carga humana')
+        elif c['value']=='C':issues.append('classe C sem ocupação/escalada intencional declarada')
+        if uv['human_load'] or c['value']=='C':required.add('loads')
+        if uv['ergonomic_fit'] or c['value']=='C':required.add('ergonomics')
+        if c['value']=='A' and uv['human_load']:issues.append('classe A incompatível com suporte de carga humana intencional')
+        if u['status'] not in ('confirmed','measured'):issues.append('confirme uso, ocupação e cargas pretendidas; não inferir')
+    if c['value']=='C':required.update(('loads','ergonomics'))
+    for k in sorted(FIELDS):
+        r=f.get(k)
+        if k in required and (r is None or r['status'] in ('pending','not_applicable')):
+            issues.append('requisito não resolvido: '+k);questions.append(k+': '+(r['basis'] if r else 'informar ou propor hipótese fundamentada, se aplicável'))
+        elif k not in required and (r is None or r['status']=='pending'):optional.append(k)
+    # No unsupported assumptions about the existence of tools, actual users or installation surface.
+    for k in ('tools','users','support','dimensions_mm'):
+        if k in f and f[k]['status']=='assumption':issues.append('confirmar dado real: '+k)
+    if (c['value']=='C' or (isinstance(uv,dict) and uv['ergonomic_fit'])) and f.get('ergonomics',{}).get('status') not in ('confirmed','measured'):issues.append('medir/confirmar ergonomia para o usuário')
+    return dict(project_id=pid,brief_sha256=digest(brief),class_choice=c['value'],class_confirmed=c['confirmed_by_user'],ready_for_detailed_model=not issues,issues=issues,questions=questions,assumptions=sorted(assumptions),optional_pending=optional,limitations=['confirmação é registro declarativo da conversa, não identidade autenticada','não comprova resistência, segurança, disponibilidade comercial ou fabricação'])
+
+def compare_revisions(previous,current):
+    require(previous['project_id']==current['project_id'] and current['revision']==previous['revision']+1,'revisões devem ser consecutivas do mesmo projeto')
+    old={p['id']:p for p in previous['parts']};new={p['id']:p for p in current['parts']}
+    changed=[]
+    for k in sorted(old.keys()&new.keys()):
+        keys=sorted(x for x in old[k].keys()|new[k].keys() if old[k].get(x)!=new[k].get(x))
+        if keys:changed.append(dict(id=k,fields=keys))
+    return dict(project_id=current['project_id'],from_revision=previous['revision'],to_revision=current['revision'],previous_sha256=digest(previous),current_sha256=digest(current),added=sorted(new.keys()-old.keys()),removed=sorted(old.keys()-new.keys()),changed=changed,parameters_changed=previous.get('parameters')!=current.get('parameters'))
+
+def readiness(brief,project=None,verified=None,audit=None):
+    r=validate_brief(brief);level='M1' if r['ready_for_detailed_model'] else 'M0';issues=list(r['issues']);geo=False;bounds_ok=False;bounds=None
+    if project is not None:
+        require(project['project_id']==brief['project_id'],'brief de outro projeto')
+        if verified and verified.get('project_sha256')==digest(project) and verified.get('status')=='verificado_geometricamente':
+            geo=True;bounds=verified.get('dimensions_mm');maxima=brief['fields'].get('dimensions_mm',{}).get('value')
+            bounds_ok=isinstance(bounds,list) and isinstance(maxima,list) and len(bounds)==len(maxima)==3 and all(positive(x) and x<=m+1e-6 for x,m in zip(bounds,maxima))
+            if not bounds_ok:issues.append('modelo excede ou não comprova envelope máximo confirmado; revisar dimensões')
+            if level=='M1' and bounds_ok:level='M2'
+        else:issues.append('falta verificação geométrica nativa desta revisão')
+    return dict(project_id=brief['project_id'],brief_sha256=r['brief_sha256'],project_sha256=digest(project) if project else None,revision=project['revision'] if project else None,maturity=level,geometry_verified=geo,envelope_ok=bounds_ok,dimensions_mm=bounds,document_integrity=(audit or {}).get('document_integrity'),issues=issues,next_required=['M3: decisões de engenharia, materiais, juntas e tolerâncias','M4: documentação executiva','M5: verificações estruturais e de segurança aplicáveis','M6: protótipo/inspeção física'],fabrication_released=False)

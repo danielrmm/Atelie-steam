@@ -31,3 +31,6 @@ Para fabricação, defina explicitamente etapas, IDs novos, instrução e confer
 
 ## 0.9 — Entrega integrada
 Para projeto destinado à fabricação, use export_fabrication_book com sequência e materiais explícitos; audite identidade e integridade, não confunda documentação íntegra com autorização de fabricar. Preserve dados pessoais no Drive, não no repositório.
+
+## 0.9.1a — fluxo corretivo
+Para projeto detalhado, use `adapters/workflow.py` com brief confirmado e `run_workflow` para criar, alterar e exportar caderno; veja `docs/fluxo-0.9.1a.md`. Operações de baixo nível continuam para exploração/testes. Reutilize dados, confirme classe/envelope e casos de uso, não invente ferramentas ou confirmação. Registre execução nativa ou falha/mode degradado na capa e resposta; não substitua silenciosamente. Maturidade M0–M2 não aprova fabricação. Guarde brief, relatório e histórico de revisão no Drive; não no GitHub.

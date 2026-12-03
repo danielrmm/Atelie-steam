@@ -47,3 +47,6 @@ Use export_assembly_manual com etapas explícitas, registros de conexão e ferra
 
 ## Caderno integrado 0.9
 O caderno 0.9 reúne vistas CAD, planos de corte identificados, medidas em tabelas, manual e fichas em paisagem; use `export_fabrication_book`. Revise o PDF renderizado, cotas e legibilidade. Não tratar desenhos nominais como moldes em escala real.
+
+## 0.9.1a — procedência da entrega
+Para caderno normal usar `run_workflow` com `export_fabrication_book`; conferir resultado real e relatório. Se o caminho nativo falhar e for produzido apenas um material alternativo, marcar MODO DEGRADADO na capa e resposta, informar exatamente verificações não executadas. Não entregar desenho inventado. Manter brief/histórico/relatório separados até integração editorial 0.9.1d.

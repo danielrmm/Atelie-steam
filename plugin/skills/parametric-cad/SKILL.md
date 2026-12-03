@@ -46,3 +46,6 @@ O motor inclui `review_assembly` e `export_assembly_manual`; leia `engine/docs/m
 
 ## Caderno integrado 0.9
 Leia `engine/docs/caderno-0.9.md` e acione a CLI com `plan_materials`, `export_fabrication_book`, `audit_fabrication_book`. Preserve funções independentes. VTK e pypdf necessários ao caderno. Se ambiente indisponível, não fingir exportação; declarar fallback e pendências.
+
+## 0.9.1a — execução comprovada (prioridade sobre roteamento anterior)
+Para detalhamento, criação/revisão e caderno use `engine/adapters/workflow.py` (stdlib) e o contrato `engine/docs/fluxo-0.9.1a.md`. Valide brief; `run_workflow` lança preflight e CLI nativa, guarda requisições/saídas e retorno. `preflight` independente testa CAD ou caderno. Preserve CLI de baixo nível para operações auxiliares. Não usar fallback como caderno normal. Se indisponível ou interrompido, declarar causa conhecida e modo degradado, sem afirmar execução. Verificar que `workflow-report.json` está em `completed_preliminary`, hash correto e outputs existentes; maturidade M2 é geometria, não segurança.

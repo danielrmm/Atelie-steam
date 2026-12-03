@@ -59,3 +59,6 @@ Gera PNG de acabamento principal/posterior, explodido identificado opcional, se�
 
 ## Caderno integrado 0.9
 Consulte ../docs/caderno-0.9.md para plan_materials, export_fabrication_book e audit_fabrication_book. Para caderno completo, instale requirements-observed.txt e requirements-visual.txt. O PDF é preliminar e o estoque deve ter origem declarada.
+
+## Entrada de projeto detalhado 0.9.1a
+Leia `../docs/fluxo-0.9.1a.md`. Execute `python adapters/workflow.py requisicao.json --output-root pasta_nova` com `validate_brief`, `preflight` ou `run_workflow`. Este é o caminho de agente para criar, alterar e exportar caderno com brief e registro de execução. O `project_cli.py` permanece a interface nativa de baixo nível; não confundir chamada declarada com execução.

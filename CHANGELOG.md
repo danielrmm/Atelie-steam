@@ -52,3 +52,9 @@
 
 ## 0.9.0
 Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integra módulos existentes e preserva contratos. 11 testes novos; dependência pypdf para composição do caderno. Integridade não libera fabricação.
+
+## 0.9.1a
+- Lançador stdlib de preflight e execução nativa com evidência local, falha explícita e estado persistido durante execução.
+- Brief estruturado, classe e envelope confirmados, requisitos por uso, maturidade M0–M2 e registro de diferenças entre revisões.
+- `verify_project` acrescenta hash e limites XYZ, preservando interface existente.
+- Testes e fluxo de agente atualizados; aprovação de fabricação não automatizada.

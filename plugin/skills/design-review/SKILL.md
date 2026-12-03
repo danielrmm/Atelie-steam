@@ -44,3 +44,6 @@ Conferir cobertura de IDs exatamente uma vez, integridade de relatórios e hash,
 
 ## Caderno integrado 0.9
 Use `audit_fabrication_book` para conferir identidade, hashes, materiais recalculados e cobertura de etapas/fichas. Integridade documental não equivale a completude das decisões, materiais disponíveis, trajetória ou resistência. Revisar pendências e declarar o que falta.
+
+## 0.9.1a — revisão de maturidade e execução
+Confira brief, classe/envelope confirmados, hash e relatório real do `workflow.py`. Estados bloqueados/em execução não são conclusão; se o caderno for alternativo, exigir modo degradado na capa e resposta. M0 ideia, M1 entrada para modelagem, M2 geometria; integridade documental é indicador separado. M3–M6 ainda não automatizados. Conferir histórico apenas entre revisões disponíveis, sem inventar. Não alterar flag de fabricação para aprovar sem critérios e evidências.

@@ -1,0 +1,55 @@
+"""Guarded conversation entry point. Legacy low-level CLI remains for experiments."""
+import argparse,json,sys,tempfile,os
+from pathlib import Path
+from project_brief import validate_brief,readiness,compare_revisions,digest
+from environment_check import probe,call_native,engine_identity
+
+def run_workflow(brief,request,root,timeout=180):
+    gate=validate_brief(brief);root=Path(root);root.mkdir(parents=True,exist_ok=True);run=Path(tempfile.mkdtemp(prefix=brief['project_id']+'-exec-',dir=root));r=dict(brief=gate,execution_mode='not_run',status='blocked_requirements',calls=[],fabrication_released=False)
+    (run/'brief.json').write_text(json.dumps(brief,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    def finish():
+        tmp=run/'workflow-report.tmp';tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');os.replace(tmp,run/'workflow-report.json');return dict(directory=str(run),**r)
+    op=request.get('operation');a=request.get('arguments',{})
+    if op not in ('create_project','modify_project','export_fabrication_book'):raise ValueError('operação de alto nível não suportada')
+    pid=a.get('project_id') if op=='create_project' else a.get('project',{}).get('project_id')
+    if pid!=brief['project_id']:raise ValueError('brief pertence a outro projeto')
+    r.update(operation=op,request_sha256=digest(request),maturity=readiness(brief))
+    if not gate['ready_for_detailed_model']:return finish()
+    # Persist progress before launching native processes; interruption is never success.
+    r.update(status='preflight_running',execution_mode='not_run');finish()
+    # The actual book invocation checks the book stack; avoid rendering a second book first.
+    # For a full independent smoke test use preflight(mode='book').
+    r['preflight']=probe('cad',min(timeout,60))
+    if not r['preflight']['native_available']:
+        r.update(execution_mode='unavailable',status='blocked_environment',degraded_label='MODO DEGRADADO — motor principal não executado; não entregar caderno normal.');return finish()
+    def native(req,label):
+        r.update(status='native_running',execution_mode='in_progress',current_operation=req['operation']);finish()
+        c=call_native(req,run,label,timeout);result=c.pop('result');r['calls'].append(c);finish();return result if c['ok'] else None
+    def verify(p,label):return native(dict(operation='verify_project',arguments=dict(project=p)),label)
+    if op=='export_fabrication_book':
+        p=a['project'];v=verify(p,'01-verify');r['maturity']=readiness(brief,p,v)
+        if r['maturity']['maturity']!='M2':r.update(status='blocked_geometry_or_envelope',execution_mode='native_failed' if v is None else 'native');return finish()
+    result=native(request,'02-'+op)
+    if result is None:
+        r.update(status='native_failed',execution_mode='native_failed',degraded_label='MODO DEGRADADO — execução principal falhou; não substituir silenciosamente.');return finish()
+    if op=='export_fabrication_book':
+        r['maturity']=readiness(brief,p,v,result.get('audit'));r['result']=result
+        bookdir=Path(result.get('directory','')).resolve()
+        if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not (bookdir/'caderno.pdf').is_file() or not (bookdir/'manifesto.json').is_file():r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    else:
+        p=result;v=verify(p,'03-verify');r['maturity']=readiness(brief,p,v);r['result']=p
+        if op=='modify_project':r['revision_history']=compare_revisions(a['project'],p)
+        if r['maturity']['maturity']!='M2':r.update(status='requires_revision',execution_mode='native_failed' if v is None else 'native');return finish()
+    r.pop('current_operation',None);r.update(status='completed_preliminary',execution_mode='native',engine=engine_identity());return finish()
+
+def main():
+    parser=argparse.ArgumentParser(description='Fluxo 0.9.1a: verifique antes de modelar/entregar.');parser.add_argument('request');parser.add_argument('--output-root',default='exports');a=parser.parse_args()
+    try:
+        req=json.loads(Path(a.request).read_text(encoding='utf-8'));op=req['operation'];args=req.get('arguments',{})
+        if op=='preflight':result=probe(**args);ok=result['native_available']
+        elif op=='validate_brief':result=validate_brief(**args);ok=True
+        elif op=='run_workflow':result=run_workflow(root=a.output_root,**args);ok=result['status']=='completed_preliminary'
+        else:raise ValueError('operação desconhecida')
+        print(json.dumps(dict(ok=ok,result=result),ensure_ascii=False,allow_nan=False));return 0 if ok else 2
+    except Exception as e:print(json.dumps(dict(ok=False,error=type(e).__name__,message=str(e)),ensure_ascii=False));return 1
+if __name__=='__main__':sys.exit(main())

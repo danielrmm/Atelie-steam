@@ -12,3 +12,6 @@ description: "Avalie riscos de fabricação, montagem, uso e manutenção, espec
 
 ## Referências externas — 0.8.2c
 Avaliar riscos de maneira independente das declarações de tutoriais; segurança desconhecida exige revisão e risco bloqueante impede avanço para fabricação. Separar atividades infantis livres, supervisionadas e exclusivas do adulto; preservar escolha de projetos somente adultos.
+
+## 0.9.1a — classificação e limites
+Classes A/B/C são internas e não normas. Tratar cargas e mau uso previsível conforme a função real, inclusive móveis de chão e brinquedos pequenos. Não aplicar automaticamente limites numéricos universais sem fonte e escopo. M0–M2 e integridade documental não aprovam fabricação nem uso. Obter informação bloqueante específica ou redesenhar alternativa, sem falsa garantia.

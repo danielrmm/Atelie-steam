@@ -34,3 +34,11 @@ Implementação inicial do manual com sequência explícita, preparação, image
 
 ## 0.9 — Caderno integrado
 Implementado: planos por tipo de material, PDF navegável, fichas paisagem, auditoria e manifesto. Próximo: teste de projeto novo, melhoria de paginação e cotas, inventário Sheets, empacotamento reproduzível e teste do host. Fotorrealismo e mecânica não são prioridades.
+
+## Ciclo corretivo 0.9.1 — construtibilidade (prioridade sobre roteiro anterior)
+- 0.9.1a: porta de entrada e execução verificável, classe/envelope, requisitos, maturidade inicial e diferenças de revisão.
+- 0.9.1b: decisões de engenharia de uniões, tolerâncias, materiais e catálogo comercial.
+- 0.9.1c: estrutura, estabilidade, mau uso previsível e riscos por classe; critérios rastreáveis.
+- 0.9.1d: caderno do construtor e anexo técnico, moldes A4, mapas de furação, tarefas, custo/prazo e histórico.
+- 0.9.1e: testes completos de objetos distintos e avaliação humana.
+- 0.9.2 e 0.9.3: inventário, integração e empacotamento após correções; 1.0 após validação prática.
