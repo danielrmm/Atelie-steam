@@ -25,3 +25,6 @@ Biblioteca de referências: pesquisa PT/EN, análise, comparação e adaptação
 
 ## 0.8.2de
 Incremento 0.8.2de: concepção e renderização sólida VTK + GLB, mantendo 0.8.2c. Próximo 0.8.2f: comunicação visual, explodido identificado, detalhes; 0.8.3 fichas e manual, 0.9 caderno.
+
+### Consolidação visual 0.8.2f
+Generalização das amostras: conceito completo, acabamento ilustrativo, chamadas ancoradas e setas de retorno nominal, seção CAD e recorte 3D, fichas iniciais com coordenadas. Próxima 0.8.3: cotas e furações detalhadas, montagem por etapas com conexões e ferramentas; 0.9 caderno integrado. Fotorrealismo avançado depois.

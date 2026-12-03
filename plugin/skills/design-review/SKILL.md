@@ -35,3 +35,6 @@ Conferir rastreabilidade, afirmações e lacunas, adequação das alternativas, 
 
 ## Design e visualização 0.8.2de
 Conferir identidade do objeto, distinção real das alternativas, legibilidade das vistas, oclusão, coerência dos IDs, sidecar e hash. PNG e GLB não validam segurança ou resistência. Se imagem conceitual divergir do CAD, declare e corrija.
+
+## Consolidação visual 0.8.2f
+Conferir relatório guia-visual.json e hash da revisão, materiais ilustrativos, IDs visíveis/ocultos, chamadas e setas, seções e tabelas de coordenadas. Corrigir imagens ilegíveis antes da entrega. Uma seta inversa não é prova de montagem; seção 2D não prova resistência. Não usar conceito gerado para verificar geometria. Se VTK não disponível, declarar fallback e não inventar imagens. Status de fabricação permanece independente.

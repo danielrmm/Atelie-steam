@@ -39,3 +39,8 @@
 
 ## 0.8.2de
 0.8.2de: skill de conceito, review_concepts/link_concept, render_solid com VTK headless opcional, GLB e folha de componentes; 12 testes novos.
+
+### 0.8.2f
+- Consolidado fluxo de conceito completo e guia visual reutilizável com acabamento, explodido identificado, seção/recorte de união e fichas por perfil.
+- Regressão gráfica com Mesa/EGL no runner.
+- 11 testes específicos novos; documentação executiva integral permanece em 0.8.3.

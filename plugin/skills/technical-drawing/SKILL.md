@@ -38,3 +38,6 @@ Documentos devem atribuir fontes e explicar decisões de adaptação. Preferir d
 
 ## Design e visualização 0.8.2de
 Entregue perspectiva preenchida legível e vistas de interior quando úteis; reserve HLR para desenho técnico. Explodido com deslocamentos explícitos e folha de peças, IDs e legenda; cores não são acabamento. Não usar imagens de outra geometria. Renderizar e revisar; indicar se ferragens omitidas.
+
+## Consolidação visual 0.8.2f
+Gerar `export_visual_guide` com cores/acabamentos explícitos por peça e textura indicativa, IDs ancorados em pixels visíveis, deslocamentos fornecidos, seções reais e recortes 3D de uniões quando pertinentes. Revisar todas as PNG, indicar oclusões, usar chamadas legíveis; setas são deslocamentos ilustrativos, não trajetórias comprovadas. Para fichas, usar perfil local e tabelas de vértices, recortes, furos e bores espaciais; verificar bruto e distinção entre extrusão longitudinal e espessura. Não inferir áreas de colagem: indicar interfaces selecionadas e verificadas na seção. Explicar a técnica para iniciante, identificar ferramentas/grampos ausentes, sem liberar fabricação. Complementar cotas e sequência com documentação específica quando necessário.

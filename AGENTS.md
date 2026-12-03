@@ -22,3 +22,6 @@
 
 ## 0.8.2de
 Use product-concept-design antes do CAD quando forma/identidade forem relevantes. VTK opcional em render_solid; fallback render_model, sem falsa alegação. Preserve rastreabilidade e revisão; imagens conceituais separadas.
+
+## 0.8.2f
+Priorizar conceitos completos, acabamento simulado e guia visual por revisão; `export_visual_guide` usa CAD e não aprova montagem. Separar dados pessoais, manter fallback HLR e revisar imagens.

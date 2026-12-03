@@ -20,7 +20,11 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r requirements-observed.txt -r requirements-visual.txt
       - run: python -m playwright install --with-deps chromium
+      - name: Dependências gráficas VTK (Mesa)
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libosmesa6
       - name: Regressão completa
         env:
           MPLBACKEND: Agg
+          VTK_DEFAULT_OPENGL_WINDOW: vtkEGLRenderWindow
+          LIBGL_ALWAYS_SOFTWARE: "1"
         run: python tests/regression.py --browser

@@ -35,3 +35,6 @@ Quando referências contribuírem materialmente, acione `reference-library` apó
 
 ## Design e visualização 0.8.2de
 Acione product-concept-design quando identidade visual, arranjo ou forma importarem; compare conceitos antes do CAD. Use referência e requisitos existentes, não force em ajustes simples. Escolha provisória explicitamente. Use render_solid quando disponível; preserve render_model como fallback.
+
+## Consolidação visual 0.8.2f
+Use `export_visual_guide` para produtos de consulta quando VTK estiver disponível. Preserve `render_model` e `render_solid`. Use conceitos completos antes de detalhar quando houver decisão de forma; não forçar geração de imagens em alterações simples. Priorize visão de conjunto, vista de acesso, explodido identificável e detalhe de união com seção real. Apresente PNG diretamente, mantenha os dados computacionais separados. Regere planos de corte e conexões quando o CAD mudar; o guia visual não substitui os demais produtos.

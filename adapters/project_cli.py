@@ -97,6 +97,9 @@ def dispatch(req, root):
     if op=='render_solid':
         from render_solid import render_solid
         return render_solid(root=root,**args)
+    if op=='export_visual_guide':
+        from visual_guide import export_visual_guide
+        return export_visual_guide(root=root,**args)
     raise ValueError('operação desconhecida')
 
 def main():

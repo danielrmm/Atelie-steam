@@ -37,3 +37,6 @@ Use `engine/adapters/reference_library.py` via CLI conforme documentação. `lin
 
 ## Design e visualização 0.8.2de
 Use render_solid do motor empacotado (VTK opcional; leia docs/design-visual-0.8.2de.md). Exporta PNG preenchido, GLB em metros Y-up, folha de peças; valide contra CAD. Não substituir STEP por malha, nem fingir ferragens externas incluídas.
+
+## Consolidação visual 0.8.2f
+`export_visual_guide` usa o CAD verificado sem editar geometria. Leia `engine/docs/visual-0.8.2f.md` no pacote (checkout: docs/visual-0.8.2f.md). Forneça acabamentos por ID, deslocamentos XYZ explícitos, plano/recorte de detalhe e seleção de fichas; nunca trate textura como especificação física. Preserve export_project, render_model e render_solid. O guia não substitui CAD, DXF, planos de corte e manual executivo.

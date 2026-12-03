@@ -50,3 +50,6 @@ Seis operações locais: `plan_reference_search`, `validate_reference`, `compare
 
 ## 0.8.2de
 Novas operações: review_concepts, link_concept, render_solid. Consulte ../docs/design-visual-0.8.2de.md. Instale requirements-visual.txt da raiz quando possível; render_model permanece alternativa sem VTK.
+
+### export_visual_guide — 0.8.2f
+Gera PNG de acabamento principal/posterior, explodido identificado opcional, seção e recorte 3D de união opcionais, fichas por componente e relatório de revisão. Argumentos e exemplo: [visual-0.8.2f.md](../docs/visual-0.8.2f.md). VTK opcional, não altera CAD, sem liberação de fabricação.
