@@ -9,3 +9,6 @@ description: "Avalie riscos de fabricação, montagem, uso e manutenção, espec
 - Estruturas: verificar tombamento, fixações, bordas, cargas previsíveis, ancoragem e uso indevido; se dados insuficientes, não autorizar carga. Animais: ventilação, saída desimpedida, material seguro, ausência de pontas e risco de aprisionamento; inspeção física.
 - Eletricidade: preferir baixa tensão isolada, limitação de corrente, proteção contra curto, aquecimento e polaridade; manter criança longe de rede, lítio danificado, solda e energias perigosas. Mecanismos: proteger engrenagens/polias, limitar torque e curso; testar sem carga com adulto.
 - Registre perigo, consequência, medida de controle, responsável, condição de teste e risco residual. Bloqueie status de fabricação quando faltar requisito de segurança relevante. Não certifique segurança nem conformidade com base apenas em análise de texto ou malha.
+
+## Referências externas — 0.8.2c
+Avaliar riscos de maneira independente das declarações de tutoriais; segurança desconhecida exige revisão e risco bloqueante impede avanço para fabricação. Separar atividades infantis livres, supervisionadas e exclusivas do adulto; preservar escolha de projetos somente adultos.

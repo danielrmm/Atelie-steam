@@ -31,3 +31,6 @@ Usar `scripts/marcenaria.py` e `scripts/detalhes_caixa.py` conforme `scripts/REA
 
 ## Evolução 0.7 — painéis livres
 Usar scripts/paineis_livres.py para perfis poligonais simples extrudados com furos circulares e recortes poligonais passantes, eixos locais ortonormais e posicionamento espacial. Leia scripts/README-0.7.md. Separar espessura física de comprimento de extrusão em seções longitudinais. Não apresentar perfil DXF de seção como contorno de corte de chapa. Validar sólidos, volumes, interferências e reimportação; exportar somente com motor disponível.
+
+## Referências externas — 0.8.2c
+Use `engine/adapters/reference_library.py` via CLI conforme documentação. `link_reference_decisions` mantém sidecar e hash/revisão; não altera schema geométrico. Executar CAD, cortes e revisão das conexões com ferramentas existentes.

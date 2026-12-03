@@ -32,3 +32,6 @@ Fornecer perfis complementares com IDs, passo, profundidade, folga, unidades e e
 
 ## Evolução 0.7 — painéis livres
 Para perfis inclinados, mostrar seção transversal e ângulo relativo à horizontal, espessura normal e cotas do bruto; distinguir seção de desenho de fabricação. Usar scripts/desenhos_livres.py dentro da skill parametric-cad para exemplo de projeção OCP, conferir orientação, legibilidade e escala declarada.
+
+## Referências externas — 0.8.2c
+Documentos devem atribuir fontes e explicar decisões de adaptação. Preferir desenhos próprios derivados do CAD; imagens externas somente se pertinentes e direitos permitirem. Não confundir imagem de referência com modelo verificado.

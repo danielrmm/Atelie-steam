@@ -17,5 +17,6 @@ def main():
     subprocess.run([sys.executable,str(ROOT/'adapters/test_connections.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_physical_connections.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_hardware.py')],cwd=ROOT,env=env,check=True)
+    subprocess.run([sys.executable,str(ROOT/'adapters/test_reference_library.py')],cwd=ROOT,env=env,check=True)
     print('Regressões concluídas')
 if __name__=='__main__':main()

@@ -32,3 +32,6 @@
 - Furos cilíndricos espaciais reais, com validação de entrada e volume removido.
 - Envelopes nominais de parafuso, cavilha e cantoneira; registro de engajamento intencional, BOM separado, exportação e guia didático.
 - Auditoria de identidade das ferragens e regressão adicional; não constitui projeto executivo.
+
+## 0.8.2c — Biblioteca de referências
+- Skill transversal, registro configurável de fontes, seis operações locais de planejamento, análise, comparação, catálogo e rastreabilidade. Sem API ou scraper, sem mudança no schema CAD. 18 testes iniciais; regressão remota a executar.

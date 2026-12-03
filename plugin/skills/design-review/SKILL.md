@@ -29,3 +29,6 @@ Conferir furos, seção residual, perfis complementares e ordem de montagem; che
 
 ## Evolução 0.7 — painéis livres
 Testar eixos locais, perfis autocruzados, aberturas tangentes ou externas, sobreposição, IDs e dimensões. Distinguir projeções de arestas visíveis do CAD e representação esquemática da conversa. Zero interferência nominal não prova trajetória de montagem, resistência ou segurança.
+
+## Referências externas — 0.8.2c
+Conferir rastreabilidade, afirmações e lacunas, adequação das alternativas, direitos de imagens e identidade do sidecar com revisão/hash. Não tratar fonte externa como certificação nem pesquisa planejada como executada.

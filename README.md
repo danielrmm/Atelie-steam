@@ -23,3 +23,6 @@ A oficina fica em http://localhost:8000. `python adapters/project_cli.py example
 Leia `AGENTS.md`, `ROADMAP.md` e `docs/arquitetura.md`. GitHub contém código e exemplos genéricos; projetos e estoque pessoais ficam no Drive. Não incluir credenciais, dados pessoais, fotos ou links privados. Licença de redistribuição do código próprio ainda não definida; dependências instaladas separadamente mantêm suas licenças.
 
 GitHub Pages hospeda apenas a interface estática. Não existe servidor CAD remoto nem MCP ativo. Confirmar execução remota nos logs de Actions e usabilidade no Safari/iPad real.
+
+## Biblioteca de referências
+Versão 0.8.2c adiciona pesquisa orientada, análise, comparação e adaptação rastreável de fontes maker. Consulte `docs/referencias-0.8.2c.md`.

@@ -10,3 +10,6 @@ description: "Conceba e detalhe pequenos projetos de engenharia, mecanismos, cir
 - Eletrônica: somente protótipos de baixa tensão isolados para atividades educativas; verificar tensão, polaridade, corrente de pico/bloqueio, especificações de fonte, driver, proteção e dissipação. Não ligar motor diretamente a GPIO sem verificar driver; não orientar crianças a operar rede elétrica, baterias danificadas ou ferramentas perigosas.
 - Maquetes: explicitar escala, espessura que não escala, folgas e adesivo compatível. Fabricação digital: checar limites da máquina, material, orientação, tolerância, processo e riscos. Simulação não equivale a ensaio físico.
 - Use cálculo executável quando disponível, verifique unidades e ordem de grandeza. Registre a alternativa escolhida e por quê. Liste interfaces, BOM, testes funcionais e limites. Para casos simples, use os exemplos em `../../references/casos-teste.md`.
+
+## Referências externas — 0.8.2c
+Use reference-library para comparar soluções e transferir princípios, não copiar planos. Riscos bloqueantes não são compensados por custo; justificar alternativas e recalcular todas as dimensões, cargas e interfaces.

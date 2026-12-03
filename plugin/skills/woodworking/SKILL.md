@@ -29,3 +29,6 @@ Usar woodworking-joinery e `../../references/juntas-0.6.md`. Selecionar junta po
 
 ## Evolução 0.7 — painéis livres
 Para telhado inclinado, definir vão, elevação, ângulo, espessura normal, beiral, encontro da cumeeira e chanfro superior de laterais. Calcular medidas de brutos separadamente da geometria final e indicar o ajuste de corte; não liberar fabricação sem juntas, ferramentas, ventilação, fixações e tolerâncias.
+
+## Referências externas — 0.8.2c
+Use reference-library para comparar juntas, métodos e materiais. Priorize pesquisa de Instructables, Woodgears, Ana White e fontes técnicas; verificar ferramentas, licenças, espessuras e fixações. Registre decisão por IDs e reexecute CAD e fabricação.

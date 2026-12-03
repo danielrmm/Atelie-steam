@@ -10,3 +10,6 @@ description: "Levante requisitos, dimensões, inventário de materiais, ferramen
 4. Classifique cada parâmetro: confirmado pelo usuário, medido, referência externa, hipótese de projeto, calculado ou pendente. Use unidade explícita e fonte. Não converta hipótese em medição.
 5. Pergunte apenas informações que bloqueiam a próxima etapa; se viável, prossiga com cenário ilustrativo explicitamente identificado. Use `../../references/ficha-projeto.md` e `../../references/parametros-exemplo.json` como modelos, nunca como dados reais.
 6. Defina critérios verificáveis (encaixe, volume interno, estabilidade, ausência de arestas, resistência quando justificável). Revalide mudanças e mantenha registro.
+
+## Referências externas — 0.8.2c
+Use reference-library para classificar fatos da fonte, estimativas e propostas; medidas de foto sem escala e dimensões não acessadas são pendentes. Confirme recursos e participação infantil, sem presumir que ferramentas de tutorial estejam disponíveis.

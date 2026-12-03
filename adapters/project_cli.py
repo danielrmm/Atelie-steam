@@ -88,6 +88,9 @@ def dispatch(req, root):
     if op=='export_connection_guide':
         from connection_guide import export_connection_guide
         return export_connection_guide(root=root,**args)
+    if op in ('plan_reference_search','validate_reference','compare_reference_solutions','catalog_references','search_reference_catalog','link_reference_decisions'):
+        import reference_library
+        return getattr(reference_library,op)(**args)
     raise ValueError('operação desconhecida')
 
 def main():

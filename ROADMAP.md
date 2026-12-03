@@ -18,3 +18,6 @@
 | 1.0 | Consolidação | teste de projetos reais e fluxo conversacional completo |
 
 Não confundir Pages com servidor de CAD. Priorizar operações leves locais no navegador e comparar motores remotos ou WASM antes de contratar infraestrutura. Nenhuma publicação ou licença aprovada neste estágio.
+
+### Incremento transversal 0.8.2c
+Biblioteca de referências: pesquisa PT/EN, análise, comparação e adaptação rastreável, catálogo privado. Mantém 0.8.3 como documentação construtiva; expansão de domínios, Sheets e busca semântica posteriores.

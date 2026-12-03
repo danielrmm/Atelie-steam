@@ -29,3 +29,6 @@ Seguir roteiro `../../references/plano-0.6.md`: marcenaria até 1.0; mecânica p
 
 ## Evolução 0.7 — painéis livres
 Priorizar marcenaria nas versões 0.7–1.0, preservar mecânica existente. Para geometrias não retangulares, ler ../../references/plano-0.7.md e usar motor de perfis livres quando compatível. Entregar visualização direta na conversa e PNG estático; não depender de HTML para visualização.
+
+## Pesquisa de referências — 0.8.2c
+Quando referências contribuírem materialmente, acione `reference-library` após requisitos e antes da concepção, ou retome em qualquer fase. Exploração independente não exige CAD. Integre decisões rastreáveis ao motor; não repetir pesquisa se uma alteração simples já está definida. Registre origem, acesso, licença, pendências e sidecar da revisão.

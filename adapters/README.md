@@ -43,3 +43,6 @@ Teste: `python adapters/test_connections.py`; exemplo público: `python examples
 - `export_hardware_guide`: `model_result`; produz PDF didático com cortes esquemáticos, medidas de exemplo, etapas e alertas. Não libera fabricação.
 - `audit_delivery`: aceita `hardware_result` e `hardware_required`; quando solicitado ou existirem bores, verifica registro recalculado e identidade da revisão. Para cantoneiras sem bores é obrigatório solicitar a verificação explicitamente. Nunca perder o registro associado ao modificar um projeto; operações posteriores devem reavaliar as ferragens e conexões.
 - `plan_cut` recebe apenas o projeto de madeira retornado; ferragens compradas não entram no estoque de chapas. Não reusar plano anterior. Exemplos em `examples/hardware_demo.py` e testes em `adapters/test_hardware.py`. Não modela roscas, pontas, cabeça escareada, furos de cantoneiras, força, tolerâncias ou montagem física. Não inferir pré-furo por diâmetro nominal sem fabricante e material. Nenhum ensaio físico.
+
+## Referências 0.8.2c
+Seis operações locais: `plan_reference_search`, `validate_reference`, `compare_reference_solutions`, `catalog_references`, `search_reference_catalog`, `link_reference_decisions`. Consulte `../docs/referencias-0.8.2c.md`. Pesquisa real é executada pelo agente via web, não pela CLI.
