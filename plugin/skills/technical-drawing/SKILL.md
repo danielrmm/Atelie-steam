@@ -44,3 +44,6 @@ Gerar `export_visual_guide` com cores/acabamentos explícitos por peça e textur
 
 ## Manual construtivo 0.8.3
 Use export_assembly_manual com etapas explícitas, registros de conexão e ferragens validados e detalhes de seção quando pertinentes. Cada etapa mostra peças novas em verde, duas vistas CAD e IDs; conferir oclusão e legibilidade. Incorporar esquemas de técnica e seção nominal de fixadores, explicar preparação e conferência. Fichas completas em PNG separados; o manual não inclui o plano de corte.
+
+## Caderno integrado 0.9
+O caderno 0.9 reúne vistas CAD, planos de corte identificados, medidas em tabelas, manual e fichas em paisagem; use `export_fabrication_book`. Revise o PDF renderizado, cotas e legibilidade. Não tratar desenhos nominais como moldes em escala real.

@@ -9,3 +9,4 @@ reportlab==4.4.9
 trimesh==4.11.1
 pillow==12.3.0
 jsonschema==4.26.0
+pypdf==5.9.0

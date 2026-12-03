@@ -103,6 +103,9 @@ def dispatch(req, root):
     if op in ('review_assembly','export_assembly_manual'):
         import assembly_manual
         return assembly_manual.review_assembly(**args) if op=='review_assembly' else assembly_manual.export_assembly_manual(root=root,**args)
+    if op in ('plan_materials','audit_fabrication_book','export_fabrication_book'):
+        import fabrication_book
+        return fabrication_book.export_fabrication_book(root=root,**args) if op=='export_fabrication_book' else getattr(fabrication_book,op)(**args)
     raise ValueError('operação desconhecida')
 
 def main():

@@ -28,3 +28,6 @@ Priorizar conceitos completos, acabamento simulado e guia visual por revisão; `
 
 ## Manual construtivo 0.8.3
 Para fabricação, defina explicitamente etapas, IDs novos, instrução e conferência. Use review_assembly e export_assembly_manual; não deduza trajetórias nem invente fixações. Recalcule contatos e ferragens, mostre pendências, ferramentas ausentes e tarefas familiares. Entregue manual PDF, imagens e fichas separadas; plano de corte da mesma revisão continua obrigatório.
+
+## 0.9 — Entrega integrada
+Para projeto destinado à fabricação, use export_fabrication_book com sequência e materiais explícitos; audite identidade e integridade, não confunda documentação íntegra com autorização de fabricar. Preserve dados pessoais no Drive, não no repositório.

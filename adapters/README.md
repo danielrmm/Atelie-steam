@@ -56,3 +56,6 @@ Gera PNG de acabamento principal/posterior, explodido identificado opcional, se�
 
 ## 0.8.3 — manual construtivo
 `review_assembly(project, stages, records, available_tools, hardware_result, connection_report, family)` verifica cobertura, revisão e pendências. `export_assembly_manual` adiciona PDF, PNG de etapas, detalhes opcionais e fichas; `root` é fornecido pelo CLI. Consulte `docs/manual-0.8.3.md`. Não libera fabricação.
+
+## Caderno integrado 0.9
+Consulte ../docs/caderno-0.9.md para plan_materials, export_fabrication_book e audit_fabrication_book. Para caderno completo, instale requirements-observed.txt e requirements-visual.txt. O PDF é preliminar e o estoque deve ter origem declarada.

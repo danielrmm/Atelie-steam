@@ -31,3 +31,6 @@ Generalização das amostras: conceito completo, acabamento ilustrativo, chamada
 
 ### 0.8.3 — manual por etapas
 Implementação inicial do manual com sequência explícita, preparação, imagens CAD, técnicas e fichas, relatórios de conexões e ferragens revalidados. Próxima 0.9: caderno de fabricação integrado, planos de corte, BOM de chapas/sarrafos/ferragens, referências, revisão cruzada e experiência de consulta. Ensaios físicos e host/iPad permanecem pendentes.
+
+## 0.9 — Caderno integrado
+Implementado: planos por tipo de material, PDF navegável, fichas paisagem, auditoria e manifesto. Próximo: teste de projeto novo, melhoria de paginação e cotas, inventário Sheets, empacotamento reproduzível e teste do host. Fotorrealismo e mecânica não são prioridades.

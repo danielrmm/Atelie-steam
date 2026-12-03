@@ -41,3 +41,6 @@ Use `export_visual_guide` para produtos de consulta quando VTK estiver disponív
 
 ## Manual construtivo 0.8.3
 Para entrega de fabricação, use review_assembly e export_assembly_manual depois de modelagem e conexões. Defina sequência explícita (IDs, instrução e conferência); não deduza trajetória. Inclua técnicas, ferramentas e pendências por etapa. Preserve revisão, revalide planos de corte separadamente e entregue PDF/PNG antes dos dados computacionais.
+
+## Caderno integrado 0.9
+Para entrega completa de marcenaria use `export_fabrication_book` após definir o projeto, os materiais e a sequência; gerar novamente na revisão atual. Declare a origem do estoque e preserve pendências. Oferecer caderno PDF navegável, fichas separadas e arquivos computacionais no Drive. Não inventar dados ou liberar fabricação.

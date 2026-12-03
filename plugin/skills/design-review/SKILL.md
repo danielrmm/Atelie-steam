@@ -41,3 +41,6 @@ Conferir relatório guia-visual.json e hash da revisão, materiais ilustrativos,
 
 ## Manual construtivo 0.8.3
 Conferir cobertura de IDs exatamente uma vez, integridade de relatórios e hash, contatos sem decisão, acessórios não disponíveis, fixadores e bores, detalhes e legibilidade do PDF. Não confundir ordem nominal com trajetória, nem relatório de pendências com liberação. Revisar em retalhos e montagem a seco por adulto.
+
+## Caderno integrado 0.9
+Use `audit_fabrication_book` para conferir identidade, hashes, materiais recalculados e cobertura de etapas/fichas. Integridade documental não equivale a completude das decisões, materiais disponíveis, trajetória ou resistência. Revisar pendências e declarar o que falta.

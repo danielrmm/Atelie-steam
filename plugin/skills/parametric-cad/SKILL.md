@@ -43,3 +43,6 @@ Use render_solid do motor empacotado (VTK opcional; leia docs/design-visual-0.8.
 
 ## Manual construtivo 0.8.3
 O motor inclui `review_assembly` e `export_assembly_manual`; leia `engine/docs/manual-0.8.3.md`. Usam os sólidos e relatórios existentes, sem alterar schema. VTK necessário à exportação visual; revisão textual independente. Não inventar render se indisponível.
+
+## Caderno integrado 0.9
+Leia `engine/docs/caderno-0.9.md` e acione a CLI com `plan_materials`, `export_fabrication_book`, `audit_fabrication_book`. Preserve funções independentes. VTK e pypdf necessários ao caderno. Se ambiente indisponível, não fingir exportação; declarar fallback e pendências.

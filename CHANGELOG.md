@@ -49,3 +49,6 @@
 - `review_assembly` e `export_assembly_manual`, sequência explícita e cobertura de peças, conexões e ferragens revalidadas.
 - PDF por etapas, duas vistas CAD, detalhes de seção, esquemas didáticos e fichas separadas, pendências e tarefas familiares.
 - 14 novos testes; nenhum novo motor CAD ou alteração do schema.
+
+## 0.9.0
+Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integra módulos existentes e preserva contratos. 11 testes novos; dependência pypdf para composição do caderno. Integridade não libera fabricação.
