@@ -189,7 +189,7 @@ def export_assembly_manual(project, stages, root, records=None, available_tools=
         materials=sorted({v for step in r['stages'] for c in step['contacts'] if c['method'] for v in METHODS[c['method']]['materials']})
         sub('Materiais e consumíveis a confirmar');txt('Madeira: consultar brutos e plano de corte da revisão. '+('; '.join(materials) if materials else 'Nenhum consumível de união definido.')+'. Quantidades de adesivo e reforços não inferidas.');
         for h in r['hardware']:txt(h['id']+' · 1 unidade nominal · '+h['description'],'SmallX')
-        sub('Inspeção final');txt('Verificar esquadro e nivelamento, folgas e rachaduras, pontas e arestas, cura do adesivo conforme fabricante, estabilidade e adequação ao uso. Adulto realiza os testes antes de permitir brincadeira.');
+        sub('Inspeção final');txt('Verificar esquadro e nivelamento, folgas e rachaduras, pontas e arestas, cura do adesivo conforme fabricante, estabilidade e adequação ao uso. '+('Adulto realiza os testes antes de permitir brincadeira.' if family else 'Realizar inspeção e ensaios adequados antes do uso previsto.'));
         if r['sheets']:sub('Fichas individuais');txt(f"{len(r['sheets'])} fichas com perfil e coordenadas foram geradas como PNG separados; consulte os arquivos pelo ID. Não equivalem a moldes 1:1.")
         def footer(c,doc):
             c.setStrokeColor(green);c.line(44,38,A4[0]-44,38);c.setFont('Helvetica',8);c.setFillColor(mut);c.drawString(44,25,f"Ateliê & STEAM | {r['project_id']} R{r['revision']:03d} | Preliminar");c.drawRightString(A4[0]-44,25,str(doc.page))

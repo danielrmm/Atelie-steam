@@ -1,7 +1,11 @@
 """Interface local JSON para agentes. Sem rede, sem autenticação ou servidor MCP."""
 from pathlib import Path
 import sys, json, re, copy, math, argparse, tempfile, os
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'plugin/skills/parametric-cad/scripts'))
+_here=Path(__file__).resolve()
+_candidates=[_here.parents[1]/'plugin/skills/parametric-cad/scripts',_here.parents[2]/'scripts']
+_scripts=next((p for p in _candidates if (p/'paineis_livres.py').is_file()),None)
+if _scripts is None:raise FileNotFoundError('scripts CAD não encontrados no checkout nem no plugin instalado')
+sys.path.insert(0,str(_scripts))
 from paineis_livres import house, validate, export
 from jsonschema import Draft202012Validator
 SCHEMA=json.loads(Path(__file__).with_name('project.schema.json').read_text())
@@ -124,6 +128,9 @@ def dispatch(req, root):
     if op=='review_safety_geometry':
         from safety_geometry import review_safety_geometry
         return review_safety_geometry(**args)
+    if op=='review_corrective_cycle':
+        from corrective_cycle import review_corrective_cycle
+        return review_corrective_cycle(**args)
     raise ValueError('operação desconhecida')
 
 def main():

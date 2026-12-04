@@ -10,10 +10,10 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     def finish():
         tmp=run/'workflow-report.tmp';tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');os.replace(tmp,run/'workflow-report.json');return dict(directory=str(run),**r)
     op=request.get('operation');a=request.get('arguments',{})
-    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical','export_builder_documents'):raise ValueError('operação de alto nível não suportada')
-    pid=a.get('project_id') if op=='create_project' else a.get('project',{}).get('project_id')
+    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical','export_builder_documents','review_corrective_cycle'):raise ValueError('operação de alto nível não suportada')
+    pid=a.get('project_id') if op=='create_project' else a.get('current',{}).get('project',{}).get('project_id') if op=='review_corrective_cycle' else a.get('project',{}).get('project_id')
     if pid!=brief['project_id']:raise ValueError('brief pertence a outro projeto')
-    if op in ('review_construction','review_technical','export_builder_documents') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
+    if op in ('review_construction','review_technical','export_builder_documents','review_corrective_cycle') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
     if type(require_construction) is not bool or type(require_technical_screen) is not bool:raise ValueError('gates devem ser booleanos')
     if require_technical_screen:require_construction=True
     r.update(operation=op,request_sha256=digest(request),maturity=readiness(brief))
@@ -69,6 +69,9 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     elif op=='export_builder_documents':
         r['result']=result;r['maturity']['maturity']=result['maturity'];bookdir=Path(result.get('directory','')).resolve()
         if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not all((bookdir/n).is_file() for n in ('caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf','manifesto.json')):r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    elif op=='review_corrective_cycle':
+        r['result']=result;r['maturity']=result['after']['technical']['maturity']
+        if result['blockers']:r.update(status='requires_corrective_follow_up',execution_mode='native');return finish()
     elif op=='review_technical':
         r['technical']=result;r['result']=result;r['maturity']=result['maturity']
         if result['blockers']:r.update(status='requires_technical_revision',execution_mode='native');return finish()

@@ -61,3 +61,7 @@ Para projeto detalhado use `workflow.py` com `export_builder_documents`, conform
 
 ## Validação 0.9.1e
 Usar os critérios de `parametric-cad/engine/docs/validacao-0.9.1e.md` (relativos à raiz skills). Os testes sintéticos não comprovam projeto construível. Distinguir detecção, resolução e verificação; solicitar dados críticos específicos, propor alternativa e repetir o cálculo, sem transformar a lista de bloqueios em projeto final. Conferir seleção de moldes, contagem dos PDFs e etapas práticas ausentes. Nunca atribuir confirmação real, estoque medido ou ensaio a um cenário simulado.
+
+
+## Ciclo corretivo 0.9.1e.1
+Após redesenhar, executar `review_corrective_cycle` pelo `workflow.py`, conforme `engine/docs/plano-0.9.1e1.md`. Fornecer revisões consecutivas e entradas completas de construção/triagem para ambas. A comparação exige mesma base de cargas, densidades e apoio; não reduzir a margem para produzir melhora. Distinguir cobertura de decisões, verificação geométrica/computacional e ensaio físico. Usar `evidence_context` na documentação, especialmente `kind=synthetic` em demonstrações; nunca tratar confirmações simuladas como dados do usuário. Ao exportar a revisão corrigida, fornecer `corrective_previous` para recalcular e incorporar alterações/verificações ao caderno e anexo. Conferir controles de ajuste e pendências específicas; M2/M3 e documentos íntegros não encerram o ciclo. Em ambiente novo, instalar dependências em venv e repetir preflight antes do CAD.

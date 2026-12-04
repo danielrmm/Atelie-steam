@@ -3,6 +3,7 @@ import argparse, subprocess, sys, tempfile, os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 S=ROOT/'plugin/skills/parametric-cad/scripts'
+if not (S/'paineis_livres.py').is_file():S=ROOT.parent/'scripts'
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--browser',action='store_true');args=parser.parse_args()
     env=dict(os.environ, MPLBACKEND='Agg', PYTHONDONTWRITEBYTECODE='1')
@@ -27,5 +28,6 @@ def main():
     subprocess.run([sys.executable,str(ROOT/'adapters/test_structural_checks.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_builder_documents.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_validation_cases.py')],cwd=ROOT,env=env,check=True)
+    subprocess.run([sys.executable,str(ROOT/'adapters/test_corrective_cycle.py')],cwd=ROOT,env=env,check=True)
     print('Regressões concluídas')
 if __name__=='__main__':main()

@@ -1,8 +1,8 @@
 """Independent stdlib launcher; native crashes/import failures become explicit receipts."""
 from pathlib import Path
-import hashlib,json,os,subprocess,sys,tempfile,time
+import hashlib,json,os,subprocess,sys,tempfile,time,re
 from project_brief import digest
-VERSION='0.9.1e'
+VERSION='0.9.1e.1'
 CLI=Path(__file__).with_name('project_cli.py')
 
 def engine_identity():
@@ -23,6 +23,8 @@ def call_native(request, directory, label, timeout=180):
         reason='tempo limite excedido';stdout=e.stdout or '';stderr=e.stderr or '';stdout=stdout.decode(errors='replace') if isinstance(stdout,bytes) else stdout;stderr=stderr.decode(errors='replace') if isinstance(stderr,bytes) else stderr
     except OSError as e:reason='falha ao iniciar CLI: '+str(e)
     (directory/(label+'-stdout.txt')).write_text(stdout,encoding='utf-8');(directory/(label+'-stderr.txt')).write_text(stderr,encoding='utf-8')
+    missing=re.search(r"ModuleNotFoundError: No module named ['\"]([^'\"]+)['\"]",stderr)
+    if missing:reason='dependência ausente: '+missing.group(1)+'; preparar ambiente isolado com requirements-observed.txt e requirements-visual.txt e repetir preflight'
     return dict(operation=request.get('operation'),request_sha256=digest(request),returncode=code,ok=reason is None,reason=reason,elapsed_s=round(time.monotonic()-t,3),stdout_sha256=hashlib.sha256(stdout.encode()).hexdigest(),stderr_tail=stderr[-1800:],result=response.get('result') if reason is None else None)
 
 def probe(mode='cad',timeout=180):
