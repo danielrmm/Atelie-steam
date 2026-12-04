@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,subprocess,sys,tempfile,time,re
 from project_brief import digest
-VERSION='0.9.1e.1'
+VERSION='0.9.2'
 CLI=Path(__file__).with_name('project_cli.py')
 
 def engine_identity():
@@ -30,6 +30,10 @@ def call_native(request, directory, label, timeout=180):
 def probe(mode='cad',timeout=180):
     if mode not in ('cad','book'):raise ValueError('mode: cad ou book')
     identity=engine_identity();calls=[]
+    required=('workflow.py','project_cli.py','project_brief.py','project.schema.json','requirements_registry.py','project_continuity.py','corrective_runner.py')
+    missing=[name for name in required if not (CLI.parent/name).is_file()]
+    if missing:
+        return dict(mode=mode,native_available=False,execution_mode='unavailable',python=sys.version.split()[0],**identity,calls=[],missing_scripts=missing,reason='scripts do pacote ausentes: '+', '.join(missing)+'; restaurar o pacote antes de modelar',limitations=['preflight não executado'])
     with tempfile.TemporaryDirectory(prefix='atelie-preflight-') as temp:
         d=Path(temp);part=dict(id='P01',name='Amostra',profile=[[0,0],[60,0],[60,40],[0,40]],thickness=9,origin=[0,0,0],u=[1,0,0],normal=[0,0,1],blank=[60,40,9])
         c=call_native(dict(operation='create_project',arguments=dict(project_id='PREFLIGHT',parts=[part])),d,'01-create',timeout);calls.append(c)

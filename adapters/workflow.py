@@ -4,19 +4,39 @@ from pathlib import Path
 from project_brief import validate_brief,readiness,compare_revisions,digest
 from environment_check import probe,call_native,engine_identity
 
-def run_workflow(brief,request,root,timeout=180,construction=None,require_construction=False,technical=None,require_technical_screen=False):
+def run_workflow(brief,request,root,timeout=180,construction=None,require_construction=False,technical=None,require_technical_screen=False,requirements=None,require_requirements=False,previous_requirements=None):
     gate=validate_brief(brief);root=Path(root);root.mkdir(parents=True,exist_ok=True);run=Path(tempfile.mkdtemp(prefix=brief['project_id']+'-exec-',dir=root));r=dict(brief=gate,execution_mode='not_run',status='blocked_requirements',calls=[],fabrication_released=False)
     (run/'brief.json').write_text(json.dumps(brief,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    (run/'request.json').write_text(json.dumps(request,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
     def finish():
         tmp=run/'workflow-report.tmp';tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');os.replace(tmp,run/'workflow-report.json');return dict(directory=str(run),**r)
     op=request.get('operation');a=request.get('arguments',{})
-    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical','export_builder_documents','review_corrective_cycle'):raise ValueError('operação de alto nível não suportada')
-    pid=a.get('project_id') if op=='create_project' else a.get('current',{}).get('project',{}).get('project_id') if op=='review_corrective_cycle' else a.get('project',{}).get('project_id')
+    if op not in ('create_project','modify_project','export_fabrication_book','review_construction','review_technical','export_builder_documents','review_corrective_cycle','run_corrective_plan','export_project_package'):raise ValueError('operação de alto nível não suportada')
+    p_for_gate=a.get('initial',{}).get('project',{}) if op=='run_corrective_plan' else a.get('current',{}).get('project',{}) if op=='review_corrective_cycle' else a.get('project',{})
+    pid=a.get('project_id') if op=='create_project' else p_for_gate.get('project_id')
     if pid!=brief['project_id']:raise ValueError('brief pertence a outro projeto')
-    if op in ('review_construction','review_technical','export_builder_documents','review_corrective_cycle') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
+    if op in ('review_construction','review_technical','export_builder_documents','review_corrective_cycle','run_corrective_plan','export_project_package') and a.get('brief')!=brief:raise ValueError('brief da revisão construtiva diverge do fluxo')
     if type(require_construction) is not bool or type(require_technical_screen) is not bool:raise ValueError('gates devem ser booleanos')
     if require_technical_screen:require_construction=True
     r.update(operation=op,request_sha256=digest(request),maturity=readiness(brief))
+    if type(require_requirements) is not bool:raise ValueError('require_requirements deve ser booleano')
+    if op in ('export_builder_documents','run_corrective_plan','export_project_package'):
+        if requirements is None:requirements=a.get('requirements')
+        elif a.get('requirements')!=requirements:raise ValueError('requisitos da operação divergem do fluxo')
+    if requirements is not None:
+        from requirements_registry import review_requirements,compare_registries
+        target_revision=1 if op=='create_project' else p_for_gate.get('revision')
+        if op=='modify_project' and target_revision is not None:target_revision+=1
+        r['requirements']=review_requirements(requirements,brief,target_revision)
+        (run/'requirements.json').write_text(json.dumps(requirements,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        if not r['requirements']['consistent']:r.update(status='blocked_requirement_conflict');return finish()
+        if previous_requirements is not None:
+            r['requirements_history']=compare_registries(previous_requirements,requirements)
+            (run/'previous-requirements.json').write_text(json.dumps(previous_requirements,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        elif op=='modify_project' and require_requirements:
+            r.update(status='blocked_requirements',requirements_issue='recuperar o registro anterior para conferir a continuidade antes de modificar');return finish()
+    elif require_requirements or op=='export_project_package':
+        r.update(status='blocked_requirements',requirements_issue='recuperar requirements.json do projeto ou registrar explicitamente os requisitos antes de continuar');return finish()
     if not gate['ready_for_detailed_model']:return finish()
     # Persist progress before launching native processes; interruption is never success.
     r.update(status='preflight_running',execution_mode='not_run');finish()
@@ -69,6 +89,12 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     elif op=='export_builder_documents':
         r['result']=result;r['maturity']['maturity']=result['maturity'];bookdir=Path(result.get('directory','')).resolve()
         if result.get('audit',{}).get('document_integrity') is not True or not bookdir.is_relative_to((run/'outputs').resolve()) or not all((bookdir/n).is_file() for n in ('caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf','manifesto.json')):r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    elif op=='export_project_package':
+        r['result']=result
+        if not result.get('audit',{}).get('integrity'):r.update(status='document_integrity_failed',execution_mode='native');return finish()
+    elif op=='run_corrective_plan':
+        r['result']=result;r['maturity']=result['attempts'][-1]['cycle']['after']['technical']['maturity']
+        r.update(status=result['status'],execution_mode='native',engine=engine_identity());return finish()
     elif op=='review_corrective_cycle':
         r['result']=result;r['maturity']=result['after']['technical']['maturity']
         if result['blockers']:r.update(status='requires_corrective_follow_up',execution_mode='native');return finish()
@@ -90,6 +116,13 @@ def main():
         req=json.loads(Path(a.request).read_text(encoding='utf-8'));op=req['operation'];args=req.get('arguments',{})
         if op=='preflight':result=probe(**args);ok=result['native_available']
         elif op=='validate_brief':result=validate_brief(**args);ok=True
+        elif op in ('new_requirements','amend_requirements','review_requirements','compare_registries'):
+            import requirements_registry
+            result=getattr(requirements_registry,op)(**args);ok=True
+        elif op in ('restore_project_session','audit_project_package','prepare_step_view'):
+            import project_continuity
+            if op=='prepare_step_view':args=dict(args,root=a.output_root)
+            result=getattr(project_continuity,op)(**args);ok=result.get('integrity',True)
         elif op=='run_workflow':result=run_workflow(root=a.output_root,**args);ok=result['status']=='completed_preliminary'
         else:raise ValueError('operação desconhecida')
         print(json.dumps(dict(ok=ok,result=result),ensure_ascii=False,allow_nan=False));return 0 if ok else 2

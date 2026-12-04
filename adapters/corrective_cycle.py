@@ -30,7 +30,7 @@ def review_corrective_cycle(brief, previous, current, context):
     changes=[dict(part=row['id'],field=field,before=old_parts[row['id']].get(field),after=new_parts[row['id']].get(field))
              for row in history['changed'] for field in row['fields']]
     # Comparison is intentionally narrow: changed loading needs a new study.
-    for key in ('densities', 'supports', 'load_cases', 'support_basis', 'beam_checks'):
+    for key in ('densities', 'supports', 'load_cases', 'support_basis', 'beam_checks', 'use_cases'):
         require(previous['technical'].get(key) == current['technical'].get(key),
                 'comparação exige a mesma base de análise: ' + key)
     require(current['technical']['min_margin_mm'] >= previous['technical']['min_margin_mm'],
@@ -43,6 +43,9 @@ def review_corrective_cycle(brief, previous, current, context):
         return dict(project_sha256=digest(p), revision=p['revision'], construction=c, technical=t)
 
     before, after = analyze(previous), analyze(current)
+    impact=dict(mass_kg=dict(before=before['technical']['mass']['mass_kg'],after=after['technical']['mass']['mass_kg']),
+                worst_static_margin_mm=dict(before=min(x['min_margin_mm'] for x in before['technical']['stability']['cases']),after=min(x['min_margin_mm'] for x in after['technical']['stability']['cases'])),
+                stiffness='não calculada por esta comparação',basis='Mesmas cargas, densidades e apoios; equilíbrio estático de corpo rígido.')
     checks = []
 
     def check(identifier, title, old, new, scope):
@@ -69,7 +72,7 @@ def review_corrective_cycle(brief, previous, current, context):
     return dict(project_id=brief['project_id'], revision=current['project']['revision'],
                 project_sha256=digest(current['project']), brief_sha256=digest(brief),
                 inputs_sha256=digest(dict(previous=previous, current=current, context=context)),
-                evidence_context=context, history=history, geometry_changes=changes,before=before, after=after, checks=checks,
+                evidence_context=context, history=history, geometry_changes=changes,before=before, after=after, checks=checks,impact=impact,
                 blockers=blocks, computational_checks_complete=not blocks,
                 corrective_cycle_complete=False, physical_verification='pending',
                 fabrication_released=False,

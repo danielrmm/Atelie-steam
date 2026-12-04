@@ -131,6 +131,12 @@ def dispatch(req, root):
     if op=='review_corrective_cycle':
         from corrective_cycle import review_corrective_cycle
         return review_corrective_cycle(**args)
+    if op=='run_corrective_plan':
+        from corrective_runner import run_corrective_plan
+        return run_corrective_plan(**args)
+    if op=='export_project_package':
+        from project_continuity import export_project_package
+        return export_project_package(root=root,**args)
     raise ValueError('operação desconhecida')
 
 def main():

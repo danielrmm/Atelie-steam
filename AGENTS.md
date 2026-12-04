@@ -52,3 +52,6 @@ Quatro casos sintéticos e nove testes de aceitação; auditoria de documentos a
 
 ## 0.9.1e.1 — ciclo corretivo demonstrável
 Revisão nativa de duas revisões consecutivas, com base de cargas preservada, valores antes/depois e pendências separadas da verificação física. Demonstração de miniatura sintética com teto reposicionado, quatro contatos decididos e materiais/ensaios ainda pendentes. Documentação com contexto de evidência, comparativo incorporado e rodapé único. Empacotamento a partir do código canônico e teste no layout instalado. Não conclui a validação prática nem libera fabricação.
+
+## 0.9.2
+Aplicar docs/atualizacao-0.9.2.md: registro de requisitos com ancestralidade, lançador empacotado, modos de uso explícitos, correções CAD e recálculo, consulta STEP sem upload/pagamento implícitos, pacote independente de retomada. Participação infantil avaliada por tarefa/material/supervisão; corte/furação/ferramentas elétricas e ensaios com adulto. Não promover validação computacional a ensaio físico.

@@ -26,8 +26,12 @@ def build(base_plugin,output,version):
             shutil.copytree(ROOT/name,engine/name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for name in ('AGENTS.md','CHANGELOG.md','ROADMAP.md','requirements-observed.txt','requirements-visual.txt'):
             shutil.copy2(ROOT/name,engine/name)
-        # This source is maintained with the engine, preserving all other skills.
-        shutil.copy2(ROOT/'plugin/skills/project-orchestrator/SKILL.md',stage/'skills/project-orchestrator/SKILL.md')
+        # Canonical skills and helper scripts overlay the verified release; retained
+        # assets stay intact. Never silently ship the previous skill instructions.
+        for source in (ROOT/'plugin/skills').rglob('*'):
+            if source.is_file() and '__pycache__' not in source.parts and source.suffix!='.pyc':
+                target=stage/'skills'/source.relative_to(ROOT/'plugin/skills')
+                target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
         for name in ('plugin.json','.codex-plugin/plugin.json'):
             path=stage/name
             if path.exists():

@@ -63,3 +63,6 @@ Quatro casos sintéticos e nove testes de aceitação; auditoria de documentos a
 
 ## 0.9.1e.1 — ciclo corretivo demonstrável
 Revisão nativa de duas revisões consecutivas, com base de cargas preservada, valores antes/depois e pendências separadas da verificação física. Demonstração de miniatura sintética com teto reposicionado, quatro contatos decididos e materiais/ensaios ainda pendentes. Documentação com contexto de evidência, comparativo incorporado e rodapé único. Empacotamento a partir do código canônico e teste no layout instalado. Não conclui a validação prática nem libera fabricação.
+
+### 0.9.2
+Continuidade e consulta conforme docs/atualizacao-0.9.2.md. Manter como pendências de aceitação o uso no iPad físico, avaliação por iniciante/marceneiro e ensaios apropriados. Biblioteca de métodos dinâmicos/torção e dimensionamento construtivo além do domínio atual continuam dependentes de método e evidência específicos; não declarar 1.0 pela quantidade de testes.
