@@ -1,7 +1,7 @@
 """Brief and revision records for the guarded workflow; no CAD dependency."""
 import hashlib,json,math,re
 CLASSES={'A':'mesa/miniatura','B':'chão/móvel','C':'ocupável ou escalável por intenção'}
-FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location','budget','deadline','ergonomics','loads'}
+FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','use_profile','support','location','budget','deadline','ergonomics','loads'}
 REQUIRED={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location'}
 STATES={'confirmed','measured','assumption','pending','not_applicable'}
 
@@ -31,14 +31,22 @@ def validate_brief(brief):
         elif k=='tools':require(isinstance(v,list) and all(txt(x) for x in v) and len(v)==len(set(v)),'tools: lista sem duplicatas')
         elif k=='experience':require(v in ('beginner','intermediate','advanced'),'experiência inválida')
         elif k=='use':require(isinstance(v,dict) and set(v)=={'occupiable','intended_climbing','human_load','child_use','ergonomic_fit','anchored'} and all(type(x) is bool for x in v.values()),'use: seis flags booleanas explícitas')
+        elif k=='use_profile':
+            require(isinstance(v,dict) and set(v)=={'mode','user_position','weight_support','floor','seat','secondary_modes','basis'} and v['mode'] in ('stationary','pushed','foot_propelled','ride_on') and v['user_position'] in ('inside','outside','on_top','none') and v['weight_support'] in ('ground','structure','none') and type(v['floor']) is bool and type(v['seat']) is bool and isinstance(v['secondary_modes'],list) and all(txt(x) for x in v['secondary_modes']) and txt(v['basis']),'perfil de uso incompleto')
         elif k=='users':require(isinstance(v,list) and len(v)>0 and all(txt(x) for x in v),'users: lista de perfis, sem dados pessoais necessários')
         elif k in ('budget','deadline'):require(txt(v),f'{k}: texto com unidade/prazo')
         else:require(txt(v),f'{k}: descrição necessária')
     u=f.get('use',{});uv=u.get('value') if u.get('status') not in ('pending','not_applicable') else None
+    profile=f.get('use_profile',{});pv=profile.get('value') if profile.get('status') not in ('pending','not_applicable') else None
+    ground_walk=isinstance(pv,dict) and pv['mode']=='foot_propelled' and pv['user_position']=='inside' and pv['weight_support']=='ground' and not pv['floor'] and not pv['seat'] and profile.get('status') in ('confirmed','measured')
+    if isinstance(pv,dict):
+        if pv['mode']=='foot_propelled' and not ground_walk:issues.append('andar com pés no chão exige perfil confirmado: usuário dentro, apoio no chão, sem piso nem assento')
+        if isinstance(uv,dict) and pv['weight_support']=='structure' and not uv['human_load']:issues.append('perfil com peso sustentado pela estrutura exige carga humana')
+        if ground_walk and isinstance(uv,dict) and (not uv['occupiable'] or uv['human_load'] or uv['anchored']):issues.append('modo andar: ocupação interna sem suporte intencional do peso e sem ancoragem fixa')
     if isinstance(uv,dict):
         if uv['occupiable'] or uv['intended_climbing']:
             if c['value']!='C':issues.append('uso ocupável/escalável incompatível com classe A/B')
-            if not uv['human_load']:issues.append('ocupação/escalada intencional exige declarar carga humana')
+            if not uv['human_load'] and not (ground_walk and not uv['intended_climbing']):issues.append('ocupação/escalada intencional exige declarar carga humana')
         elif c['value']=='C':issues.append('classe C sem ocupação/escalada intencional declarada')
         if uv['human_load'] or c['value']=='C':required.add('loads')
         if uv['ergonomic_fit'] or c['value']=='C':required.add('ergonomics')

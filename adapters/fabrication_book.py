@@ -221,9 +221,8 @@ def export_fabrication_book(project, stages, inventory, assignments, stock_basis
         writer=PdfWriter();writer.append(str(cover),outline_item='Capa e índice',import_outline=False)
         for n,p in sections:writer.append(str(p),outline_item=n,import_outline=False)
         # Replace local chapter page numbers with absolute PDF pagination.
-        from reportlab.pdfgen import canvas
-        for i,pg in enumerate(writer.pages,1):
-            mem=BytesIO();w,h=float(pg.mediabox.width),float(pg.mediabox.height);c=canvas.Canvas(mem,pagesize=(w,h));c.setFillColor(white);c.rect(w-90,17,60,17,stroke=0,fill=1);c.setFillColor(mut);c.setFont('Helvetica',8);c.drawRightString(w-44,24,str(i));c.save();mem.seek(0);pg.merge_page(PdfReader(mem).pages[0])
+        from pdf_layout import renumber_pages
+        renumber_pages(writer,project)
         writer.add_metadata({'/Title':title+' | Caderno de fabricação','/Subject':'Estudo preliminar — não liberado'})
         writer.write(str(out/'caderno.pdf'));writer.close()
         _require(len(PdfReader(out/'caderno.pdf').pages)==pos,'paginação divergente')

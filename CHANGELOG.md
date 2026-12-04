@@ -76,3 +76,14 @@ Adiciona plan_materials, export_fabrication_book e audit_fabrication_book; integ
 
 ## 0.9.1e — validação integrada
 Quatro casos sintéticos e nove testes de aceitação; auditoria de documentos ampliada. Consulte `docs/validacao-0.9.1e.md`. Não encerrar o ciclo sem teste de host, engenharia resolvida e avaliação humana; 0.9.1e.1 prioriza essas lacunas.
+
+
+## 0.9.1e.1 — ciclo corretivo demonstrável
+Revisão nativa de duas revisões consecutivas, com base de cargas preservada, valores antes/depois e pendências separadas da verificação física. Demonstração de miniatura sintética com teto reposicionado, quatro contatos decididos e materiais/ensaios ainda pendentes. Documentação com contexto de evidência, comparativo incorporado e rodapé único. Empacotamento a partir do código canônico e teste no layout instalado. Não conclui a validação prática nem libera fabricação.
+
+## 0.9.2 — Continuidade, correção e consulta STEP
+- Registro de requisitos com vínculos ao brief, histórico, controle de versão e ancestralidade; perfil de uso distingue presença interna de suporte de peso no modo pés no chão.
+- Lançador resolvido pelo pacote e preflight de scripts/dependências. Execução limitada a três alterações CAD explícitas com recálculo e alternativas; casos móveis e efeitos em massa/margem estática identificados.
+- Caderno com finalidade, histórico, ajustes na montagem e atividades infantis avaliadas por tarefa; moldes de regiões nominais selecionadas.
+- Pacote independente de retomada com STEP/JSON/PNG, manifesto e HTML estático; preparo de STEP existente sem recriar geometria, upload ou ações pagas.
+- Testes de regressão, instalação e retomada sintética; não comprova resistência dinâmica, projeto físico, impressão calibrada ou iPad real.
