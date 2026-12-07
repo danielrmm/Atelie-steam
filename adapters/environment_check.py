@@ -53,4 +53,4 @@ def probe(mode='cad',timeout=180):
         for c in calls:
             result=c.pop('result',None)
             if isinstance(result,dict):c['result_summary']={k:result[k] for k in ('project_id','revision','pages','verification','audit') if k in result}
-    return dict(mode=mode,native_available=ok,execution_mode='native' if ok else 'unavailable',python=sys.version.split()[0],**identity,calls=calls,limitations=['teste deste ambiente; não comprova disponibilidade no ChatGPT/iPad','smoke temporário; não representa projeto do usuário'])
+    return dict(mode=mode,native_available=ok,execution_mode='native' if ok else 'unavailable',python=sys.version.split()[0],**identity,calls=calls,limitations=['teste deste ambiente; não comprova disponibilidade no host do assistente nem no iPad','smoke temporário; não representa projeto do usuário'])

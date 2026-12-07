@@ -1,5 +1,6 @@
 # Diretrizes de desenvolvimento
-- ChatGPT é a interface principal para solicitar projetos. A oficina web é visualização/edição complementar, não condição para projetar.
+- A interface principal é um assistente de IA com o plugin instalado (Claude, ChatGPT/Codex ou outro host que carregue skills). Nenhuma skill pode depender de recurso exclusivo de um host; ver `docs/host-agnostico.md` e o teste `adapters/test_host_agnostic.py`. A oficina web é visualização/edição complementar, não condição para projetar.
+- Caminhos citados em `SKILL.md` são relativos à pasta da própria skill e precisam existir no pacote instalado.
 - Usar mm, IDs persistentes e JSON de projeto como fonte única para geometria, BOM, desenhos e fabricação. Preservar histórico e distinguir revisão do projeto da versão do software.
 - Priorizar marcenaria até 1.0; preservar mecânica sem novas funções. Priorizar iPad, custo adicional zero, tecnologias gratuitas/open source.
 - Evitar duplicação de motores e refatorações destrutivas. Antes de modificar, registrar requisito e teste de aceitação; após modificar, executar regressões e inspecionar visualizações. Não declarar resultados não executados.

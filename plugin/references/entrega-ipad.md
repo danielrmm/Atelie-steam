@@ -10,7 +10,7 @@ Aplicar quando o usuário consultar, revisar ou acompanhar um projeto no tablet.
 Reutilizar os arquivos individuais já gerados. Quando só houver ZIP disponível, o agente extrai os arquivos relevantes e os disponibiliza separadamente; não transferir essa tarefa ao usuário do iPad. Preservar os bytes e a revisão. Não duplicar arquivos persistentes quando o original já tiver um link individual válido.
 
 ## Consulta e retomada
-Revisar a geometria a partir da prévia na conversa e voltar ao CAD para alterações. Para manipulação 3D externa, oferecer o STEP individual e instrução de Import → STEP no visualizador escolhido. Não prometer que o link do site já carrega o modelo nem que o ChatGPT exibirá STEP interativo sem uma integração comprovada.
+Revisar a geometria a partir da prévia na conversa e voltar ao CAD para alterações. Para manipulação 3D externa, oferecer o STEP individual e instrução de Import → STEP no visualizador escolhido. Não prometer que o link do site já carrega o modelo nem que o assistente exibirá STEP interativo sem uma integração comprovada.
 
 HTML com arquivos vizinhos ou links relativos não é entrega autônoma no tablet. Só oferecê-lo como consulta independente se os elementos necessários estiverem embutidos ou os links individuais forem realmente acessíveis. Priorizar PNG/PDF em vez de solicitar baixar uma pasta ou descompactar o pacote.
 

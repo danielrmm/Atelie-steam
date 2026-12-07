@@ -32,6 +32,7 @@ def main():
     subprocess.run([sys.executable,str(ROOT/'adapters/test_project_continuity.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_corrective_runner.py')],cwd=ROOT,env=env,check=True)
     subprocess.run([sys.executable,str(ROOT/'adapters/test_092_documents.py')],cwd=ROOT,env=env,check=True)
+    subprocess.run([sys.executable,str(ROOT/'adapters/test_host_agnostic.py')],cwd=ROOT,env=env,check=True)
     if args.browser:subprocess.run([sys.executable,str(ROOT/'adapters/test_092_browser.py')],cwd=ROOT,env=env,check=True)
     print('Regressões concluídas')
 if __name__=='__main__':main()

@@ -18,4 +18,4 @@ O pacote gerado por `tools/build_plugin.py` deve ser instalável no Claude (clau
 
 ## Limites
 - As dependências Python (`requirements-observed.txt`) não vão no pacote; em sessões na nuvem do Claude precisam ser instaladas por pip a cada sessão.
-- Partes das skills ainda citam o ChatGPT como interface principal. Comportamento no Claude depende de teste real de host, ainda não registrado.
+- As skills são agnósticas de host (`docs/host-agnostico.md`). Comportamento no Claude depende de teste real de host, ainda não registrado.

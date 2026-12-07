@@ -92,3 +92,9 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - `plugin/.claude-plugin/plugin.json` e geração automática pelo `tools/build_plugin.py`, com versão sincronizada e bloqueio de `bin/` na raiz.
 - Teste `test_package_has_claude_manifest`; README corrigido (`--version 0.9.3`). Ver `docs/claude-plugin.md`.
 - Sem alteração de skills, motor ou geometria. Teste no host Claude ainda não registrado.
+
+## Pós-0.9.3 — plugin agnóstico de host
+- Requisito e aceitação em `docs/host-agnostico.md`; teste `adapters/test_host_agnostic.py` incluído na regressão.
+- 20 caminhos em 11 skills apontavam para a raiz do checkout ou do plugin e não existiam no pacote instalado; todos agora são relativos à pasta da skill e verificados no pacote.
+- Referência `plugin/references/host-agnostico.md` (capacidades a verificar e modo degradado) citada pelo orquestrador e pelo CAD; menções a um host específico removidas das skills, salvo notas factuais sobre terceiros.
+- AGENTS.md, README e arquitetura deixam de tratar o ChatGPT como interface principal. Sem alteração de motor, geometria ou cálculos. Teste real em cada host ainda não registrado.

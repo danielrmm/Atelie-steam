@@ -1,6 +1,6 @@
 # Ateliê & STEAM
 
-Ferramenta experimental de marcenaria assistida por IA. O ChatGPT é a interface prioritária; a oficina web complementa a visualização e a edição. Prioridades: iPad, custo adicional zero, reaproveitamento de madeira. Mecânica preservada, sem expansão.
+Ferramenta experimental de marcenaria assistida por IA. A interface é qualquer assistente que carregue o plugin (Claude, ChatGPT/Codex ou outro), sem dependência de recurso exclusivo de um host; a oficina web complementa a visualização e a edição. Prioridades: iPad, custo adicional zero, reaproveitamento de madeira. Mecânica preservada, sem expansão.
 
 ## Estrutura
 - `plugin/`: skills e manifesto de referência, com metadados pessoais removidos. `tools/build_plugin.py` incorpora o motor canônico ao pacote; o plugin privado é atualizado separadamente.
