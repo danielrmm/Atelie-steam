@@ -100,7 +100,21 @@ def beam_screen(project,part,span_axis,modulus_MPa,allowable_MPa,deflection_limi
     I=B*H**3/12;S=I/(H/2);W=uniform_load_N+dm*G;M=center_load_N*L/4+W*L/8;stress=M/S;delta=center_load_N*L**3/(48*modulus_MPa*I)+5*W*L**3/(384*modulus_MPa*I)
     return dict(**identity(project),part=part,span_mm=L,section_mm=[B,H],I_mm4=I,section_modulus_mm3=S,weight_N=dm*G,center_load_N=center_load_N,uniform_total_N=W,stress_MPa=stress,deflection_mm=delta,allowable_MPa=allowable_MPa,deflection_limit_mm=deflection_limit_mm,within_limits=stress<=allowable_MPa and delta<=deflection_limit_mm,material_basis=material_basis,support_basis=support_basis,load_basis=load_basis,density=density,limitations=['Modelo ideal simplesmente apoiado nas extremidades, carga central e distribuída uniforme, peso próprio incluído; condições de apoio não verificadas. E e tensão admissível informados, não inferidos. Sem cisalhamento, flambagem, fluência, concentração de tensões, ligações ou validação de painéis como placa.'])
 
-def review_technical(brief,project,densities,supports,load_cases,support_basis,min_margin_mm,transfers,beam_checks,risks,playground_benchmark=False,applicability_basis='',construction=None):
+def review_use_cases(brief,cases=None):
+    profile=brief['fields'].get('use_profile',{}).get('value')
+    mobile=isinstance(profile,dict) and profile.get('mode') in ('foot_propelled','pushed','ride_on')
+    required={'forward_wheel_stop','turn_lateral','edge_support','front_collision','rear_pull'} if mobile else set()
+    cases=[] if cases is None else cases;require(isinstance(cases,list),'casos de uso devem ser uma lista')
+    seen=set();rows=[]
+    for case in cases:
+        require(isinstance(case,dict) and set(case)=={'id','method','status','basis','verification'} and all(txt(case[k]) for k in ('id','method','basis','verification')) and case['status'] in ('pending','planned','external_evidence') and case['id'] not in seen,'caso de uso inválido')
+        seen.add(case['id']);rows.append(case)
+    pending=[identifier+': planejar e verificar cenário do modo móvel' for identifier in sorted(required-seen)]
+    pending += [x['id']+': '+x['verification'] for x in rows if x['id'] in required and x['status']!='external_evidence']
+    if mobile:pending.append('modo móvel: triagem estática não verifica impacto, travamento de roda, curva, torção ou resistência das ligações; avaliação específica pendente')
+    return dict(required=sorted(required),cases=rows,pending=pending,all_required_recorded=required<=seen,physical_verification='pending',limitations=['Registro de método/evidência externa não é execução ou validação dinâmica pelo motor.'])
+
+def review_technical(brief,project,densities,supports,load_cases,support_basis,min_margin_mm,transfers,beam_checks,risks,playground_benchmark=False,applicability_basis='',construction=None,use_cases=None):
     """One auditable report; retain M2/M3. M4–M6 are not earned by analytical screening."""
     from project_cli import verify_project
     from safety_geometry import review_safety_geometry
@@ -120,6 +134,7 @@ def review_technical(brief,project,densities,supports,load_cases,support_basis,m
     if not path['all_parts_reach_support']:blocks.append('caminho de compressão não demonstrado para: '+', '.join(path['parts_without_path']))
     if any(not x['within_limits'] for x in beams):blocks.append('flexão acima do critério informado; redesenhar')
     if u['human_load'] or brief['class_choice']['value']=='C':blocks.append('carga humana: avaliação específica de resistência, ligações, rigidez e ensaio indispensável')
+    use_coverage=review_use_cases(brief,use_cases);blocks+=use_coverage['pending']
     report=None
     if construction is not None:
         from construction_design import review_construction
@@ -127,4 +142,4 @@ def review_technical(brief,project,densities,supports,load_cases,support_basis,m
         report=review_construction(brief,project,**construction);m['maturity']=report['maturity']
         if not report['specification_complete']:blocks.append('especificação construtiva incompleta')
     else:blocks.append('revalidar especificação construtiva (M3)')
-    return dict(**identity(project),brief_sha256=digest(brief),inputs_sha256=digest(dict(densities=densities,supports=supports,load_cases=load_cases,support_basis=support_basis,min_margin_mm=min_margin_mm,transfers=transfers,beam_checks=beam_checks,risks=risks,playground_benchmark=playground_benchmark,applicability_basis=applicability_basis,construction=construction)),maturity=m,mass=mass,stability=st,load_paths=path,beams=beams,safety=safety,construction=report,blockers=list(dict.fromkeys(blocks)),screening_without_listed_blockers=not blocks,technical_verification_complete=False,fabrication_released=False,limitations=['Triagem analítica parcial; ausência de bloqueios listados não demonstra segurança. Não promove M4/M5/M6. Verificar casos, propriedades, apoios, ligações, travamento, tolerâncias, uso e inspeção física.'])
+    return dict(**identity(project),brief_sha256=digest(brief),inputs_sha256=digest(dict(densities=densities,supports=supports,load_cases=load_cases,support_basis=support_basis,min_margin_mm=min_margin_mm,transfers=transfers,beam_checks=beam_checks,risks=risks,playground_benchmark=playground_benchmark,applicability_basis=applicability_basis,construction=construction,use_cases=use_cases)),maturity=m,mass=mass,stability=st,load_paths=path,beams=beams,safety=safety,use_case_coverage=use_coverage,construction=report,blockers=list(dict.fromkeys(blocks)),screening_without_listed_blockers=not blocks,technical_verification_complete=False,fabrication_released=False,limitations=['Triagem analítica parcial; ausência de bloqueios listados não demonstra segurança. Não promove M4/M5/M6. Verificar casos, propriedades, apoios, ligações, travamento, tolerâncias, uso e inspeção física.'])
