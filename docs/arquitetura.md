@@ -1,5 +1,5 @@
 # Arquitetura 0.7.2
-Desenvolvimento: ChatGPT/Codex → GitHub → testes → publicação. Uso: pedido ao ChatGPT → skills → operação JSON → motor CAD → revisão → desenhos e arquivos → Drive privado. Oficina web complementar. JSON é fonte de verdade; revisão do projeto é independente da versão do software.
+Desenvolvimento: assistente de código (Claude Code, Codex ou outro) → GitHub → testes → publicação. Uso: pedido ao assistente com o plugin (Claude, ChatGPT ou outro host) → skills → operação JSON → motor CAD → revisão → desenhos e arquivos → Drive privado. Oficina web complementar. JSON é fonte de verdade; revisão do projeto é independente da versão do software.
 
 - Preservar rotinas legadas e imports; refatorar só com regressão. Manifestos públicos sem metadados pessoais; original no backup privado.
 - Interface local: create_project, modify_project, verify_project, export_project. Sem armazenamento concorrente persistente. Chamador recupera revisão mais recente.

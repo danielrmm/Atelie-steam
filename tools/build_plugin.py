@@ -32,7 +32,14 @@ def build(base_plugin,output,version):
             if source.is_file() and '__pycache__' not in source.parts and source.suffix!='.pyc':
                 target=stage/'skills'/source.relative_to(ROOT/'plugin/skills')
                 target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
-        for name in ('plugin.json','.codex-plugin/plugin.json'):
+        # Claude reads .claude-plugin/plugin.json; supply the canonical one when the base lacks it.
+        claude=stage/'.claude-plugin/plugin.json'
+        if not claude.exists():
+            claude.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/'plugin/.claude-plugin/plugin.json',claude)
+        value=json.loads(claude.read_text())
+        if value.get('name')!=manifest['name']:raise ValueError('manifesto Claude com nome divergente')
+        if (stage/'bin').exists():raise ValueError('diretório bin/ na raiz impede instalação no claude.ai')
+        for name in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json'):
             path=stage/name
             if path.exists():
                 value=json.loads(path.read_text());value['version']=version

@@ -1,0 +1,9 @@
+{
+  "name": "atelie-steam",
+  "displayName": "Ateliê & STEAM",
+  "version": "0.9.3",
+  "description": "Metodologia e ferramentas de apoio para pequenos projetos de engenharia, marcenaria, modelagem paramétrica e STEAM.",
+  "author": {
+    "name": "Ateliê & STEAM"
+  }
+}
