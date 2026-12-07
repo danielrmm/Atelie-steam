@@ -135,6 +135,22 @@ class Tests(unittest.TestCase):
             p=subprocess.run([sys.executable,'-c',code],capture_output=True,text=True,timeout=90)
             self.assertEqual(p.returncode,0,p.stderr);r=json.loads(p.stdout);self.assertTrue(r['native_available'],r)
             self.assertTrue(all(x['ok'] for x in r['calls']))
+    def test_package_has_claude_manifest(self):
+        import importlib.util,json,zipfile
+        root=Path(__file__).resolve().parents[1]
+        spec=importlib.util.spec_from_file_location('build_plugin',root/'tools/build_plugin.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+        source=json.loads((root/'plugin/plugin.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);result=mod.build(root/'plugin',tmp/'plugin.zip','9.9.9-teste')
+            with zipfile.ZipFile(result['archive']) as z:
+                names=z.namelist();claude=json.loads(z.read('.claude-plugin/plugin.json'))
+            self.assertEqual(claude['name'],source['name']);self.assertEqual(claude['version'],'9.9.9-teste')
+            self.assertFalse(any(n.startswith('bin/') for n in names))
+            self.assertIn('plugin.json',names);self.assertIn('.codex-plugin/plugin.json',names)
+            # base sem manifesto Claude recebe o canônico
+            base=tmp/'base';import shutil;shutil.copytree(root/'plugin',base);shutil.rmtree(base/'.claude-plugin')
+            result=mod.build(base,tmp/'semclaude.zip','9.9.9-teste')
+            with zipfile.ZipFile(result['archive']) as z:self.assertEqual(json.loads(z.read('.claude-plugin/plugin.json'))['name'],'atelie-steam')
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

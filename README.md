@@ -33,4 +33,7 @@ Versão 0.8.2c adiciona pesquisa orientada, análise, comparação e adaptação
 
 `review_corrective_cycle` é operação do `workflow.py`; a comparação preserva cargas, densidades e apoios. `export_builder_documents` aceita `evidence_context` e `corrective_previous` para recalcular e incorporar o comparativo. Consulte `docs/plano-0.9.1e1.md`.
 
-Empacotamento: `python tools/build_plugin.py --base-plugin <plugin-atual-verificado> --output <arquivo-fora-do-plugin.zip> --version 0.9.1-e.1`. Preserva metadados e conjunto de skills da origem; incorpora `adapters`, `docs`, `tests` e exemplos canônicos. O pacote executa tanto no layout instalado como no checkout. Não incorpora dependências Python, dados pessoais nem projetos de fabricação.
+Empacotamento: `python tools/build_plugin.py --base-plugin <plugin-atual-verificado> --output <arquivo-fora-do-plugin.zip> --version 0.9.3`. Preserva metadados e conjunto de skills da origem; inclui `.claude-plugin/plugin.json` para instalação no Claude; incorpora `adapters`, `docs`, `tests` e exemplos canônicos. O pacote executa tanto no layout instalado como no checkout. Não incorpora dependências Python, dados pessoais nem projetos de fabricação.
+
+## Claude
+O pacote gerado instala no Claude em **Customize > Plugins > Add > Upload plugin** (claude.ai ou app desktop) ou com `claude --plugin-dir` no Claude Code. Requisito, teste de aceitação e limites em `docs/claude-plugin.md`.

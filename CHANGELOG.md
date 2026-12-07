@@ -87,3 +87,8 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - Caderno com finalidade, histórico, ajustes na montagem e atividades infantis avaliadas por tarefa; moldes de regiões nominais selecionadas.
 - Pacote independente de retomada com STEP/JSON/PNG, manifesto e HTML estático; preparo de STEP existente sem recriar geometria, upload ou ações pagas.
 - Testes de regressão, instalação e retomada sintética; não comprova resistência dinâmica, projeto físico, impressão calibrada ou iPad real.
+
+## Pós-0.9.3 — empacotamento para o Claude
+- `plugin/.claude-plugin/plugin.json` e geração automática pelo `tools/build_plugin.py`, com versão sincronizada e bloqueio de `bin/` na raiz.
+- Teste `test_package_has_claude_manifest`; README corrigido (`--version 0.9.3`). Ver `docs/claude-plugin.md`.
+- Sem alteração de skills, motor ou geometria. Teste no host Claude ainda não registrado.
