@@ -61,3 +61,36 @@ que um adulto iniciante e uma criança consigam seguir do corte ao acabamento, s
 - Não implementado nesta rodada: predefinição de uniões que leve a M3 sem especificação manual. M3 exige
   sarrafos modelados (`model_connections`) e ferragens modeladas (`model_hardware`); a geração automática
   de sarrafos fica para a próxima rodada.
+
+## Fase C — documentos para iniciante
+
+Módulo novo `adapters/builder_layout.py` (camada editorial; não altera geometria nem decisões).
+
+### Caderno do construtor
+- "O que falta resolver": pendências agrupadas pelo texto (ex.: 28 uniões com "Especificar parafuso e
+  pré-furo" viram uma linha) e separadas em *antes de comprar*, *antes de cortar* e *antes de usar*, com
+  caixas `[ ]`; no máximo 15 linhas, o resto vai ao anexo.
+- Papel do adulto dito uma vez quando é igual em todas as etapas; tarefas iguais da criança descritas uma
+  vez com a lista de etapas.
+- "Como cortar": passos "Corte 1…N" gerados dos cortes guilhotinados do plano, com retalho, posição,
+  medida a partir da borda e comprimento do corte. `guide_offset_mm` (afastamento lâmina–borda da sapata,
+  medido pelo usuário) calcula a posição da régua-guia; sem ele, o caderno explica como medir.
+- "Folhas de traçagem": bruto de cada peça, contorno por pontos (quando não é retângulo), recortes e furos
+  cotados a partir da borda esquerda e da base; peças com topo entre dois painéis recebem a instrução de
+  cortar depois de montar a caixa, medindo o vão.
+- "Cortes inclinados" e pasta `gabaritos/`: um PDF A4 1:1 por ângulo não ortogonal do projeto
+  (`gabarito-angulo-25_0.pdf`), com barra de conferência de 100 mm.
+- Cotas de oficina arredondadas a 0,5 mm com vírgula decimal (`fmt_mm`) no caderno, no manual (bruto) e nas
+  tabelas de materiais e de plano de corte. CSV e JSON mantêm a precisão completa.
+
+### Manual por etapas
+- O esquema genérico de junta em L só aparece quando todos os contatos daquele método são face–topo
+  ortogonais; nos demais (seção, inclinado, topo com topo) o manual diz que o esquema foi omitido.
+- Alerta de topo fino vira pendência da etapa ("Topo fino recebendo parafuso, preferir sarrafo").
+
+### Anexo técnico
+- Requisitos do brief em português (`plain`), sem sintaxe de dicionário; histórico em uma linha.
+- Triagem técnica em tabelas: massa por peça e componentes, forças críticas por sentido, casos de carga
+  (força horizontal, margem, situação, escorregamento), caminhos de compressão, flexão, riscos e aberturas
+  agrupadas por tamanho, com a faixa de atenção de 89–229 mm. Esquema lateral no sentido mais fraco com
+  centro de massa e forças críticas. Bloqueios agrupados por momento. JSON completo só em `99-dados`.

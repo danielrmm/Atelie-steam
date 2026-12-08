@@ -12,6 +12,7 @@ from pypdf.errors import PdfReadError
 from connections import fingerprint
 from project_brief import readiness,compare_revisions,digest
 from print_templates import export_print_templates,drilling_map,require
+from builder_layout import consolidate_pending,cut_steps,tracing_rows,angles_in_project,export_angle_templates,fmt_mm,fmt_dims,plain,technical_sections,MOMENTS,FIELD_PT,STATUS_PT
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write_json(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False))
@@ -52,7 +53,7 @@ def _consistent(project,book,construction,report):
     require(sorted(key(x) for x in book.get('records') or [])==expected,'conexões do caderno divergem')
 
 def pdf(path,title,project,story):
-    styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='TitleX',fontName='Helvetica-Bold',fontSize=23,leading=27,textColor=HexColor('#193e3c'),spaceAfter=15));styles.add(ParagraphStyle(name='HeadX',fontName='Helvetica-Bold',fontSize=15,leading=19,spaceBefore=12,spaceAfter=7,keepWithNext=True,textColor=HexColor('#193e3c')));styles.add(ParagraphStyle(name='BodyX',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=6));styles.add(ParagraphStyle(name='SmallX',parent=styles['BodyX'],fontSize=8,leading=11))
+    styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='TitleX',fontName='Helvetica-Bold',fontSize=23,leading=27,textColor=HexColor('#193e3c'),spaceAfter=15));styles.add(ParagraphStyle(name='HeadX',fontName='Helvetica-Bold',fontSize=15,leading=19,spaceBefore=12,spaceAfter=7,keepWithNext=True,textColor=HexColor('#193e3c')));styles.add(ParagraphStyle(name='SubX',fontName='Helvetica-Bold',fontSize=11,leading=14,spaceBefore=6,spaceAfter=3,keepWithNext=True,textColor=HexColor('#2f5b55')));styles.add(ParagraphStyle(name='BodyX',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=6));styles.add(ParagraphStyle(name='SmallX',parent=styles['BodyX'],fontSize=8,leading=11))
     p=lambda s,sty='BodyX':Paragraph(escape(str(s)),styles[sty]);flow=[p(title,'TitleX')]
     for x in story:
         if isinstance(x,tuple):flow.append(p(x[1],x[0]))
@@ -134,7 +135,7 @@ def renumber(w,project):
     from pdf_layout import renumber_pages
     renumber_pages(w,project)
 
-def export_builder_documents(project,brief,book,root,construction=None,technical=None,execution_plan=None,previous_project=None,template_ids=None,overlap=15,evidence_context=None,corrective_previous=None,requirements=None,template_regions=None):
+def export_builder_documents(project,brief,book,root,construction=None,technical=None,execution_plan=None,previous_project=None,template_ids=None,overlap=15,evidence_context=None,corrective_previous=None,requirements=None,template_regions=None,guide_offset_mm=None):
     from project_cli import verify_project
     from fabrication_book import export_fabrication_book
     from construction_design import review_construction
@@ -142,6 +143,7 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
     import shutil
     from corrective_cycle import evidence_context as validate_context
     context=validate_context(evidence_context)
+    require(guide_offset_mm is None or (number(guide_offset_mm) and 0<guide_offset_mm<300),'afastamento da régua-guia (mm) inválido')
     registry=None
     if requirements is not None:
         from requirements_registry import review_requirements
@@ -167,6 +169,7 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
       tmp=Path(tmp);out=tmp/'entrega';out.mkdir();data=out/'99-dados';data.mkdir()
       old=export_fabrication_book(project=project,root=tmp,**book);shutil.move(old['directory'],out/'caderno-integrado');base=out/'caderno-integrado'
       tpl=export_print_templates(project,tmp,template_ids,overlap,template_regions);shutil.move(tpl['directory'],out/'moldes')
+      gab=export_angle_templates(angles_in_project(project),out/'gabaritos') if angles_in_project(project) else []
       blocks=list(old['pending']);blocks+=['especificação construtiva não fornecida'] if con is None else con['blockers'];blocks+=['triagem técnica não fornecida'] if tech is None else tech['blockers'];blocks=list(dict.fromkeys(blocks))
       headings=lambda x:('HeadX',x); small=lambda x:('SmallX',x)
       # front matter for builder; use the existing native chapters, not copied stale PDF.
@@ -190,15 +193,46 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
                          'Comparação computacional; ensaios físicos e bloqueios de materiais permanecem pendentes.']
         s += [headings('Efeito das alterações'),f"Massa calculada: {cycle['impact']['mass_kg']['before']:.3f} → {cycle['impact']['mass_kg']['after']:.3f} kg; pior margem estática: {cycle['impact']['worst_static_margin_mm']['before']:.2f} → {cycle['impact']['worst_static_margin_mm']['after']:.2f} mm.",cycle['impact']['basis'],'Rigidez não calculada por este comparativo.']
       if blocks:
-        # Keep actionable items in the practical document, not only in the annex.
-        idx=s.index(headings('Ferramentas confirmadas no brief'))
-        s[idx:idx]=[headings('Pendências que impedem cortar'),*practical_actions(con,tech,old['pending'])]
+        # Pendências agrupadas por momento (comprar, cortar, usar); o detalhe completo fica no anexo técnico.
+        idx=s.index(headings('Ferramentas confirmadas no brief'));grouped=consolidate_pending(practical_actions(con,tech,old['pending']))
+        block=[headings('O que falta resolver')]
+        for moment in MOMENTS:
+            if grouped['lines'][moment]:block += [('SubX',moment.capitalize()),*grouped['lines'][moment]]
+        if grouped['hidden']:block.append(small(f"Mais {grouped['hidden']} grupos de pendências no anexo técnico."))
+        s[idx:idx]=block
       if context['kind']=='synthetic':s=[headings('Ferramentas declaradas no cenário simulado') if x==headings('Ferramentas confirmadas no brief') else x for x in s]
       for x in plan['purchases']:s.append(f"{x['item']} | {x['quantity']:g} {x['unit']} | preço unitário: {'não informado' if x['unit_price_brl'] is None else 'R$ %.2f'%x['unit_price_brl']} | {x['basis']}")
-      s += [f"Subtotal de itens precificados: {plan['priced_subtotal_brl'] if plan['priced_subtotal_brl'] is not None else 'não calculado'} BRL; não é orçamento total.",f"Tempo parcial conhecido: {plan['minutes_known'] if plan['minutes_known'] is not None else 'não estimado'} min. Etapas sem tempo: {plan['missing_time_stages']}. Etapas sem planejamento prático: {plan['missing_execution_stages']}.",headings('Montagem e participação familiar' if book.get('family',False) else 'Plano de montagem')]
+      s += [f"Subtotal de itens precificados: {plan['priced_subtotal_brl'] if plan['priced_subtotal_brl'] is not None else 'não calculado'} BRL; não é orçamento total.",f"Tempo parcial conhecido: {plan['minutes_known'] if plan['minutes_known'] is not None else 'não estimado'} min. Etapas sem tempo: {', '.join(map(str,plan['missing_time_stages'])) or 'nenhuma'}. Etapas sem planejamento prático: {', '.join(map(str,plan['missing_execution_stages'])) or 'nenhuma'}.",headings('Montagem e participação familiar' if book.get('family',False) else 'Plano de montagem')]
+      adults={x['adult'] for x in plan['steps']};same=len(adults)==1 and len(plan['steps'])>1
+      if same:s.append('Em todas as etapas, o adulto faz: '+next(iter(adults))+'.')
+      # Tarefas iguais da criança são descritas uma vez, com a lista de etapas.
+      kids={}
       for x in plan['steps']:
-        child_text='; criança — '+child_activity(x['child'],True) if book.get('family',False) else ''
-        s.append(f"Etapa {x['stage']}: adulto — {x['adult']}{child_text}. Tempo: {x['minutes'] if x['minutes'] is not None else 'não estimado'} min. {x['basis']}")
+        if book.get('family',False):kids.setdefault(child_activity(x['child'],True),[]).append(x['stage'])
+      for text,stages_ in kids.items():s.append(f"Criança, etapas {', '.join(map(str,stages_))}: {text}")
+      for x in plan['steps']:
+        if not same or x['minutes'] is not None:
+          lead='' if same else 'adulto — '+x['adult']+'. '
+          s.append(f"Etapa {x['stage']}: {lead}Tempo: {x['minutes'] if x['minutes'] is not None else 'não estimado'} min.")
+      bases={x['basis'] for x in plan['steps']}
+      if bases:s.append(small('Base dos tempos: '+'; '.join(sorted(bases))))
+      # Corte e traçagem: o iniciante precisa destes passos antes da montagem.
+      matplan=json.loads((base/'99-dados/materiais.json').read_text(encoding='utf-8'));sheet=matplan.get('sheet_plan')
+      margin=(book.get('cut_settings') or {}).get('margin',5)
+      cuts=cut_steps(sheet,margin,guide_offset_mm)
+      if cuts:
+        s += [headings('Como cortar'),'Siga a ordem: cada corte atravessa o retalho inteiro (corte guilhotinado), como no plano de corte. A lâmina passa sempre do lado da sobra, sem invadir a medida marcada. Corte e furação só pelo adulto, com a peça presa nos cavaletes ou na bancada.']
+        s += [x['text'] for x in cuts]
+      s += [headings('Folhas de traçagem'),'Medidas de oficina arredondadas a 0,5 mm, a partir da borda esquerda e da base de cada peça, como no perfil das fichas. Marque com lápis e esquadro antes de cortar.']
+      from connections import planar_contacts,fit_on_assembly_candidates
+      fits={x['part']:x['pairs'][0] for x in fit_on_assembly_candidates(planar_contacts(project))}
+      for p in project['parts']:
+        t=tracing_rows(p);s.append(('SubX',f"{t['part']} — {t['name']}: bruto {t['blank']} mm"+(' (seção: espessura física no terceiro valor)' if t['section'] else '')))
+        if p['id'] in fits:s.append(f"Cortar depois de montar a caixa: medir o vão real entre {' e '.join(fits[p['id']]['between'])} e ajustar a medida ({fits[p['id']]['axis'].upper()}).")
+        if t['outline']:s.append('Contorno, pontos em sequência (esquerda; base): '+' → '.join(t['outline']))
+        s += t['cutouts']+t['holes']
+      angles=angles_in_project(project)
+      if angles:s += [headings('Cortes inclinados'),'Ângulos encontrados no projeto: '+', '.join(str(a).replace('.',',')+'°' for a in angles)+'. Use os gabaritos de ângulo (pasta gabaritos) para marcar a peça ou regular a sapata da serra; teste num retalho antes.']
       s+=plan['limitations'];s += [headings('Moldes e fichas'),'Moldes separados por peça, A4 a 100%. Medir 100 mm horizontal e 50 mm vertical em cada folha. Alinhar cruzes com mesmas coordenadas e sobrepor folhas. Perfil nominal, não compensar corte sem verificar tolerâncias. Fichas no caderno integrado; furos no mapa separado.']
       if con:
         for material in con['materials']:
@@ -214,18 +248,20 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
       for i in range(3):w.append(orig,pages=(chap[i][1]-1,chap[i+1][1]-1),outline_item=chap[i][0],import_outline=False)
       renumber(w,project);w.write(str(out/'caderno-construtor.pdf'));w.close()
       # Full provenance and plain language summary; raw numeric results also JSON.
-      s=[f"Maturidade {g['maturity']}; integridade documental não é aprovação.",headings('Bloqueios e ações'),*blocks,headings('Requisitos e origem')]
-      for k,v in brief['fields'].items():s.append(f"{k} | {v['status']} | {v['value']} | {v['basis']}")
-      s += [headings('Histórico de revisões')]+(list(flat(history)) if history else ['Revisão anterior não fornecida; histórico não inferido.'])
+      allgroups=consolidate_pending(blocks,limit=10**6);blk=[]
+      for moment in MOMENTS:
+        if allgroups['lines'][moment]:blk += [('SubX',moment.capitalize()),*[small(x) for x in allgroups['lines'][moment]]]
+      s=[f"Maturidade {g['maturity']}; integridade documental não é aprovação.",headings('Bloqueios e ações'),f"{allgroups['raw']} registros agrupados em {allgroups['groups']} ações.",*blk,headings('Requisitos e origem')]
+      for k,v in brief['fields'].items():s.append(f"{FIELD_PT.get(k,k)} ({STATUS_PT.get(v['status'],v['status'])}): {plain(v['value'])}. Base: {v['basis']}")
+      s += [headings('Histórico de revisões')]+([f"R{history['from_revision']:03d} → R{history['to_revision']:03d}: adicionadas {', '.join(history['added']) or 'nenhuma'}; removidas {', '.join(history['removed']) or 'nenhuma'}; alteradas "+('; '.join(x['id']+' ('+', '.join(x['fields'])+')' for x in history['changed']) or 'nenhuma')] if history else ['Revisão anterior não fornecida; histórico não inferido.'])
       if con:
         s += [headings('Especificações e tolerâncias')]
-        for x in con['materials']:s.extend(small(q) for q in flat(x))
-        for x in con['contacts']:s.extend(small(q) for q in flat(x))
-        for x in con['fit_checks']:s.extend(small(q) for q in flat(x))
+        for x in con['materials']:
+            sp=x['specification'];s.append(small(x['part']+': '+(f"{sp['material']} ({sp['source_kind']}), espessura real {sp['actual_thickness_mm'] if sp['actual_thickness_mm'] is not None else 'não medida'}, corte {'na montagem' if sp['cut_mode']=='fit_on_assembly' else 'fixo'}" if sp else 'sem especificação')+(' — pendências: '+'; '.join(x['issues']) if x['issues'] else '')))
+        for x in con['contacts']:s.append(small(' / '.join(x['parts'])+': '+x['decision']['method']+(' — pendências: '+'; '.join(x['issues']) if x['issues'] else '')))
+        for x in con['fit_checks']:s.append(small(f"{x['id']} ({', '.join(x['parts'])}): {'dentro' if x['within_limits'] else 'fora'} da faixa; medição: {x['measurement_step']}"))
       if tech:
-        s += [headings('Aberturas identificadas no CAD')]+[f"{x['id']} — dimensões {x['dimensions_mm']} mm; acesso e vão montado ainda precisam de verificação." for x in tech['safety']['openings']]
-        for k in ('mass','stability','load_paths','beams','safety','use_case_coverage','limitations'):
-            s += [headings(k)]+[small(q) for q in flat(tech[k])]
+        s += technical_sections(tech)
       if cycle:
         s += [headings('Ciclo corretivo — alterações e verificações')]
         s += [small(f"{x['part']} | {x['field']} | antes: {x['before']} | depois: {x['after']}") for x in cycle['geometry_changes']]

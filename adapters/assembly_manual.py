@@ -4,6 +4,7 @@ from pathlib import Path
 import json, copy, tempfile, os, shutil
 from html import escape
 from connections import fingerprint, review_connections, METHODS
+from builder_layout import fmt_dims
 
 TOOL_PREP={'cut':'serra','drill':'furadeira','sand':'lixa','measure':'esquadro','hold':'grampos'}
 HARDWARE_TOOLS={'screw':{'furadeira','parafusadeira','grampos','limitador de profundidade'},'dowel':{'furadeira','gabarito de cavilhas','grampos','limitador de profundidade'},'bracket':{'furadeira','parafusadeira','grampos'}}
@@ -47,6 +48,7 @@ def review_assembly(project, stages, records=None, available_tools=None, hardwar
         if method=='screw' and not any(h['type']=='screw' and set(h['parts'])==set(pair) for h in hardware):row['pending'].append('Especificar parafuso e pré-furo: '+' / '.join(pair))
         if method=='cleat' and not c.get('reinforcements'):row['pending'].append('Modelar reforço: '+' / '.join(pair))
         if method=='angled':row['pending'].append('Detalhar encontro inclinado: '+' / '.join(pair))
+        if c.get('alerts'):row['pending'].append('Topo fino recebendo '+('parafuso' if method=='screw' else 'cola')+', preferir sarrafo: '+' / '.join(pair))
         row['contacts'].append(r);row['missing_tools'].extend(c['missing_tools']);planned.append(r)
     # Report only actual declared availability. No guess about possession of accessories.
     prep=[]
@@ -151,7 +153,7 @@ def export_assembly_manual(project, stages, root, records=None, available_tools=
         page();head('01 | Preparar as peças');txt('As dimensões brutas são nominais; conferir tolerância, sentido de corte e espessura física nas fichas. Não cortar apenas pelas imagens. Este manual não incorpora o plano de corte; consultar ou recalcular o plano da mesma revisão antes de comprar madeira.');txt('Ferramentas declaradas: '+(', '.join(r['available_tools']) or 'nenhuma')+'. Ausências são itens a confirmar.');
         txt('Para todas as peças: conferir bruto e material, marcar pelo perfil, prender para cortar, lixar bordas e identificar o ID. Testar em retalho.');
         for p in r['preparation']:
-            sub(p['id']+' · '+p['name']);txt('Bruto: '+(' × '.join(f'{x:g}' for x in p['blank'])+' mm' if p['blank'] else 'não informado'))
+            sub(p['id']+' · '+p['name']);txt('Bruto: '+(fmt_dims(p['blank'])+' mm' if p['blank'] else 'não informado'))
             for s in p['operations'][2:]:txt(s,'SmallX')
             for b in p['bores']:txt('Furo espacial: entrada '+str(b['entry'])+'; eixo '+str(b['axis'])+f"; Ø {b['diameter']:g}; profundidade {b['depth']:g} mm.",'SmallX')
             if p['missing_tools']:txt('Confirmar: '+', '.join(p['missing_tools']),'SmallX')
@@ -168,7 +170,10 @@ def export_assembly_manual(project, stages, root, records=None, available_tools=
                     txt(' / '.join(c['parts'])+(' — reforço '+', '.join(c['reinforcements']) if c.get('reinforcements') else '')+'. '+c['rationale'],'SmallX')
                 for i,v in enumerate(METHODS[m]['steps'],1):txt(f'{i}. {v}')
                 txt('Limites: '+METHODS[m]['limits'],'SmallX')
-                if m!='contact_only':story.append(diagram(m));txt('Esquema didático genérico, sem escala. Use as dimensões do projeto e confira a união real.','SmallX')
+                group=[c for c in s['contacts'] if c['method']==m]
+                l_shaped=all(sorted(v['surface'] for v in (c.get('contact_type') or {}).values())==['edge','face'] for c in group)
+                if m!='contact_only' and l_shaped:story.append(diagram(m));txt('Esquema didático genérico em L, sem escala. Use as dimensões do projeto e confira a união real.','SmallX')
+                elif m!='contact_only':txt('Esquema genérico omitido: a geometria desta união (inclinada, de seção ou topo com topo) não corresponde ao esquema em L. Use as vistas CAD desta etapa.','SmallX')
             for h in s['hardware']:
                 sub('Fixador '+h['id']);
                 for v in _hardware_lines(h):txt(v)

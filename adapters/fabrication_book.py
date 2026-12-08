@@ -1,4 +1,5 @@
 """Single-revision fabrication bundle. Recomputes existing modules; no release to manufacture."""
+from builder_layout import fmt_mm, fmt_dims, consolidate_pending
 from pathlib import Path
 from io import BytesIO
 from collections import Counter
@@ -177,13 +178,13 @@ def export_fabrication_book(project, stages, inventory, assignments, stock_basis
         if (vis/'explodido-identificado.png').exists():s += [PageBreak(),para('Componentes separados','BookH'),pic(vis/'explodido-identificado.png',540)]
         else:s.append(para('Explodido identificado não solicitado; consulte a prancha de separação ilustrativa e as etapas.','BookS'))
         section('Concepção e vistas',s)
-        s=[para('Materiais e aproveitamento','BookH'),para({'hypothetical':'Estoque hipotético; não é cotação nem compra confirmada.','measured':'Estoque informado como medido; verificar condição.','purchase_quote':'Estoque informado a partir de cotação; conferir disponibilidade.'}[stock_basis]),para(f"{len(mat['allocated'])}/{len(project['parts'])} brutos alocados. Sem dupla contagem de chapas e sarrafos."),table([['ID','Peça','Material','Bruto (mm)','Estoque']]+bom,[44,132,110,126,95])]
+        s=[para('Materiais e aproveitamento','BookH'),para({'hypothetical':'Estoque hipotético; não é cotação nem compra confirmada.','measured':'Estoque informado como medido; verificar condição.','purchase_quote':'Estoque informado a partir de cotação; conferir disponibilidade.'}[stock_basis]),para(f"{len(mat['allocated'])}/{len(project['parts'])} brutos alocados. Sem dupla contagem de chapas e sarrafos."),table([['ID','Peça','Material','Bruto (mm)','Estoque']]+[[r[0],r[1],r[2],fmt_dims(p['blank']),r[4]] for r,p in zip(bom,project['parts'])],[44,132,110,126,95])]
         if mat['unplaced']:s.append(para('Não alocados: '+', '.join(mat['unplaced']),'BookSub'))
         if mat['sheet_plan']:
             sp=mat['sheet_plan'];s += [PageBreak(),para('Plano de corte de chapas','BookH'),para(f"{sp['placed']}/{sp['required']} brutos; rendimento {sp['utilization_percent']}%. Margem {sp['settings']['margin_mm']} mm, kerf {sp['settings']['kerf_mm']} mm, reserva por borda {sp['settings']['allowance_per_edge_mm']} mm."),para('Verde: bruto; bege: sobra candidata; cinza: margem; marrom: largura do corte. Contornos finais, chanfros e furos nas fichas.','BookS')]
             for i,b in enumerate(sp['boards'],1):
                 if i>1:s.append(PageBreak())
-                s += [pic(cut/f'plano-chapa-{i:02d}.png',400),para(b['id']+' | '+' × '.join(map(str,b['size_mm']))+' mm · '+b['material'],'BookSub'),table([['Peça','X','Y','A em X','B em Y','Rotação']]+[[p['id'],*map(str,p['rect_mm']),('Sim' if p['rotated'] else 'Não')] for p in b['placements']],[100,80,80,80,80,87])]
+                s += [pic(cut/f'plano-chapa-{i:02d}.png',400),para(b['id']+' | '+' × '.join(map(str,b['size_mm']))+' mm · '+b['material'],'BookSub'),table([['Peça','X','Y','A em X','B em Y','Rotação']]+[[p['id'],*map(fmt_mm,p['rect_mm']),('Sim' if p['rotated'] else 'Não')] for p in b['placements']],[100,80,80,80,80,87])]
         if mat['linear_plan']:
             lp=mat['linear_plan'];s += [PageBreak(),para('Plano linear de sarrafos','BookH'),para(f"{lp['placed']}/{lp['required']} alocados em seção pronta. Material: {lp['material']}. Margem por ponta {lp['settings']['end_margin_mm']} mm; kerf {lp['settings']['kerf_mm']} mm.")]
             s.append(pic(cut/'plano-linear.png',300))
@@ -201,7 +202,7 @@ def export_fabrication_book(project, stages, inventory, assignments, stock_basis
             for r in references['references']:s += [para(r['title'],'BookSub'),para(r['url']),para('Acesso: '+r['access']+' | licença: '+r['license'],'BookS')]
             for d in references['decisions']:s += [para(d['decision'],'BookSub'),para(d['rationale']),para('Fontes: '+', '.join(d['references'])+' | peças: '+', '.join(d['parts'])),para('Pendente: '+d['pending'])]
         else:s.append(para('Nenhuma referência externa vinculada a esta revisão. Não foram atribuídas fontes retroativamente.'))
-        s += [para('Conferência e pendências','BookH'),para(f"{manual['reviewed_count']}/{manual['contact_count']} contatos com proposta; {manual['unreviewed_count']} sem decisão. Documentação não equivale a aprovação de fabricação.")]+[para(b,'BookS') for b in manual['blockers']]
+        s += [para('Conferência e pendências','BookH'),para(f"{manual['reviewed_count']}/{manual['contact_count']} contatos com proposta; {manual['unreviewed_count']} sem decisão. Documentação não equivale a aprovação de fabricação.")]+[para(x,'BookS') for m,rows in consolidate_pending(manual['blockers'],limit=10**6)['lines'].items() for x in ([m.capitalize()+':'] if rows else [])+rows]
         section('Referências e verificações',s)
         # Landscape sheets preserve more of the original diagram size.
         from reportlab.lib.pagesizes import landscape

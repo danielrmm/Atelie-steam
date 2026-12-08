@@ -103,3 +103,10 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - Componentes que não são madeira (lastro, pés, ferragens) no projeto: massa, render e lista.
 - Contatos classificados face/topo; alerta `face_edge_thin`; sarrafo priorizado; candidatos a corte na
   montagem. Caso sintético da casa de boneca e 13 testes em `adapters/test_094_engine.py`.
+
+## 0.9.4 — fase C (documentos para iniciante)
+- Caderno: pendências agrupadas por momento, passos de corte, folhas de traçagem, gabaritos de ângulo,
+  cotas de oficina a 0,5 mm, papel do adulto e tarefa da criança sem repetição.
+- Manual: esquema em L só onde se aplica; alerta de topo fino como pendência.
+- Anexo técnico em tabelas e português, com esquema de forças; sem chaves JSON.
+- `adapters/builder_layout.py` e 16 testes em `adapters/test_094_documents.py`.
