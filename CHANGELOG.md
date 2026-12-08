@@ -96,3 +96,10 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
   de compensado no catálogo.
 - Requisitos com origem `proposal`, `confirm_requirements` e vínculos a parâmetros do CAD conferidos após
   criar/alterar a geometria. 17 testes novos em `adapters/test_094_inputs.py`.
+
+## 0.9.4 — fase B (estabilidade e regras de marcenaria)
+- Forças críticas de tombamento em ±X/±Y, altura do centro de massa, energia potencial e escorregamento
+  com atrito declarado na triagem técnica.
+- Componentes que não são madeira (lastro, pés, ferragens) no projeto: massa, render e lista.
+- Contatos classificados face/topo; alerta `face_edge_thin`; sarrafo priorizado; candidatos a corte na
+  montagem. Caso sintético da casa de boneca e 13 testes em `adapters/test_094_engine.py`.

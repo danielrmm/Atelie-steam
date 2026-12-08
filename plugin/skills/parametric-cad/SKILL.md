@@ -26,8 +26,8 @@ repositório). Documentação: `engine/docs/`.
 
 ## Operações principais
 `create_project`, `modify_project`, `render_solid`, `export_project`, `export_cut_plan` (com passos de
-corte), `propose_connection_methods`, `review_construction`, `review_technical` (inclui forças
-críticas ±X/±Y, energia de queda e escorregamento), `run_corrective_plan`,
+corte), `propose_connection_methods`, `review_construction`, `review_technical` (forças críticas ±X/±Y,
+energia potencial e, com `friction`, escorregamento), `run_corrective_plan`,
 `export_builder_documents`, `export_project_package`, `prepare_step_view`.
 
 Scripts de famílias antigas (caixa, biblioteca 0.4, oficina 0.3) continuam em `scripts/` com seus

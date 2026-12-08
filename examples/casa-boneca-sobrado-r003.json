@@ -1,0 +1,808 @@
+{
+ "project_id": "CASA-BONECA-SINT",
+ "parts": [
+  {
+   "id": "P01",
+   "name": "Base e quintal",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     800,
+     0
+    ],
+    [
+     800,
+     450
+    ],
+    [
+     0,
+     450
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    800,
+    450,
+    12
+   ],
+   "note": "Base 800x450: quintal frontal de 110 mm e beiral traseiro de 40 mm, equilibrando tombamento para frente e para trás; arredondar cantos"
+  },
+  {
+   "id": "P02",
+   "name": "Fundo com empena",
+   "profile": [
+    [
+     0,
+     12
+    ],
+    [
+     800,
+     12
+    ],
+    [
+     800,
+     816
+    ],
+    [
+     400.0,
+     1002.523
+    ],
+    [
+     0,
+     816
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    0,
+    410,
+    0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    800,
+    990.5230632619994,
+    12
+   ],
+   "note": "Painel de contraventamento; sem janelas"
+  },
+  {
+   "id": "P03",
+   "name": "Lateral esquerda",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     288,
+     0
+    ],
+    [
+     288,
+     804
+    ],
+    [
+     0,
+     804
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    0,
+    110,
+    12
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "holes": [],
+   "cutouts": [
+    [
+     [
+      74,
+      160
+     ],
+     [
+      138,
+      160
+     ],
+     [
+      138,
+      330
+     ],
+     [
+      74,
+      330
+     ]
+    ],
+    [
+     [
+      150,
+      160
+     ],
+     [
+      214,
+      160
+     ],
+     [
+      214,
+      330
+     ],
+     [
+      150,
+      330
+     ]
+    ],
+    [
+     [
+      74,
+      532
+     ],
+     [
+      138,
+      532
+     ],
+     [
+      138,
+      702
+     ],
+     [
+      74,
+      702
+     ]
+    ],
+    [
+     [
+      150,
+      532
+     ],
+     [
+      214,
+      532
+     ],
+     [
+      214,
+      702
+     ],
+     [
+      150,
+      702
+     ]
+    ]
+   ],
+   "blank": [
+    288,
+    804,
+    12
+   ],
+   "note": "Janelas 140x170 com montante central de 12 mm (vãos 64 mm, abaixo da faixa de aprisionamento de cabeça); furo de início para a tico-tico"
+  },
+  {
+   "id": "P04",
+   "name": "Lateral direita",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     288,
+     0
+    ],
+    [
+     288,
+     804
+    ],
+    [
+     0,
+     804
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    788,
+    110,
+    12
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "holes": [],
+   "cutouts": [
+    [
+     [
+      74,
+      160
+     ],
+     [
+      138,
+      160
+     ],
+     [
+      138,
+      330
+     ],
+     [
+      74,
+      330
+     ]
+    ],
+    [
+     [
+      150,
+      160
+     ],
+     [
+      214,
+      160
+     ],
+     [
+      214,
+      330
+     ],
+     [
+      150,
+      330
+     ]
+    ],
+    [
+     [
+      74,
+      532
+     ],
+     [
+      138,
+      532
+     ],
+     [
+      138,
+      702
+     ],
+     [
+      74,
+      702
+     ]
+    ],
+    [
+     [
+      150,
+      532
+     ],
+     [
+      214,
+      532
+     ],
+     [
+      214,
+      702
+     ],
+     [
+      150,
+      702
+     ]
+    ]
+   ],
+   "blank": [
+    288,
+    804,
+    12
+   ],
+   "note": "Janelas 140x170 com montante central de 12 mm (vãos 64 mm, abaixo da faixa de aprisionamento de cabeça); furo de início para a tico-tico"
+  },
+  {
+   "id": "P05",
+   "name": "Rodapé frontal do lastro",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     776,
+     0
+    ],
+    [
+     776,
+     48
+    ],
+    [
+     0,
+     48
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    12,
+    122,
+    12
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    776,
+    48,
+    12
+   ],
+   "note": "Fecha o compartimento do lastro"
+  },
+  {
+   "id": "P06",
+   "name": "Piso térreo",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     776,
+     0
+    ],
+    [
+     776,
+     288
+    ],
+    [
+     0,
+     288
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    12,
+    110,
+    60
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    776,
+    288,
+    12
+   ],
+   "note": "Tampa do compartimento do lastro"
+  },
+  {
+   "id": "P07",
+   "name": "Piso superior",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     776,
+     0
+    ],
+    [
+     776,
+     288
+    ],
+    [
+     0,
+     288
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    12,
+    110,
+    432
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    776,
+    288,
+    12
+   ],
+   "note": ""
+  },
+  {
+   "id": "P08",
+   "name": "Forro do sótão",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     776,
+     0
+    ],
+    [
+     776,
+     288
+    ],
+    [
+     0,
+     288
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    12,
+    110,
+    804
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    776,
+    288,
+    12
+   ],
+   "note": ""
+  },
+  {
+   "id": "P09",
+   "name": "Divisória térreo",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     74,
+     0
+    ],
+    [
+     74,
+     300
+    ],
+    [
+     214,
+     300
+    ],
+    [
+     214,
+     0
+    ],
+    [
+     288,
+     0
+    ],
+    [
+     288,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    394.0,
+    110,
+    72
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    288,
+    360,
+    12
+   ],
+   "note": "Porta 140x300 mm"
+  },
+  {
+   "id": "P10",
+   "name": "Divisória superior",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     74,
+     0
+    ],
+    [
+     74,
+     300
+    ],
+    [
+     214,
+     300
+    ],
+    [
+     214,
+     0
+    ],
+    [
+     288,
+     0
+    ],
+    [
+     288,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    394.0,
+    110,
+    444
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    288,
+    360,
+    12
+   ],
+   "note": "Porta 140x300 mm"
+  },
+  {
+   "id": "P11",
+   "name": "Frontão",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     800,
+     0
+    ],
+    [
+     400.0,
+     186.523
+    ]
+   ],
+   "thickness": 12,
+   "origin": [
+    0,
+    122,
+    816
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "holes": [
+    [
+     400,
+     80,
+     40
+    ]
+   ],
+   "cutouts": [],
+   "blank": [
+    800,
+    186.52306326199943,
+    12
+   ],
+   "note": "Frontão fechado com óculo Ø80 mm; apoio frontal do telhado; sótão decorativo fechado"
+  },
+  {
+   "id": "P12",
+   "name": "Telhado esquerdo",
+   "profile": [
+    [
+     0,
+     816
+    ],
+    [
+     400.0,
+     1002.523
+    ],
+    [
+     400.0,
+     1015.764
+    ],
+    [
+     0,
+     829.241
+    ]
+   ],
+   "thickness": 300,
+   "origin": [
+    0,
+    410,
+    0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    300,
+    446.94685948285667,
+    12
+   ],
+   "note": "Seção transversal; corte de prumo na cumeeira (25°)"
+  },
+  {
+   "id": "P13",
+   "name": "Telhado direito",
+   "profile": [
+    [
+     400.0,
+     1002.523
+    ],
+    [
+     800,
+     816
+    ],
+    [
+     800,
+     829.241
+    ],
+    [
+     400.0,
+     1015.764
+    ]
+   ],
+   "thickness": 300,
+   "origin": [
+    0,
+    410,
+    0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "holes": [],
+   "cutouts": [],
+   "blank": [
+    300,
+    446.94685948285667,
+    12
+   ],
+   "note": "Seção transversal; corte de prumo na cumeeira (25°)"
+  }
+ ],
+ "components": [
+  {
+   "id": "K01",
+   "name": "Lastro 6 kg (areia em sacos selados)",
+   "kind": "ballast",
+   "mass_kg": 6.0,
+   "center_mm": [
+    400,
+    260,
+    30
+   ],
+   "box_mm": [
+    300,
+    200,
+    30
+   ],
+   "attached_to": "P01",
+   "basis": "Caso sintético de regressão: lastro centrado no compartimento sob o piso térreo",
+   "status": "assumption"
+  }
+ ]
+}

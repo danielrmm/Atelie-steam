@@ -22,23 +22,39 @@ def check(p):
             for v in x: finite(v)
     finite(p)
     if p['kind']=='house' and p['parts']!=json.loads(json.dumps(house(**p['parameters']))): raise ValueError('parâmetros e componentes divergentes')
-    return validate(p['parts'])
+    shapes=validate(p['parts']);check_components(p,shapes);return shapes
 
-def create_project(project_id, parameters=None, parts=None):
+def check_components(p,shapes):
+    """Componentes que não são madeira (lastro, pés, ferragens): massa e caixa declaradas, sem sólido CAD."""
+    comps=p.get('components') or [];ids={x['id'] for x in p['parts']}
+    if len({c['id'] for c in comps})!=len(comps) or any(c['id'] in ids for c in comps): raise ValueError('ID de componente duplicado ou igual a peça')
+    if not comps: return
+    boxes=[s.BoundingBox() for s,_ in shapes];lo=[min(getattr(b,a+'min') for b in boxes) for a in 'xyz'];hi=[max(getattr(b,a+'max') for b in boxes) for a in 'xyz']
+    for c in comps:
+        if c['attached_to'] not in ids: raise ValueError(c['id']+': attached_to deve ser uma peça do projeto')
+        if any(c['center_mm'][i]-c['box_mm'][i]/2<lo[i]-1e-6 or c['center_mm'][i]+c['box_mm'][i]/2>hi[i]+1e-6 for i in range(3)): raise ValueError(c['id']+': componente fora do envelope das peças')
+
+def create_project(project_id, parameters=None, parts=None, components=None):
     if (parameters is None)==(parts is None): raise ValueError('forneça parâmetros da casinha ou peças livres')
     params={**PARAMS,**parameters} if parameters is not None else None
     p=dict(schema_version='1.0',project_id=project_id,revision=1,units='mm',kind='house' if params is not None else 'freeform',parameters=params,parts=house(**params) if params is not None else parts,status='preliminar')
+    if components: p['components']=components
     p=json.loads(json.dumps(p,allow_nan=False));check(p);return p
 
 def modify_project(project, expected_revision, changes):
     check(project)
     if expected_revision!=project['revision']: raise ValueError('conflito de revisão')
-    p=copy.deepcopy(project)
+    p=copy.deepcopy(project);changes=dict(changes)
+    if 'components' in changes:
+        comps=changes.pop('components')
+        if comps: p['components']=comps
+        else: p.pop('components',None)
+        if not changes and p['kind']!='house': changes=None
     if p['kind']=='house':
-        if set(changes)-set(PARAMS): raise ValueError('parâmetro desconhecido')
-        p['parameters'].update(changes);p['parts']=house(**p['parameters'])
-    else:
-        if set(changes)!={'parts'}: raise ValueError('modo livre: forneça a lista completa de peças')
+        if set(changes or {})-set(PARAMS): raise ValueError('parâmetro desconhecido')
+        p['parameters'].update(changes or {});p['parts']=house(**p['parameters'])
+    elif changes is not None:
+        if set(changes)!={'parts'}: raise ValueError('modo livre: forneça a lista completa de peças (e, se quiser, components)')
         p['parts']=changes['parts']
     p['revision']+=1
     p=json.loads(json.dumps(p,allow_nan=False));check(p);return p
@@ -57,6 +73,11 @@ def export_project(project, root):
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         stage=Path(tmp)/'export';stage.mkdir();result=export(project['parts'],stage)
         (stage/'revision.json').write_text(json.dumps(project,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        if project.get('components'):
+            import csv
+            with open(stage/'componentes.csv','w',newline='',encoding='utf-8') as fh:
+                w=csv.writer(fh);w.writerow(['id','nome','tipo','massa_kg','centro_mm','caixa_mm','preso_a','status','base'])
+                for c in project['components']:w.writerow([c['id'],c['name'],c['kind'],c['mass_kg'],' '.join(f'{v:g}' for v in c['center_mm']),' x '.join(f'{v:g}' for v in c['box_mm']),c['attached_to'],c['status'],c['basis']])
         # mkdir reserva o destino, impedindo substituição de revisão existente.
         dest.mkdir();
         try:

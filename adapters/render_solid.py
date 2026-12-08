@@ -54,8 +54,18 @@ def render_view(data,path,camera,offsets=None,highlight=None,width=1200,height=8
         return win.GetClassName()
     finally:win.Finalize()
 
+def component_meshes(project):
+    """Caixas representativas de componentes que não são madeira (lastro, pés, ferragens), em cinza escuro."""
+    out=[]
+    for c in project.get('components') or []:
+        cx,cy,cz=c['center_mm'];w,d,h=c['box_mm'];x0,x1,y0,y1,z0,z1=cx-w/2,cx+w/2,cy-d/2,cy+d/2,cz-h/2,cz+h/2
+        v=np.array([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],dtype=float)
+        f=np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]],dtype=np.int64)
+        out.append(dict(id=c['id'],name=c['name'],vertices=v,faces=f,center=np.array([cx,cy,cz]),color='#5F5E5A',component=True))
+    return out
+
 def render_solid(project,root,explosion=None,highlight=None,glb=True):
-    data=meshes(project);ids={p['id'] for p in data}; explosion=explosion or {}
+    data=meshes(project)+component_meshes(project);ids={p['id'] for p in data}; explosion=explosion or {}
     if not set(explosion)<=ids or any(not isinstance(v,list) or len(v)!=3 or any(not isinstance(x,(int,float)) or not math.isfinite(x) or abs(x)>10000 for x in v) for v in explosion.values()):raise ValueError('deslocamento inválido')
     if highlight is not None and (not isinstance(highlight,list) or not set(highlight)<=ids):raise ValueError('destaque inválido')
     root=Path(root);root.mkdir(parents=True,exist_ok=True);dest=root/f"{project['project_id']}-R{project['revision']:03d}-solido"
@@ -79,7 +89,7 @@ def render_solid(project,root,explosion=None,highlight=None,glb=True):
                 draw.rectangle((x+14,y+261,x+46,y+278),fill=p['color'])
                 f.unlink()
             sheet.save(s/'componentes.png')
-        legend=[{'id':p['id'],'name':p['name'],'color':p['color']} for p in data]
+        legend=[{'id':p['id'],'name':p['name'],'color':p['color'],**({'component':True} if p.get('component') else {})} for p in data]
         report=dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),backend=backend,parts=len(data),triangle_count=sum(len(p['faces']) for p in data),legend=legend,explosion_mm=explosion,limitations=['cores ilustrativas, não acabamento','separação ilustrativa, não trajetória validada','sem análise estrutural','somente sólidos de madeira do projeto; ferragens externas não incluídas'])
         if glb:report['glb']=export_glb(data,s/'modelo.glb')
         (s/'visualizacao.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

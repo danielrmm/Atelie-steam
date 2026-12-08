@@ -15,22 +15,53 @@ METHODS={
 def fingerprint(project):
     return hashlib.sha256(json.dumps(project,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
 
+THIN_EDGE_MM=15
+
+def contact_type(normal,parts):
+    """Por peça: 'face' (contato na face da chapa), 'edge' (topo/borda) ou 'section' (peça modelada por seção).
+    Topo de chapa fina recebendo parafuso é a união mais fraca de marcenaria de iniciante."""
+    out={}
+    for pid,p in sorted(parts.items()):
+        blank=p.get('blank') or [];physical=blank[2] if len(blank)==3 else p['thickness']
+        if abs(physical-p['thickness'])>1e-6:out[pid]=dict(surface='section',thickness_mm=physical);continue
+        dot=abs(sum(a*b for a,b in zip(normal,p['normal'])))
+        out[pid]=dict(surface='face' if dot>0.999 else 'edge' if dot<1e-3 else 'oblique',thickness_mm=physical)
+    return out
+
+def thin_edges(contact):
+    """Peças cujo topo fino participa do contato (alvo de parafuso fraco)."""
+    return sorted(pid for pid,v in contact.get('contact_type',{}).items() if v['surface']=='edge' and v['thickness_mm']<=THIN_EDGE_MM)
+
+def fit_on_assembly_candidates(contacts):
+    """Peças cujo topo encosta em dois painéis opostos (pisos, divisórias, rodapés): cortar após medir o vão real."""
+    sides={}
+    for c in contacts:
+        a,b=c['parts'];n=c.get('normal_from_first')
+        if not n:continue
+        for pid,other,sign in ((a,b,1),(b,a,-1)):
+            if c['contact_type'][pid]['surface']=='edge' and c['contact_type'][other]['surface']=='face':sides.setdefault(pid,[]).append((other,[sign*v for v in n]))
+    out=[]
+    for pid,rows in sorted(sides.items()):
+        pairs=[dict(between=sorted([o1,o2]),axis='xyz'[max(range(3),key=lambda k:abs(n1[k]))]) for i,(o1,n1) in enumerate(rows) for o2,n2 in rows[i+1:] if sum(x*y for x,y in zip(n1,n2))<-0.999]
+        if pairs:out.append(dict(part=pid,pairs=sorted(pairs,key=lambda x:(x['axis'],x['between']))))
+    return out
+
 def planar_contacts(project):
     from project_cli import check
     shapes=check(project); rows=[]
     for (p,(a,_)),(q,(b,_)) in itertools.combinations(zip(project['parts'],shapes),2):
         ab=a.BoundingBox();bb=b.BoundingBox()
         if any(getattr(ab,axis+'max')<getattr(bb,axis+'min')-1e-6 or getattr(bb,axis+'max')<getattr(ab,axis+'min')-1e-6 for axis in ('x','y','z')):continue
-        patches=[]
+        patches=[];normal=None
         for f in a.Faces():
             if f.geomType()!='PLANE':continue
             n=f.normalAt()
             for g in b.Faces():
                 if g.geomType()!='PLANE' or n.dot(g.normalAt())>-.99999999 or abs((g.Center()-f.Center()).dot(n))>1e-6:continue
                 ar=sum(face.Area() for face in f.intersect(g).Faces())
-                if ar>1e-5:patches.append(ar)
+                if ar>1e-5:patches.append(ar);normal=normal or n.toTuple()
         if patches:
-            rows.append({'parts':sorted([p['id'],q['id']]),'area_mm2':round(sum(patches),6),'patches':len(patches)})
+            rows.append({'parts':sorted([p['id'],q['id']]),'area_mm2':round(sum(patches),6),'patches':len(patches),'contact_type':contact_type(normal,{p['id']:p,q['id']:q}),'normal_from_first':[round(v,6) for v in normal]})
     return sorted(rows,key=lambda x:x['parts'])
 
 def review_connections(project, records=None, available_tools=None):
@@ -56,10 +87,12 @@ def review_connections(project, records=None, available_tools=None):
         else:
             spec=METHODS[r['method']]; missing=sorted(set(spec['tools'])-set(available_tools)); limits=[spec['limits']]
             if r['method']=='cleat' and not r['reinforcements']:limits.append('sarrafo não modelado; falta incluir no CAD e no plano de corte')
-            row.update(r,status='proposta preliminar',missing_tools=missing,limitations=limits)
+            edges=thin_edges(c);alerts=[]
+            if r['method'] in ('screw','glue') and edges:alerts.append('face_edge_thin: '+('parafuso entra' if r['method']=='screw' else 'cola depende')+' no topo de '+', '.join(f"{e} ({c['contact_type'][e]['thickness_mm']:g} mm)" for e in edges)+'; risco de rachar/soltar. Alternativa: sarrafo (cleat) colado e parafusado pela face')
+            row.update(r,status='proposta preliminar',missing_tools=missing,limitations=limits,alerts=alerts)
         rows.append(row)
     touched={p for c in contacts for p in c['parts']}
-    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,contact_count=len(rows),reviewed_count=len(declared),unreviewed_count=len(rows)-len(declared),isolated_parts=sorted(ids-touched),available_tools=available_tools,status='preliminar',limitations=['somente contato planar nominal por área; não identifica juntas com folga, linhas, pontos ou superfícies curvas','contato não significa que a interface precise de fixação','não valida adesão, resistência, montagem ou segurança; propostas não liberam fabricação'])
+    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,contact_count=len(rows),reviewed_count=len(declared),unreviewed_count=len(rows)-len(declared),thin_edge_alerts=[' / '.join(r['parts'])+': '+a for r in rows for a in r.get('alerts',[])],isolated_parts=sorted(ids-touched),available_tools=available_tools,status='preliminar',limitations=['somente contato planar nominal por área; não identifica juntas com folga, linhas, pontos ou superfícies curvas','contato não significa que a interface precise de fixação','não valida adesão, resistência, montagem ou segurança; propostas não liberam fabricação'])
 
 def audit_delivery(project, cut_plan=None, connection_report=None, hardware_result=None, hardware_required=False):
     from project_cli import check

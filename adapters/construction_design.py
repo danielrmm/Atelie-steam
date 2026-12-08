@@ -2,7 +2,7 @@
 import json, math, copy, re
 from pathlib import Path
 from project_brief import require, txt, positive, digest, validate_brief, readiness, normalize_tools
-from connections import fingerprint, planar_contacts, review_connections
+from connections import thin_edges, fit_on_assembly_candidates, fingerprint, planar_contacts, review_connections
 from project_cli import check, verify_project
 
 def num(x):return type(x) in (int,float) and math.isfinite(x)
@@ -179,5 +179,9 @@ def propose_connection_methods(brief,project):
         candidates=[('glue',{'esquadro','grampos'},'Verificar substrato, área útil, adesivo, pressão e cura.'),('screw',{'furadeira','parafusadeira','grampos'},'Definir eixo, material, pré-furo, comprimento, espaçamento e resistência.'),('dowel',{'furadeira','grampos'},'Confirmar gabarito, encaixe, adesivo e profundidade.')]
         if rein:candidates.insert(0,('cleat',{'serra','esquadro','grampos'},'Confirmar função, seção, contato e fixação de cada face do reforço.'))
         result=[dict(method=m,missing_tools=sorted(t-tools),next_decision=reason,reinforcement_candidates=rein if m=='cleat' else []) for m,t,reason in candidates]
-        rows.append(dict(**c,candidates=sorted(result,key=lambda x:len(x['missing_tools'])),selection='não automática; comparar função e riscos'))
-    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,limitations=['lista preliminar de técnicas; ordem por ferramentas faltantes não implica viabilidade ou resistência','contato planar; apoios livres e encontros não planares exigem análise própria'])
+        edges=thin_edges(c);ordered=sorted(result,key=lambda x:len(x['missing_tools']))
+        if edges:
+            ordered=sorted(ordered,key=lambda x:0 if x['method']=='cleat' else 1)
+            if not any(x['method']=='cleat' for x in ordered):ordered.insert(0,dict(method='cleat',missing_tools=sorted({'serra','esquadro','grampos'}-tools),next_decision='Modelar sarrafo sob/ao lado da peça de topo fino ('+', '.join(edges)+'), colado e parafusado pela face; incluir no CAD e no plano de corte.',reinforcement_candidates=[]))
+        rows.append(dict(**c,candidates=ordered,thin_edge=edges,alert=('face_edge_thin: parafusar no topo de '+', '.join(edges)+' (chapa ≤ 15 mm) é fraco; preferir sarrafo') if edges else None,selection='não automática; comparar função e riscos'))
+    return dict(project_id=project['project_id'],revision=project['revision'],project_sha256=fingerprint(project),contacts=rows,fit_on_assembly=fit_on_assembly_candidates(contacts),thin_edge_contacts=[' / '.join(r['parts']) for r in rows if r['thin_edge']],limitations=['lista preliminar de técnicas; ordem por ferramentas faltantes não implica viabilidade ou resistência','contato planar; apoios livres e encontros não planares exigem análise própria'])
