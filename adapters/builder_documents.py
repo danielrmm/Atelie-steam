@@ -123,6 +123,7 @@ def _audit_builder_documents(project,directory):
     rows=t['parts'];selected=[p['id'] for p in rows]
     regions=inp.get('template_regions') or {}
     checks['templates']=t['project_sha256']==fingerprint(project) and selected==expected==r['template_ids'] and len(set(selected))==len(selected) and bool(selected) and set(selected)<=set(ids) and set(regions)<=set(selected) and all(p['file']==p['id']+'.pdf' and p.get('region_mm')==regions.get(p['id']) and len(PdfReader(d/'moldes'/p['file']).pages)==p['pages'] and sha(d/'moldes'/p['file'])==t['files'][p['file']] for p in rows) and r['template_pages']==sum(p['pages'] for p in rows)
+    checks['trail']=(d/'trilha-da-crianca.pdf').is_file()==bool((inp.get('book') or {}).get('family',False))
     required_pdfs={'caderno-construtor.pdf','anexo-tecnico.pdf','mapa-furacao.pdf'}
     checks['pdf_pages']=set(r['pages'])==required_pdfs and all(type(n) is int and n>0 and len(PdfReader(d/k).pages)==n for k,n in r['pages'].items())
     return dict(checks=checks,document_integrity=all(checks.values()),fabrication_released=False)
@@ -276,6 +277,9 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
         if not rs:s.append('Nenhuma furação modelada.')
         for r in rs:s.append(f"{r['id']} | face {r['face']} | Ø {r['diameter_mm']:g} mm | profundidade {r['depth_mm']:g} mm | u/v {r['local_uv_mm']} | entrada XYZ {r['entry_xyz_mm']} | eixo {r['axis_xyz']}")
       pdf(out/'mapa-furacao.pdf','Mapa de furação',project,s)
+      if book.get('family',False):
+        from steam_trail import build_trail,export_trail_pdf
+        export_trail_pdf(build_trail(project,brief,tech),out/'trilha-da-crianca.pdf',f"{book.get('title') or project['project_id']} | R{project['revision']:03d}")
       if requirements is not None:
         from project_continuity import export_project_package
         export_project_package(project,brief,requirements,out/'retomada')

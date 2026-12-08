@@ -66,3 +66,12 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 
 ### 0.9.2
 Continuidade e consulta conforme docs/atualizacao-0.9.2.md. Manter como pendências de aceitação o uso no iPad físico, avaliação por iniciante/marceneiro e ensaios apropriados. Biblioteca de métodos dinâmicos/torção e dimensionamento construtivo além do domínio atual continuam dependentes de método e evidência específicos; não declarar 1.0 pela quantidade de testes.
+
+## 0.9.4 — entrega construível para iniciante (implementada)
+Instruções consolidadas e agnósticas de host; entrada de dados com ferramentas canônicas, chapa e propostas
+do agente; estabilidade nos quatro sentidos com componentes e atrito; alertas de topo fino e corte na
+montagem; caderno com pendências por momento, passos de corte, traçagem e gabaritos; anexo legível; trilha
+STEAM. Ver `docs/atualizacao-0.9.4.md`.
+
+Próximo (0.9.5): sarrafos gerados automaticamente para contatos de topo fino e predefinição de uniões até M3;
+trilha STEAM com referência curricular e avaliação do autor; teste do caderno com um iniciante e no iPad.

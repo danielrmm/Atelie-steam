@@ -14,7 +14,7 @@ generativa nunca é desenho de fabricação.
      com caixas de seleção (máx. ~15 linhas; o detalhe vai para o anexo);
   2. compras e ferramentas (sem preços ou tempos inventados; faixas com base declarada);
   3. **corte**: passos numerados do plano de corte (medida, lado do desperdício, afastamento da
-     régua-guia, furo de início dos recortes);
+     régua-guia — informe `guide_offset_mm` medido na serra do usuário —, furo de início dos recortes);
   4. **folhas de traçagem**: cada peça cotada a partir de bordas de referência (base e frente), cotas
      arredondadas a 0,5 mm, posição de recortes e furos, face visível;
   5. montagem por etapas: peças novas em verde, duas vistas, instrução e conferência; o papel do adulto
@@ -24,8 +24,11 @@ generativa nunca é desenho de fabricação.
 - **Anexo técnico** legível: tabelas de massa, casos de carga, margens e forças críticas por sentido,
   esquema lateral com centro de massa; títulos em português. JSON bruto só em `99-dados`.
 - **Moldes A4** só para curvas e detalhes (`template_ids`/`template_regions`); retas vão cotadas. Para
-  cortes inclinados, gabarito de ângulo (`angle_templates`). Imprimir a 100% e conferir 100 mm × 50 mm.
-- **Trilha da criança** (`family=true`): documento separado; ver project-orchestrator.
+  cortes inclinados, o caderno gera `gabaritos/gabarito-angulo-<θ>.pdf` para cada ângulo não ortogonal.
+  Imprimir a 100% e conferir 100 mm (moldes: também 50 mm na vertical).
+- **Trilha da criança** (`family=true`): `trilha-da-crianca.pdf`, sessões com objetivo, pergunta, materiais,
+  atividade, segurança, registro e dados reais do projeto (medidas, ângulos, forças). Proposta livre, sem
+  alinhamento curricular declarado; nunca inclui corte, furação ou ensaio do objeto real pela criança.
 
 ## Regras de desenho
 - Projeção explícita, unidades, revisão, escala ou "sem escala", IDs iguais aos do CAD e da BOM.

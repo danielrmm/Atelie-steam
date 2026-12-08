@@ -35,7 +35,10 @@ class Builder(unittest.TestCase):
         cls.annex='\n'.join(x.extract_text() for x in PdfReader(d/'anexo-tecnico.pdf').pages)
     @classmethod
     def tearDownClass(cls):shutil.rmtree(cls.tmp)
-    def test_integrity(self):self.assertTrue(audit_builder_documents(self.p,self.d)['document_integrity'])
+    def test_integrity(self):a=audit_builder_documents(self.p,self.d);self.assertTrue(a['document_integrity'],a);self.assertTrue(a['checks']['trail'])
+    def test_trail_file(self):
+        t=' '.join(' '.join(x.extract_text() for x in PdfReader(self.d/'trilha-da-crianca.pdf').pages).split())
+        self.assertIn('Trilha da criança',t);self.assertIn('Por que as coisas tombam?',t);self.assertIn('3,9 kgf',t)
     def test_cut_steps(self):
         self.assertIn('Como cortar',self.front);self.assertRegex(self.front,r'Corte 1: no retalho');self.assertIn('Régua-guia a',self.front)
     def test_tracing(self):self.assertIn('Folhas de traçagem',self.front);self.assertIn('medir o vão real entre P03 e P04',' '.join(self.front.split()));self.assertIn('canto a 74 mm da esquerda',self.front.replace('\n',' '))
@@ -56,6 +59,22 @@ class Builder(unittest.TestCase):
         text='\n'.join(x.extract_text() for x in PdfReader(self.d/'caderno-integrado/manual-construtivo.pdf').pages)
         self.assertIn('Esquema genérico omitido',text.replace('\n',' '))
         self.assertIn('Topo fino recebendo parafuso',text.replace('\n',' '))
+
+class Trail(unittest.TestCase):
+    def test_trail_build(self):
+        from steam_trail import build_trail
+        p,b,book,tech,plan=inputs()
+        from structural_checks import review_technical
+        t=build_trail(p,b,dict(stability=dict(critical_forces=[dict(direction='+Y',force_N=38.4,force_kgf=3.9),dict(direction='-Y',force_N=62.8,force_kgf=6.4)],weakest_direction='+Y',center_of_mass_height_mm=331)))
+        titles=[s['title'] for s in t['sessions']];self.assertIn('Por que as coisas tombam?',titles);self.assertIn('Ângulos de verdade',titles)
+        tomb=next(s for s in t['sessions'] if s['title']=='Por que as coisas tombam?');self.assertIn('3,9 kgf',tomb['question']);self.assertIn('+Y',tomb['question'])
+        med=next(s for s in t['sessions'] if s['title']=='Medir e comparar');self.assertIn('64 × 170 mm',med['question'])
+        for s in t['sessions']:
+            for k in ('objective','question','materials','activity','safety','record','project_data'):self.assertTrue(s[k].strip())
+            self.assertNotRegex(s['activity'].lower(),r'criança (corta|fura|serra)')
+    def test_no_stability_session_without_screening(self):
+        from steam_trail import build_trail
+        p,b,*_=inputs();self.assertNotIn('Por que as coisas tombam?',[s['title'] for s in build_trail(p,b)['sessions']])
 
 class Layout(unittest.TestCase):
     def test_fmt(self):self.assertEqual([fmt_mm(990.523),fmt_mm(12),fmt_mm(186.74)],['990,5','12','186,5'])

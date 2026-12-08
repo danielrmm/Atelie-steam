@@ -94,3 +94,21 @@ Módulo novo `adapters/builder_layout.py` (camada editorial; não altera geometr
   (força horizontal, margem, situação, escorregamento), caminhos de compressão, flexão, riscos e aberturas
   agrupadas por tamanho, com a faixa de atenção de 89–229 mm. Esquema lateral no sentido mais fraco com
   centro de massa e forças críticas. Bloqueios agrupados por momento. JSON completo só em `99-dados`.
+
+## Fase D — trilha STEAM da criança
+
+- `adapters/steam_trail.py`: `build_trail(project, brief, technical)` e `export_trail_pdf`. Com
+  `family=true`, `export_builder_documents` grava `trilha-da-crianca.pdf`; a auditoria confere a presença
+  (`checks.trail`).
+- Sessões, em ordem sugerida e todas opcionais: o que vamos construir (arte/design); medir e comparar
+  (matemática, com a maior abertura real e o envelope); ângulos de verdade (se houver corte inclinado);
+  por que as coisas tombam (ciência/engenharia, maquete de papelão em escala 1:4 comparando o sentido mais
+  fraco com o oposto, com as forças da triagem); como as peças ficam juntas (cola face × borda em
+  retalhos); acabamento e cuidado.
+- Cada sessão tem objetivo, pergunta, materiais, atividade, segurança, registro e os dados do projeto
+  usados. Proposta livre, sem alinhamento curricular declarado (decisão pendente do autor do plugin).
+
+## Fora desta rodada
+- Geração automática de sarrafos para contatos de topo fino e predefinição de uniões que leve a M3.
+- Alinhamento da trilha à BNCC, faixas etárias e formato por sessão.
+- Teste em iPad real e avaliação humana do caderno por um iniciante.

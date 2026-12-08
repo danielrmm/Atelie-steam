@@ -41,8 +41,9 @@ Doc: `../parametric-cad/engine/docs/fluxo-0.9.1a.md` e `atualizacao-0.9.2.md`.
   se não fechar, 2–3 alternativas ao usuário.
 
 ## 6. Documentos (technical-drawing)
-`export_builder_documents` gera caderno do construtor (com passos de corte e folhas de traçagem),
-anexo técnico, moldes e, com `family=true`, a trilha da criança. Submeter a design-review e inspecionar
+`export_builder_documents` gera caderno do construtor (pendências por momento, passos de corte, folhas de
+traçagem), anexo técnico, moldes, gabaritos de ângulo e, com `family=true`, a trilha da criança. Pergunte
+ao usuário a distância lâmina–borda da sapata da serra para preencher `guide_offset_mm`. Submeter a design-review e inspecionar
 as páginas renderizadas antes de entregar.
 
 ## 7. Entregar

@@ -110,3 +110,7 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - Manual: esquema em L só onde se aplica; alerta de topo fino como pendência.
 - Anexo técnico em tabelas e português, com esquema de forças; sem chaves JSON.
 - `adapters/builder_layout.py` e 16 testes em `adapters/test_094_documents.py`.
+
+## 0.9.4 — fase D (trilha STEAM)
+- `trilha-da-crianca.pdf` gerado com `family=true`: sessões com objetivo, pergunta, materiais, atividade,
+  segurança, registro e dados reais do projeto; experimento de tombamento com maquete. 3 testes novos.
