@@ -1,7 +1,7 @@
 """0.9.1b: decision and fit checks, not structural design or release."""
 import json, math, copy, re
 from pathlib import Path
-from project_brief import require, txt, positive, digest, validate_brief, readiness
+from project_brief import require, txt, positive, digest, validate_brief, readiness, normalize_tools
 from connections import fingerprint, planar_contacts, review_connections
 from project_cli import check, verify_project
 
@@ -57,7 +57,7 @@ def review_construction(brief,project,materials,decisions,fit_checks=None,catalo
     check(project);v=verify_project(project);m=readiness(brief,project,v);require(project['project_id']==brief['project_id'],'brief de outro projeto')
     ids={p['id']:p for p in project['parts']};contacts={tuple(c['parts']):c for c in planar_contacts(project)}
     require(isinstance(materials,dict) and set(materials)<=set(ids) and isinstance(decisions,list),'materiais/decisões inválidos')
-    blocks=[];mat=[];coverage={};tools=set(brief['fields'].get('tools',{}).get('value') or [])
+    blocks=[];mat=[];coverage={};tools=set(normalize_tools(brief['fields'].get('tools',{}).get('value') or [])['tools'])
     for pid,p in ids.items():
         r=materials.get(pid);issues=[]
         if r is None:issues.append('definir material e origem')
@@ -170,7 +170,7 @@ def review_construction(brief,project,materials,decisions,fit_checks=None,catalo
 
 def propose_connection_methods(brief,project):
     """Generate candidates and their missing inputs, not automated engineering approval."""
-    b=validate_brief(brief);require(b['project_id']==project['project_id'],'brief de outro projeto');contacts=planar_contacts(project);keys={tuple(x['parts']) for x in contacts};parts={p['id']:p for p in project['parts']};tools=set(brief['fields'].get('tools',{}).get('value') or []);rows=[]
+    b=validate_brief(brief);require(b['project_id']==project['project_id'],'brief de outro projeto');contacts=planar_contacts(project);keys={tuple(x['parts']) for x in contacts};parts={p['id']:p for p in project['parts']};tools=set(normalize_tools(brief['fields'].get('tools',{}).get('value') or [])['tools']);rows=[]
     for c in contacts:
         a,b=c['parts'];rein=[]
         for sid,p in parts.items():

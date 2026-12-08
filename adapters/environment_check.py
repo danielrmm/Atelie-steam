@@ -11,6 +11,11 @@ def engine_identity():
         if p.is_file():files['paineis_livres.py']=hashlib.sha256(p.read_bytes()).hexdigest();break
     return dict(workflow_version=VERSION,engine_files=files,engine_sha256=digest(files))
 
+def setup_command():
+    """Comando exato para preparar o ambiente, no checkout (tools/) ou no pacote (engine/tools/)."""
+    script=CLI.parent.parent/'tools'/'setup_env.sh'
+    return f'bash "{script}"' if script.is_file() else 'python -m venv ~/.atelie-venv && ~/.atelie-venv/bin/pip install -r requirements-observed.txt -r requirements-visual.txt'
+
 def call_native(request, directory, label, timeout=180):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True);req=directory/(label+'-request.json');req.write_text(json.dumps(request,ensure_ascii=False,allow_nan=False),encoding='utf-8');out=directory/'outputs';out.mkdir(exist_ok=True)
     t=time.monotonic();stdout=stderr='';code=None;reason=None;response=None
@@ -24,7 +29,7 @@ def call_native(request, directory, label, timeout=180):
     except OSError as e:reason='falha ao iniciar CLI: '+str(e)
     (directory/(label+'-stdout.txt')).write_text(stdout,encoding='utf-8');(directory/(label+'-stderr.txt')).write_text(stderr,encoding='utf-8')
     missing=re.search(r"ModuleNotFoundError: No module named ['\"]([^'\"]+)['\"]",stderr)
-    if missing:reason='dependência ausente: '+missing.group(1)+'; preparar ambiente isolado com requirements-observed.txt e requirements-visual.txt e repetir preflight'
+    if missing:reason='dependência ausente: '+missing.group(1)+'; preparar ambiente isolado: '+setup_command()+' e repetir o preflight com o Python indicado'
     return dict(operation=request.get('operation'),request_sha256=digest(request),returncode=code,ok=reason is None,reason=reason,elapsed_s=round(time.monotonic()-t,3),stdout_sha256=hashlib.sha256(stdout.encode()).hexdigest(),stderr_tail=stderr[-1800:],result=response.get('result') if reason is None else None)
 
 def probe(mode='cad',timeout=180):

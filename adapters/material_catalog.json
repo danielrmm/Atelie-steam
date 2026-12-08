@@ -101,6 +101,38 @@
       "basis": "Dimensões e tipo listados na página; confirmar convenção de comprimento, cabeça, substrato, rosca e instalação na ficha/peça real.",
       "availability": "unconfirmed",
       "product_code": "CA10121911"
+    },
+    {
+      "id": "COMPENSATO-NAVAL-12",
+      "kind": "sheet",
+      "label": "Compensado naval 12 mm 2,20 × 1,60 m",
+      "manufacturer": "Compensato",
+      "material": "compensado",
+      "nominal_mm": [
+        2200,
+        1600,
+        12
+      ],
+      "source": "https://www.aecweb.com.br/produto/compensado-naval-compensato/31828",
+      "basis": "Ficha do produto no portal AECweb lista 2,20 × 1,60 m nas espessuras de 6 a 25 mm, incluindo 12 mm. Formato comercial, não estoque local.",
+      "availability": "unconfirmed",
+      "consulted": "2026-12-07"
+    },
+    {
+      "id": "LAVRASUL-MULTILAMINADO-12",
+      "kind": "sheet",
+      "label": "Compensado multilaminado de pinus 12 mm 2,44 × 1,22 m",
+      "manufacturer": "Lavrasul",
+      "material": "compensado",
+      "nominal_mm": [
+        2440,
+        1220,
+        12
+      ],
+      "source": "https://www.telhanorte.com.br/compensado-multilaminado-pinus-12mm-2-44x1-22cm-lavrasul-2490510/p",
+      "basis": "Página de varejo (Telhanorte) do produto Lavrasul 12 mm 2,44 × 1,22 m. Disponibilidade e preço regionais não confirmados.",
+      "availability": "unconfirmed",
+      "consulted": "2026-12-07"
     }
   ]
 }

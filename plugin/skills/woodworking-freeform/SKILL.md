@@ -2,5 +2,17 @@
 name: woodworking-freeform
 description: "Projete marcenaria por painéis poligonais, inclinados e com aberturas, componha peças independentes e confira os modelos CAD."
 ---
+
 # Modelagem livre de marcenaria
-Use quando os modelos retangulares não atendem. Defina IDs, perfis locais XY fechados, origem XYZ, vetor u e normal unitários e ortogonais (v = normal × u), comprimento de extrusão em mm e operações passantes. Cada peça tem material, bruto, espessura física e orientação do veio quando conhecidos. Use o motor em ../parametric-cad/scripts/paineis_livres.py e leia ../parametric-cad/scripts/README-0.7.md. Para perfis transversais o comprimento de extrusão é o comprimento da peça, não a espessura da chapa. Valide área, volume, colisões e arquivos. Abertura circular e poligonal interna devem ser integralmente contidas e separadas; concavidades podem representar recortes na borda. Não alegar curvas externas, fillets, superfícies não planas ou união automática de juntas. Posicionamento é explícito, não solver de restrições. Para telhado simétrico use ângulo atan(2r/w), espessura normal e encontro de cumeeira; medir material e confirmar juntas e ferramentas antes de cortar. Priorizar visualização na conversa com PNG derivado do CAD e parâmetros copiáveis. Para novos projetos avaliar trajetória de montagem, estabilidade, segurança e fabricação; não confundir geometria nominal com projeto executivo.
+
+Use quando os modelos retangulares não atendem.
+- Cada peça: ID, perfil local fechado, origem XYZ, vetores `u` e `normal` unitários e ortogonais
+  (v = normal × u), espessura (ou comprimento de extrusão para seções), furos circulares e recortes
+  poligonais passantes contidos no perfil; concavidades representam recortes de borda.
+- Seções extrudadas (ex.: telhado com corte de prumo) separam espessura física de comprimento; não
+  apresentar perfil de seção como contorno de corte de chapa.
+- Componentes que não são madeira (lastro, pés, ferragens compradas) entram em `components` com massa
+  e posição, para aparecer no CAD, na triagem e na lista de compras.
+- Motor: `../parametric-cad/scripts/paineis_livres.py` (README-0.7). Validar sólidos, volumes,
+  interferências, envelope e reimportação STEP pelo `run_workflow`.
+- Recortes internos exigem furo de início; cantos internos vivos ficam arredondados pela lâmina.

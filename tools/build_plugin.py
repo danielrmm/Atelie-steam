@@ -26,6 +26,7 @@ def build(base_plugin,output,version):
             shutil.copytree(ROOT/name,engine/name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for name in ('AGENTS.md','CHANGELOG.md','ROADMAP.md','requirements-observed.txt','requirements-visual.txt'):
             shutil.copy2(ROOT/name,engine/name)
+        (engine/'tools').mkdir(exist_ok=True);shutil.copy2(ROOT/'tools/setup_env.sh',engine/'tools/setup_env.sh')
         # Canonical skills and helper scripts overlay the verified release; retained
         # assets stay intact. Never silently ship the previous skill instructions.
         for source in (ROOT/'plugin/skills').rglob('*'):

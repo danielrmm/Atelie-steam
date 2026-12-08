@@ -87,3 +87,12 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - Caderno com finalidade, histórico, ajustes na montagem e atividades infantis avaliadas por tarefa; moldes de regiões nominais selecionadas.
 - Pacote independente de retomada com STEP/JSON/PNG, manifesto e HTML estático; preparo de STEP existente sem recriar geometria, upload ou ações pagas.
 - Testes de regressão, instalação e retomada sintética; não comprova resistência dinâmica, projeto físico, impressão calibrada ou iPad real.
+
+## 0.9.4 — fase A (instruções, ambiente e entrada de dados)
+- SKILL.md reescritos como estado atual (−69% de texto); histórico em `docs/historico/`; regras comuns em
+  `plugin/references/regras-comuns.md`; AGENTS.md agnóstico de host.
+- `tools/setup_env.sh` e comando de preparo no preflight; script incluído no pacote.
+- Vocabulário canônico de ferramentas com sinônimos; campo `sheet` obrigatório nas classes B/C; formatos
+  de compensado no catálogo.
+- Requisitos com origem `proposal`, `confirm_requirements` e vínculos a parâmetros do CAD conferidos após
+  criar/alterar a geometria. 17 testes novos em `adapters/test_094_inputs.py`.

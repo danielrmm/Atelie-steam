@@ -36,6 +36,8 @@ def planar_contacts(project):
 def review_connections(project, records=None, available_tools=None):
     contacts=planar_contacts(project); records=[] if records is None else records; available_tools=[] if available_tools is None else available_tools
     if not isinstance(records,list) or not isinstance(available_tools,list) or any(not isinstance(x,str) or not x.strip() for x in available_tools):raise ValueError('registros/ferramentas inválidos')
+    from project_brief import normalize_tools
+    available_tools=normalize_tools(available_tools)['tools'] if available_tools else []
     known={tuple(c['parts']):c for c in contacts}; declared={}; ids={p['id'] for p in project['parts']}
     for r in records:
         if not isinstance(r,dict) or set(r)-{'parts','method','rationale','reinforcements'} or not {'parts','method','rationale'}<=set(r):raise ValueError('registro incompleto ou campo desconhecido')

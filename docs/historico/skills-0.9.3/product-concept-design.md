@@ -1,0 +1,15 @@
+---
+name: product-concept-design
+description: "Conceba objetos físicos DIY com identidade visual, proporções, ergonomia, alternativas de forma e arranjo, antes do detalhamento CAD."
+---
+# Design de objetos físicos
+- Ative quando o projeto for novo, a identidade visual importar ou a solução anterior parecer genérica. Não imponha uma rodada de conceito a alterações dimensionais simples. Leia requisitos, referências relevantes, ferramentas e restrições do usuário.
+- Defina função, modo de utilização, acesso, proporções e atributos que tornam o objeto reconhecível. Diferencie características essenciais, opcionais e futuras. Para projetos infantis, confirme dimensões antropométricas/uso, estabilidade, ausência de pontos de aprisionamento e tarefas adequadas; não presumir aprovação estrutural.
+- Explore ao menos duas alternativas que realmente diferem na forma ou arranjo quando houver decisão relevante. Use croquis, vistas de silhueta, ou imagens conceituais somente se úteis e autorizadas; marque claramente imagem conceitual e origem. Não invente medidas a partir de imagens, nem inclua rodas funcionais se adiadas.
+- Compare identidade, ergonomia, fabricação, ferramentas, material, custo, segurança, acabamento, possibilidade de personalização e uso. Explique trocas e riscos bloqueantes. Se o usuário pede execução e faltam medidas, escolha estudo preliminar explicitamente, sem alegar aprovação.
+- Transforme características escolhidas em componentes, recortes e dimensões verificáveis usando o CAD existente. `review_concepts` estrutura alternativas; `link_concept` vincula atributos ao hash/revisão e IDs, marcando modeled/visual_only/pending. Não afirmar que valida criatividade, adequação visual ou resistência automaticamente.
+- Use render_solid para perspectivas preenchidas quando VTK disponível, preserve render_model para vistas de arestas. Mostrar imagem principal legível, vista que revele interior, explodido com deslocamentos explícitos e folha de componentes. Não misturar imagens de outras geometrias como resultados do projeto. Se VTK indisponível, declarar fallback. Não exigir que o usuário execute CAD.
+- Leia `../parametric-cad/engine/docs/design-visual-0.8.2de.md` no pacote (checkout: docs/design-visual-0.8.2de.md). Encaminhe às skills engineering-design, woodworking, safety-assessment, technical-drawing e design-review. Não confundir aparência com liberação para fabricar.
+
+## Consolidação 0.8.2f — conceito completo
+Antes do CAD, quando forma e identidade importarem, explorar ao menos duas propostas de objeto completo, não só variantes de contorno. Mostrar uso, proporção, acesso, acabamento e elementos personalizáveis; considerar materiais, ferramentas, ergonomia e riscos. Usar imagens generativas para concepção apenas quando apropriado e disponível; não alegar geração sem ferramenta. Separar conceito de modelo calculado e registrar itens ainda não modelados por `link_concept`. Após seleção, reconstruir a geometria e validar; não usar a imagem para medir. A perspectiva com acabamento simulado é suficiente para consulta nesta etapa; fotorrealismo não é requisito de liberação.

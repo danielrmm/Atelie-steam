@@ -106,7 +106,7 @@ def _audit_builder_documents(project,directory):
     if registry is None:checks['requirements']=r.get('requirements_sha256') is None
     else:
         from requirements_registry import review_requirements
-        checks['requirements']=review_requirements(registry,inp['brief'],project['revision'])['consistent'] and digest(registry)==r.get('requirements_sha256')
+        checks['requirements']=review_requirements(registry,inp['brief'],project['revision'],project)['consistent'] and digest(registry)==r.get('requirements_sha256')
         from project_continuity import audit_project_package
         source=audit_project_package(d/'retomada'/f"{project['project_id']}-R{project['revision']:03d}-fonte")
         checks['requirements']=checks['requirements'] and source['integrity'] and source['manifest']['requirements_sha256']==digest(registry) and source['manifest']['project_sha256']==fingerprint(project)
@@ -145,7 +145,7 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
     registry=None
     if requirements is not None:
         from requirements_registry import review_requirements
-        registry=review_requirements(requirements,brief,project['revision']);require(registry['consistent'],'requisitos contradizem o brief')
+        registry=review_requirements(requirements,brief,project['revision'],project);require(registry['consistent'],'requisitos contradizem o brief')
     cycle=None
     if corrective_previous is not None:
         from corrective_cycle import review_corrective_cycle

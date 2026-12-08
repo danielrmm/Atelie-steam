@@ -44,7 +44,7 @@ def audit_project_package(directory):
         if manifest['kind'] == 'project_source':
             p, b, r = [json.loads((d / name).read_text(encoding='utf-8')) for name in ('project.json', 'brief.json', 'requirements.json')]
             require(p['project_id'] == b['project_id'] == manifest['project_id'] and p['revision'] == manifest['revision'] and digest(p) == manifest['project_sha256'] and digest(b) == manifest['brief_sha256'] and digest(r) == manifest['requirements_sha256'], 'identidade das entradas diverge')
-            require(review_requirements(r, b, p['revision'])['consistent'], 'requisitos contraditórios')
+            require(review_requirements(r, b, p['revision'], p)['consistent'], 'requisitos contraditórios')
             require(all(name in actual for name in ('cad/montagem.step', 'preview.png', 'abrir-projeto.html')), 'saídas obrigatórias ausentes')
         elif manifest['kind'] == 'step_view':
             require(sha(d / 'modelo.step') == manifest['source_sha256'] and 'abrir-projeto.html' in actual, 'STEP não corresponde à origem')
@@ -68,7 +68,7 @@ def export_project_package(project, brief, requirements, root):
     from project_brief import readiness
     from render_project import render_model
     require(validate_brief(brief)['ready_for_detailed_model'], 'brief incompleto')
-    registry = review_requirements(requirements, brief, project['revision'])
+    registry = review_requirements(requirements, brief, project['revision'], project)
     require(registry['consistent'], 'requisitos contradizem brief: ' + '; '.join(registry['issues']))
     require(readiness(brief, project, verify_project(project))['maturity'] == 'M2', 'geometria/envelope não verificados')
     root = Path(root); root.mkdir(parents=True, exist_ok=True)

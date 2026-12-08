@@ -27,7 +27,7 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
         from requirements_registry import review_requirements,compare_registries
         target_revision=1 if op=='create_project' else p_for_gate.get('revision')
         if op=='modify_project' and target_revision is not None:target_revision+=1
-        r['requirements']=review_requirements(requirements,brief,target_revision)
+        r['requirements']=review_requirements(requirements,brief,target_revision,None if op in ('create_project','modify_project') else (p_for_gate or None))
         (run/'requirements.json').write_text(json.dumps(requirements,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
         if not r['requirements']['consistent']:r.update(status='blocked_requirement_conflict');return finish()
         if previous_requirements is not None:
@@ -107,6 +107,10 @@ def run_workflow(brief,request,root,timeout=180,construction=None,require_constr
     else:
         p=result;v=verify(p,'03-verify');r['maturity']=readiness(brief,p,v);r['result']=p
         if op=='modify_project':r['revision_history']=compare_revisions(a['project'],p)
+        if requirements is not None:
+            from requirements_registry import review_requirements
+            r['requirements']=review_requirements(requirements,brief,p['revision'],p)
+            if not r['requirements']['consistent']:r.update(status='blocked_requirement_conflict',execution_mode='native');return finish()
         if r['maturity']['maturity']!='M2':r.update(status='requires_revision',execution_mode='native_failed' if v is None else 'native');return finish()
     r.pop('current_operation',None);r.update(status='completed_preliminary',execution_mode='native',engine=engine_identity());return finish()
 
@@ -116,7 +120,7 @@ def main():
         req=json.loads(Path(a.request).read_text(encoding='utf-8'));op=req['operation'];args=req.get('arguments',{})
         if op=='preflight':result=probe(**args);ok=result['native_available']
         elif op=='validate_brief':result=validate_brief(**args);ok=True
-        elif op in ('new_requirements','amend_requirements','review_requirements','compare_registries'):
+        elif op in ('new_requirements','amend_requirements','confirm_requirements','review_requirements','compare_registries'):
             import requirements_registry
             result=getattr(requirements_registry,op)(**args);ok=True
         elif op in ('restore_project_session','audit_project_package','prepare_step_view'):

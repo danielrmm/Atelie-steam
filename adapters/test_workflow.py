@@ -9,6 +9,7 @@ def brief(pid='DEMO-WORKFLOW',cls='A',confirmed=True):
     def f(value,status='confirmed',basis='Resposta simulada para teste, não dado real'):return dict(value=value,status=status,basis=basis)
     use=dict(occupiable=cls=='C',intended_climbing=False,human_load=cls=='C',child_use=True,ergonomic_fit=cls=='C',anchored=False)
     fields=dict(purpose=f('Amostra de madeira'),users=f(['criança acompanhada de adulto']),environment=f('interno'),tools=f(['serra','esquadro','grampos']),experience=f('beginner'),dimensions_mm=f([200,200,200]),use=f(use),support=f('mesa firme' if cls=='A' else 'piso plano'),location=f('Brasil'),budget=f(None,'pending','Orçamento ainda não informado'),deadline=f(None,'pending','Prazo não definido'))
+    if cls in ('B','C'):fields.update(sheet=f(dict(material='compensado',format_mm=[2200,1600],thickness_mm=12,thickness_status='nominal_to_measure',source='formato comercial simulado para teste')))
     if cls=='C':fields.update(loads=f('Ocupação de uma criança; carga de projeto a dimensionar','assumption'),ergonomics=f('Dimensões ergonômicas simuladas confirmadas'))
     return dict(project_id=pid,class_choice=dict(value=cls,confirmed_by_user=confirmed,evidence='Confirmação simulada' if confirmed else ''),fields=fields)
 

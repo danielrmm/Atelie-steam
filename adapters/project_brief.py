@@ -1,9 +1,28 @@
 """Brief and revision records for the guarded workflow; no CAD dependency."""
 import hashlib,json,math,re
 CLASSES={'A':'mesa/miniatura','B':'chão/móvel','C':'ocupável ou escalável por intenção'}
-FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','use_profile','support','location','budget','deadline','ergonomics','loads'}
+FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','use_profile','support','location','budget','deadline','ergonomics','loads','sheet'}
 REQUIRED={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location'}
 STATES={'confirmed','measured','assumption','pending','not_applicable'}
+# Vocabulário canônico usado pelos métodos de união e pelo caderno. Nomes livres são normalizados.
+TOOLS=('serra','serra com capacidade angular confirmada','furadeira','parafusadeira','grampos','esquadro','trena','régua-guia','bancada','lixadeira','lixa','EPI')
+TOOL_ALIASES={'serra tico-tico':['serra'],'tico-tico':['serra'],'serra circular':['serra'],'esquadrejadeira':['serra'],'serrote':['serra'],'serra de bancada':['serra'],
+ 'furadeira/parafusadeira':['furadeira','parafusadeira'],'furadeira e parafusadeira':['furadeira','parafusadeira'],'parafusadeira/furadeira':['furadeira','parafusadeira'],
+ 'grampo':['grampos'],'sargento':['grampos'],'sargentos':['grampos'],'grampos de aperto rápido':['grampos'],'grampo de aperto rápido':['grampos'],'grampo c':['grampos'],
+ 'régua guia':['régua-guia'],'regua-guia':['régua-guia'],'regua guia':['régua-guia'],'guia de corte':['régua-guia'],'cavalete':['bancada'],'cavaletes':['bancada'],
+ 'lixadeira orbital':['lixadeira'],'lixas':['lixa'],'taco de lixar':['lixa'],'óculos de proteção':['EPI'],'protetor auricular':['EPI'],'máscara':['EPI'],'trena metálica':['trena']}
+SHEET_KEYS={'material','format_mm','thickness_mm','thickness_status','source'}
+
+def normalize_tools(values):
+    """Converte nomes livres no vocabulário canônico; nomes desconhecidos voltam em unknown."""
+    require(isinstance(values,list) and all(txt(x) for x in values),'ferramentas: lista de textos')
+    out=[];unknown=[];canon={t.lower():t for t in TOOLS}
+    for v in values:
+        k=' '.join(v.strip().lower().split())
+        names=[canon[k]] if k in canon else TOOL_ALIASES.get(k)
+        if names is None:unknown.append(v);continue
+        out.extend(x for x in names if x not in out)
+    return dict(tools=out,unknown=unknown)
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
@@ -29,6 +48,7 @@ def validate_brief(brief):
         if st=='assumption':assumptions.append(k)
         if k=='dimensions_mm':require(isinstance(v,list) and len(v)==3 and all(positive(x) for x in v),'dimensões máximas XYZ em mm positivas')
         elif k=='tools':require(isinstance(v,list) and all(txt(x) for x in v) and len(v)==len(set(v)),'tools: lista sem duplicatas')
+        elif k=='sheet':require(isinstance(v,dict) and set(v)==SHEET_KEYS and txt(v['material']) and isinstance(v['format_mm'],list) and len(v['format_mm'])==2 and all(positive(x) for x in v['format_mm']) and positive(v['thickness_mm']) and v['thickness_status'] in ('measured','nominal_to_measure') and txt(v['source']),'sheet: material, format_mm [C,L], thickness_mm, thickness_status (measured|nominal_to_measure) e source')
         elif k=='experience':require(v in ('beginner','intermediate','advanced'),'experiência inválida')
         elif k=='use':require(isinstance(v,dict) and set(v)=={'occupiable','intended_climbing','human_load','child_use','ergonomic_fit','anchored'} and all(type(x) is bool for x in v.values()),'use: seis flags booleanas explícitas')
         elif k=='use_profile':
@@ -53,6 +73,13 @@ def validate_brief(brief):
         if c['value']=='A' and uv['human_load']:issues.append('classe A incompatível com suporte de carga humana intencional')
         if u['status'] not in ('confirmed','measured'):issues.append('confirme uso, ocupação e cargas pretendidas; não inferir')
     if c['value']=='C':required.update(('loads','ergonomics'))
+    if c['value'] in ('B','C'):required.add('sheet')
+    tv=f.get('tools',{});tools_norm=None
+    if tv.get('status') not in (None,'pending','not_applicable') and isinstance(tv.get('value'),list):
+        tools_norm=normalize_tools(tv['value'])
+        if tools_norm['unknown']:optional.append('ferramentas fora do vocabulário canônico (não contam para os métodos de união): '+', '.join(tools_norm['unknown'])+' (use: '+', '.join(TOOLS)+')')
+    sv=f.get('sheet',{})
+    if sv.get('status') not in (None,'pending','not_applicable') and isinstance(sv.get('value'),dict) and sv['value']['thickness_status']=='nominal_to_measure':optional.append('sheet: medir a espessura real antes de cortar e regenerar o CAD se diferir')
     for k in sorted(FIELDS):
         r=f.get(k)
         if k in required and (r is None or r['status'] in ('pending','not_applicable')):
@@ -62,7 +89,7 @@ def validate_brief(brief):
     for k in ('tools','users','support','dimensions_mm'):
         if k in f and f[k]['status']=='assumption':issues.append('confirmar dado real: '+k)
     if (c['value']=='C' or (isinstance(uv,dict) and uv['ergonomic_fit'])) and f.get('ergonomics',{}).get('status') not in ('confirmed','measured'):issues.append('medir/confirmar ergonomia para o usuário')
-    return dict(project_id=pid,brief_sha256=digest(brief),class_choice=c['value'],class_confirmed=c['confirmed_by_user'],ready_for_detailed_model=not issues,issues=issues,questions=questions,assumptions=sorted(assumptions),optional_pending=optional,limitations=['confirmação é registro declarativo da conversa, não identidade autenticada','não comprova resistência, segurança, disponibilidade comercial ou fabricação'])
+    return dict(project_id=pid,brief_sha256=digest(brief),tools_normalized=tools_norm,class_choice=c['value'],class_confirmed=c['confirmed_by_user'],ready_for_detailed_model=not issues,issues=issues,questions=questions,assumptions=sorted(assumptions),optional_pending=optional,limitations=['confirmação é registro declarativo da conversa, não identidade autenticada','não comprova resistência, segurança, disponibilidade comercial ou fabricação'])
 
 def compare_revisions(previous,current):
     require(previous['project_id']==current['project_id'] and current['revision']==previous['revision']+1,'revisões devem ser consecutivas do mesmo projeto')
