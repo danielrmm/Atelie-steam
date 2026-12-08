@@ -40,7 +40,7 @@ class Builder(unittest.TestCase):
         t=' '.join(' '.join(x.extract_text() for x in PdfReader(self.d/'trilha-da-crianca.pdf').pages).split())
         self.assertIn('Trilha da criança',t);self.assertIn('Por que as coisas tombam?',t);self.assertIn('3,9 kgf',t)
     def test_cut_steps(self):
-        self.assertIn('Como cortar',self.front);self.assertRegex(self.front,r'Corte 1: no retalho');self.assertIn('Régua-guia a',self.front)
+        self.assertIn('Como cortar',self.front);self.assertRegex(self.front,r'Corte 1: no retalho');self.assertIn('Chapa CH1',self.front);self.assertIn('Régua-guia a',self.front)
     def test_tracing(self):self.assertIn('Folhas de traçagem',self.front);self.assertIn('medir o vão real entre P03 e P04',' '.join(self.front.split()));self.assertIn('canto a 74 mm da esquerda',self.front.replace('\n',' '))
     def test_grouped_pending(self):
         part=self.front.split('O que falta resolver')[1].split('Ferramentas')[0];lines=[l for l in part.splitlines() if l.startswith('[ ]')]
@@ -53,7 +53,7 @@ class Builder(unittest.TestCase):
     def test_annex_readable(self):
         self.assertIsNone(re.search(r'\w\[\d+\]\.',self.annex));self.assertNotRegex(self.annex,r'(?m)^(mass|stability|load_paths|safety)$')
         flat=' '.join(self.annex.split())
-        for h in ('Massa e centro de massa','Estabilidade','Sentido mais fraco','Força no topo','não escorrega','Experiência (confirmado): iniciante','nominal, a medir'):self.assertIn(h,flat)
+        for h in ('Massa e centro de massa','Estabilidade','Sentido mais fraco','Força (N)','não escorrega','Experiência (confirmado): iniciante','nominal, a medir'):self.assertIn(h,flat)
         self.assertNotIn('Etapa 04: Especificar',self.annex);self.assertNotIn('[64.0, 170.0]',self.annex)
     def test_generic_diagram_omitted_for_section(self):
         text='\n'.join(x.extract_text() for x in PdfReader(self.d/'caderno-integrado/manual-construtivo.pdf').pages)

@@ -127,6 +127,9 @@ def main():
             import project_continuity
             if op=='prepare_step_view':args=dict(args,root=a.output_root)
             result=getattr(project_continuity,op)(**args);ok=result.get('integrity',True)
+        elif op in ('validate_guide','export_step_guide'):
+            import step_guide
+            result=step_guide.validate_guide(**args) if op=='validate_guide' else step_guide.export_step_guide(root=a.output_root,**args);ok=True
         elif op=='run_workflow':result=run_workflow(root=a.output_root,**args);ok=result['status']=='completed_preliminary'
         else:raise ValueError('operação desconhecida')
         print(json.dumps(dict(ok=ok,result=result),ensure_ascii=False,allow_nan=False));return 0 if ok else 2

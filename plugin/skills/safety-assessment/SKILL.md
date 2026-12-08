@@ -10,9 +10,11 @@ Leia `../../references/regras-comuns.md`.
 - Identificar pessoas expostas, energias e fases (preparar, cortar, montar, usar, manter, descartar).
   Classificar gravidade e probabilidade com justificativa; priorizar eliminação, substituição,
   barreira, procedimento e EPI; não depender só de supervisão.
-- **Estabilidade (`review_technical`)**: usar as forças críticas no topo em ±X/±Y, a altura do centro
-  de massa e a energia de queda (consequência), além das margens dos casos declarados. Escorregamento
-  com atrito declarado. Lastro e pés como `components`. Não há limiar universal: as cargas de triagem
+- **Estabilidade (`review_technical`)**: usar as forças críticas em ±X/±Y no ponto onde a força entra
+  (`force_points`: puxador, assento, tampo, alça; padrão topo), a altura do centro de massa e a energia
+  de queda (consequência), além das margens dos casos declarados. Escorregamento com atrito declarado.
+  Rodas (componente `wheel` ou peça redonda apoiada) rolam: no sentido de rolagem o objeto anda antes
+  de tombar, salvo freio; rampas pedem análise própria. Lastro, pés e rodas como `components`. Não há limiar universal: as cargas de triagem
   são hipóteses com base declarada, e o usuário decide o risco residual com os números à vista.
 - **Aberturas**: vãos entre ~89 e ~229 mm são faixa de atenção para cabeça (benchmark CPSC, não
   aprovação); cantos em V; dedos em furos de 8–25 mm. Conferir no objeto montado.

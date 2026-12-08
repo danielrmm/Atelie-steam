@@ -1,7 +1,7 @@
 """Brief and revision records for the guarded workflow; no CAD dependency."""
 import hashlib,json,math,re
 CLASSES={'A':'mesa/miniatura','B':'chão/móvel','C':'ocupável ou escalável por intenção'}
-FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','use_profile','support','location','budget','deadline','ergonomics','loads','sheet'}
+FIELDS={'purpose','users','environment','tools','experience','dimensions_mm','use','use_profile','support','location','budget','deadline','ergonomics','loads','sheet','stock'}
 REQUIRED={'purpose','users','environment','tools','experience','dimensions_mm','use','support','location'}
 STATES={'confirmed','measured','assumption','pending','not_applicable'}
 # Vocabulário canônico usado pelos métodos de união e pelo caderno. Nomes livres são normalizados.
@@ -12,17 +12,23 @@ TOOL_ALIASES={'serra tico-tico':['serra'],'tico-tico':['serra'],'serra circular'
  'régua guia':['régua-guia'],'regua-guia':['régua-guia'],'regua guia':['régua-guia'],'guia de corte':['régua-guia'],'cavalete':['bancada'],'cavaletes':['bancada'],
  'lixadeira orbital':['lixadeira'],'lixas':['lixa'],'taco de lixar':['lixa'],'óculos de proteção':['EPI'],'protetor auricular':['EPI'],'máscara':['EPI'],'trena metálica':['trena']}
 SHEET_KEYS={'material','format_mm','thickness_mm','thickness_status','source'}
+# Estoque genérico: chapa (sheet), tábua (board), sarrafo/ripa/barra (stick) ou outro; quem corta muda o caderno.
+STOCK_KEYS={'kind','material','size_mm','thickness_mm','thickness_status','source','cut_by'}
+STOCK_KINDS=('sheet','board','stick','other')
+CUT_BY=('self','supplier','mixed')
+SAW_TYPES={'serra tico-tico':'tico-tico','tico-tico':'tico-tico','serra circular':'circular','esquadrejadeira':'bancada','serra de bancada':'bancada','serrote':'serrote'}
 
 def normalize_tools(values):
     """Converte nomes livres no vocabulário canônico; nomes desconhecidos voltam em unknown."""
     require(isinstance(values,list) and all(txt(x) for x in values),'ferramentas: lista de textos')
-    out=[];unknown=[];canon={t.lower():t for t in TOOLS}
+    out=[];unknown=[];saws=[];canon={t.lower():t for t in TOOLS}
     for v in values:
         k=' '.join(v.strip().lower().split())
         names=[canon[k]] if k in canon else TOOL_ALIASES.get(k)
         if names is None:unknown.append(v);continue
         out.extend(x for x in names if x not in out)
-    return dict(tools=out,unknown=unknown)
+        if k in SAW_TYPES and SAW_TYPES[k] not in saws:saws.append(SAW_TYPES[k])
+    return dict(tools=out,unknown=unknown,saws=saws)
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
@@ -49,6 +55,9 @@ def validate_brief(brief):
         if k=='dimensions_mm':require(isinstance(v,list) and len(v)==3 and all(positive(x) for x in v),'dimensões máximas XYZ em mm positivas')
         elif k=='tools':require(isinstance(v,list) and all(txt(x) for x in v) and len(v)==len(set(v)),'tools: lista sem duplicatas')
         elif k=='sheet':require(isinstance(v,dict) and set(v)==SHEET_KEYS and txt(v['material']) and isinstance(v['format_mm'],list) and len(v['format_mm'])==2 and all(positive(x) for x in v['format_mm']) and positive(v['thickness_mm']) and v['thickness_status'] in ('measured','nominal_to_measure') and txt(v['source']),'sheet: material, format_mm [C,L], thickness_mm, thickness_status (measured|nominal_to_measure) e source')
+        elif k=='stock':
+            require(isinstance(v,list) and v and len(v)<=20,'stock: lista de itens de estoque')
+            for it in v:require(isinstance(it,dict) and set(it)==STOCK_KEYS and it['kind'] in STOCK_KINDS and txt(it['material']) and isinstance(it['size_mm'],list) and 1<=len(it['size_mm'])<=2 and all(positive(x) for x in it['size_mm']) and positive(it['thickness_mm']) and it['thickness_status'] in ('measured','nominal_to_measure') and txt(it['source']) and it['cut_by'] in CUT_BY,'stock: kind (sheet|board|stick|other), material, size_mm ([C,L] ou [C]), thickness_mm, thickness_status, source, cut_by (self|supplier|mixed)')
         elif k=='experience':require(v in ('beginner','intermediate','advanced'),'experiência inválida')
         elif k=='use':require(isinstance(v,dict) and set(v)=={'occupiable','intended_climbing','human_load','child_use','ergonomic_fit','anchored'} and all(type(x) is bool for x in v.values()),'use: seis flags booleanas explícitas')
         elif k=='use_profile':
@@ -73,13 +82,17 @@ def validate_brief(brief):
         if c['value']=='A' and uv['human_load']:issues.append('classe A incompatível com suporte de carga humana intencional')
         if u['status'] not in ('confirmed','measured'):issues.append('confirme uso, ocupação e cargas pretendidas; não inferir')
     if c['value']=='C':required.update(('loads','ergonomics'))
-    if c['value'] in ('B','C'):required.add('sheet')
+    if c['value'] in ('B','C'):
+        resolved=lambda name:f.get(name,{}).get('status') in ('confirmed','measured','assumption','not_applicable')
+        if not resolved('stock') and not resolved('sheet'):issues.append('requisito não resolvido: stock (chapa, tábua, sarrafo ou outro; o campo sheet antigo também vale)')
     tv=f.get('tools',{});tools_norm=None
     if tv.get('status') not in (None,'pending','not_applicable') and isinstance(tv.get('value'),list):
         tools_norm=normalize_tools(tv['value'])
         if tools_norm['unknown']:optional.append('ferramentas fora do vocabulário canônico (não contam para os métodos de união): '+', '.join(tools_norm['unknown'])+' (use: '+', '.join(TOOLS)+')')
     sv=f.get('sheet',{})
     if sv.get('status') not in (None,'pending','not_applicable') and isinstance(sv.get('value'),dict) and sv['value']['thickness_status']=='nominal_to_measure':optional.append('sheet: medir a espessura real antes de cortar e regenerar o CAD se diferir')
+    st=f.get('stock',{})
+    if st.get('status') not in (None,'pending','not_applicable') and isinstance(st.get('value'),list) and any(x['thickness_status']=='nominal_to_measure' for x in st['value']):optional.append('stock: medir a espessura real antes de cortar e regenerar o CAD se diferir')
     for k in sorted(FIELDS):
         r=f.get(k)
         if k in required and (r is None or r['status'] in ('pending','not_applicable')):

@@ -15,13 +15,16 @@ Leia `../../references/regras-comuns.md`.
 ## Regras construtivas para chapas finas (≤ 15 mm)
 - Não depender de parafuso no topo da chapa (borda): racha e solta. Preferir sarrafo colado e
   parafusado, ou parafuso entrando pela face. A revisão de conexões emite alerta `face_edge_thin`.
-- Peças entre dois painéis paralelos (pisos, divisórias, rodapés) são cortadas depois de montar a caixa,
+- Peças entre dois painéis paralelos (prateleiras, divisórias, fundos, travessas) são cortadas depois de montar a caixa,
   medindo o vão real (`fit_on_assembly`).
 - Cortes inclinados longos e cantos internos vivos são difíceis com tico-tico: preferir sobreposição,
   sarrafo de cumeeira e furos de canto (8–10 mm).
 
 ## Corte
-- Plano de corte com inventário real ou formato comercial declarado, kerf, margens e rotação.
+- Material em chapa, tábua ou sarrafo (`stock` do brief). Tábua e sarrafo: aproveitar a largura
+  comercial e o veio; as medidas vêm do usuário ou da madeireira.
+- Plano de corte com inventário real ou formato comercial declarado, kerf, margens e rotação. Se a
+  madeireira corta, o caderno vira lista de cortes para levar.
   `export_cut_plan` gera também os passos "Corte 1…N" (guilhotina) com lado do desperdício e afastamento
   da régua-guia (medido na serra do usuário).
 - Corte e furação só pelo adulto, com a peça presa; nunca segurar a peça com a mão perto da lâmina.

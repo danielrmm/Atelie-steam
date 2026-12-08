@@ -24,7 +24,7 @@ class Tools(unittest.TestCase):
 class Sheet(unittest.TestCase):
     def test_floor_object_needs_sheet(self):
         b=brief(cls='B');self.assertTrue(validate_brief(b)['ready_for_detailed_model'])
-        del b['fields']['sheet'];r=validate_brief(b);self.assertFalse(r['ready_for_detailed_model']);self.assertIn('requisito não resolvido: sheet',r['issues'])
+        del b['fields']['sheet'];r=validate_brief(b);self.assertFalse(r['ready_for_detailed_model']);self.assertTrue(any(i.startswith('requisito não resolvido: stock') for i in r['issues']))
     def test_table_object_does_not(self):self.assertTrue(validate_brief(brief(cls='A'))['ready_for_detailed_model'])
     def test_invalid_sheet(self):
         b=brief(cls='B');b['fields']['sheet']['value']['thickness_status']='talvez';self.assertRaises(ValueError,validate_brief,b)

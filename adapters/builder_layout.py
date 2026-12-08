@@ -36,11 +36,20 @@ def _split(item):
     'P03-C01: verificar abertura…' → ('verificar abertura…', 'P03-C01'). 'P01/P02: decisão ausente' idem."""
     m = re.match(r'^Etapa \d+:\s*(.+?):\s*(.+)$', item)
     if m: return m.group(1).strip(), m.group(2).replace(' ', '')
+    m = re.match(r'^Etapa \d+:\s*(.+?)\s+([A-Z]+\d+\s*/\s*[A-Z]+\d+)$', item)
+    if m: return m.group(1).strip(), m.group(2).replace(' ', '')
     m = re.match(r'^([A-Za-z0-9_-]+(?:\s*/\s*[A-Za-z0-9_-]+)*(?:-[A-Z]\d+)?):\s*(.+)$', item)
     if m and len(m.group(1)) <= 40: return m.group(2).strip(), m.group(1).replace(' ', '')
     m = re.match(r'^(.+?):\s*((?:[A-Za-z0-9_-]+(?:\s*/\s*[A-Za-z0-9_-]+)?(?:,\s*)?)+)$', item)
     if m: return m.group(1).strip(), m.group(2).replace(' ', '')
     return item.strip(), None
+
+
+SCENARIO_PT = dict(edges_and_points='quinas e pontas', material_finish='acabamento', assembly_operations='montagem',
+                   connection_failure='falha de união', tipping_sliding='tombar e escorregar', lateral_racking='balanço lateral',
+                   foreseeable_misuse='mau uso previsível', entrapment='aprisionamento', detachable_parts='peças soltáveis', pinching='pinçamento',
+                   human_load='carga humana', fall='queda', access_exit='entrada e saída', forward_wheel_stop='roda travada de frente',
+                   turn_lateral='curva', edge_support='apoio na borda', front_collision='batida de frente', rear_pull='puxão para trás')
 
 
 def consolidate_pending(items, limit=MAX_PENDING_LINES):
@@ -52,6 +61,7 @@ def consolidate_pending(items, limit=MAX_PENDING_LINES):
         text, who = _split(raw)
         key = text[0].upper() + text[1:]
         g = groups.setdefault(key, [])
+        if who: who = SCENARIO_PT.get(who, who)
         if who and who not in g: g.append(who)
     lines = {m: [] for m in MOMENTS}
     for text, who in groups.items():
@@ -64,17 +74,46 @@ def consolidate_pending(items, limit=MAX_PENDING_LINES):
 
 
 # ---------------------------------------------------------------- corte
-def cut_steps(sheet_plan, margin_mm=None, guide_offset_mm=None):
-    """Passos de corte guilhotinado na ordem gerada pelo plano. Coordenadas a partir do canto de referência
-    (0,0) do desenho do plano: X para a direita, Y para baixo."""
+CUT_METHODS = ('tico-tico', 'circular', 'bancada', 'serrote', 'serra', 'supplier')
+
+
+def cut_method(saws, cut_by, tools=()):
+    """Escolhe o texto de corte pelas ferramentas reais e por quem corta. Sem serra declarada → madeireira."""
+    if cut_by == 'supplier': return 'supplier'
+    for s in ('bancada', 'circular', 'tico-tico', 'serrote'):
+        if s in saws: return s
+    return 'serra' if 'serra' in tools else 'supplier'
+
+
+_GUIDE = {
+    'tico-tico': 'Prenda a régua-guia paralela a cada marca, à distância entre a lâmina e a borda da sapata da sua serra (medir uma vez e anotar). Use lâmina de corte limpo e apoie a chapa dos dois lados do corte.',
+    'circular': 'Prenda a régua-guia paralela a cada marca, à distância entre a lâmina e a borda da base da serra circular (medir uma vez e anotar). Regule a profundidade da lâmina conforme o manual da serra e apoie a chapa dos dois lados do corte.',
+    'bancada': 'Ajuste a guia paralela da serra de bancada à medida de cada corte e confira com a trena antes de ligar; use empurrador nas peças estreitas.',
+    'serra': 'Prenda uma guia reta paralela a cada marca, à distância entre a lâmina e a borda da base da sua serra (medir uma vez e anotar), e apoie a peça dos dois lados do corte.',
+    'serrote': 'Prenda uma tira reta de madeira como guia ao longo da marca e serre devagar, conferindo o esquadro. Cortes longos à mão são cansativos: considere pedir à madeireira os cortes mais longos.',
+}
+
+
+STOCK_WORD = dict(sheet='Chapa', board='Tábua', stick='Sarrafo', other='Peça bruta')
+
+
+def cut_steps(sheet_plan, margin_mm=None, guide_offset_mm=None, method='tico-tico', stock_word='Chapa'):
+    """Passos de corte guilhotinado na ordem gerada pelo plano, com texto conforme a ferramenta (ou lista para a
+    madeireira). Coordenadas a partir do canto de referência (0,0) do desenho do plano: X para a direita, Y para baixo."""
     if not sheet_plan: return []
+    if method not in CUT_METHODS: raise ValueError('método de corte inválido')
     steps = []; n = 0
     for b in sheet_plan.get('boards', []):
         W, H = b['size_mm'][:2]
-        intro = f"Chapa {b['id']} ({fmt_dims([W, H])} mm): marque o canto de referência (0,0) como no desenho do plano"
-        if margin_mm: intro += f"; descarte {fmt_mm(margin_mm)} mm em cada borda de fábrica"
-        intro += ('. Régua-guia presa com dois grampos, a ' + fmt_mm(guide_offset_mm) + ' mm da marca (distância lâmina–borda da sapata informada)' if guide_offset_mm is not None
-                  else '. Prenda a régua-guia paralela a cada marca, à distância entre a lâmina e a borda da sapata da sua serra (medir uma vez e anotar)')
+        if method == 'supplier':
+            intro = f"{stock_word} {b['id']} ({fmt_dims([W, H])} mm): leve esta lista à madeireira e peça os cortes nesta ordem; as medidas a partir das bordas já deixam a espessura da lâmina do lado da sobra"
+        else:
+            intro = f"{stock_word} {b['id']} ({fmt_dims([W, H])} mm): marque o canto de referência (0,0) como no desenho do plano"
+        if margin_mm: intro += f"; descartar {fmt_mm(margin_mm)} mm em cada borda de fábrica"
+        if method in ('tico-tico', 'circular', 'serra') and guide_offset_mm is not None:
+            intro += '. Régua-guia presa com dois grampos, a ' + fmt_mm(guide_offset_mm) + ' mm da marca (distância lâmina–borda da base informada)'
+        elif method != 'supplier':
+            intro += '. ' + _GUIDE[method].rstrip('.')
         steps.append(dict(board=b['id'], number=None, text=intro + '.'))
         for c in b.get('cuts', []):
             n += 1
@@ -85,18 +124,53 @@ def cut_steps(sheet_plan, margin_mm=None, guide_offset_mm=None):
                 dist, length, edge = c['at'] - py, pw, 'superior'
             text = (f"Corte {n}: no retalho de {fmt_dims([pw, ph])} mm (canto em X {fmt_mm(px)}, Y {fmt_mm(py)}), marque a "
                     f"{fmt_mm(dist)} mm da borda {edge} e serre de ponta a ponta ({fmt_mm(length)} mm).")
-            if guide_offset_mm is not None:
+            if guide_offset_mm is not None and method in ('tico-tico', 'circular', 'serra'):
                 text += f" Régua-guia a {fmt_mm(dist + guide_offset_mm)} mm da mesma borda."
+            if method == 'supplier': text = text.replace('marque a', 'corte a').replace(' e serre de ponta a ponta', ', de ponta a ponta')
             steps.append(dict(board=b['id'], number=n, text=text))
     return steps
 
 
+SHORT_EDGE_MM = 30   # aresta mais curta que isso, em sequência, é aproximação de curva
+CURVE_RUN = 4        # quantas arestas curtas seguidas caracterizam um trecho curvo
+
+
+def _edges(profile):
+    return [((x0, y0), (x1, y1), math.hypot(x1 - x0, y1 - y0)) for (x0, y0), (x1, y1) in zip(profile, profile[1:] + profile[:1])]
+
+
+def curve_edges(profile):
+    """Índices das arestas que pertencem a trechos curvos (sequências de arestas curtas, inclusive passando
+    pelo fechamento do perfil). Perfis de retas longas não têm trechos curvos."""
+    e = _edges(profile); n = len(e); short = [x[2] < SHORT_EDGE_MM for x in e]
+    if all(short): return set(range(n))
+    out = set(); start = next(i for i in range(n) if not short[i])
+    run = []
+    for k in range(1, n + 1):
+        i = (start + k) % n
+        if short[i]: run.append(i)
+        else:
+            if len(run) >= CURVE_RUN: out.update(run)
+            run = []
+    return out
+
+
+def curved_parts(project):
+    """Peças com contorno curvo (ou recorte curvo): traçar por molde 1:1, não por pontos."""
+    ids = []
+    for p in project['parts']:
+        if curve_edges(p['profile']) or any(curve_edges(c) for c in (p.get('cutouts') or [])): ids.append(p['id'])
+    return ids
+
+
 def angles_in_project(project, tol=0.25):
-    """Ângulos de corte não ortogonais (graus em relação à horizontal do perfil), arredondados a 0,5°."""
+    """Ângulos de corte inclinados em arestas retas (≥ 30 mm, fora de trechos curvos), arredondados a 0,5°,
+    em graus em relação ao eixo horizontal do perfil. Curvas vão para moldes, não para gabaritos."""
     found = set()
     for p in project['parts']:
-        prof = p['profile']
-        for (x0, y0), (x1, y1) in zip(prof, prof[1:] + prof[:1]):
+        prof = p['profile']; curve = curve_edges(prof)
+        for i, ((x0, y0), (x1, y1), length) in enumerate(_edges(prof)):
+            if i in curve or length < SHORT_EDGE_MM: continue
             a = math.degrees(math.atan2(abs(y1 - y0), abs(x1 - x0)))
             if min(abs(a), abs(a - 90)) > tol: found.add(round(a * 2) / 2)
     return sorted(found)
@@ -107,12 +181,15 @@ def tracing_rows(part):
     xs = [v[0] for v in part['profile']]; ys = [v[1] for v in part['profile']]; x0, y0 = min(xs), min(ys)
     rect = len(part['profile']) == 4 and len(set(xs)) == 2 and len(set(ys)) == 2
     section = part.get('blank') and len(part['blank']) == 3 and abs(part['blank'][2] - part['thickness']) > 1e-6
+    curved = bool(curve_edges(part['profile']))
     rows = dict(part=part['id'], name=part['name'], blank=fmt_dims(part['blank']) if part.get('blank') else None,
-                outline=None if rect else [f"({fmt_mm(x - x0)}; {fmt_mm(y - y0)})" for x, y in part['profile']],
-                cutouts=[], holes=[], section=bool(section))
+                outline=None if rect or curved else [f"({fmt_mm(x - x0)}; {fmt_mm(y - y0)})" for x, y in part['profile']],
+                curved=curved, cutouts=[], holes=[], section=bool(section),
+                template_note=f"Contorno curvo: traçar pelo molde 1:1 (moldes/{part['id']}.pdf), caixa externa {fmt_mm(max(xs) - x0)} × {fmt_mm(max(ys) - y0)} mm." if curved else None)
     for i, c in enumerate(part.get('cutouts') or [], 1):
         cx = [v[0] for v in c]; cy = [v[1] for v in c]
-        rows['cutouts'].append(f"Recorte {i}: {fmt_mm(max(cx) - min(cx))} × {fmt_mm(max(cy) - min(cy))} mm, canto a {fmt_mm(min(cx) - x0)} mm da esquerda e {fmt_mm(min(cy) - y0)} mm da base")
+        kind = 'Recorte curvo' if curve_edges(c) else 'Recorte'
+        rows['cutouts'].append(f"{kind} {i}: {fmt_mm(max(cx) - min(cx))} × {fmt_mm(max(cy) - min(cy))} mm, canto a {fmt_mm(min(cx) - x0)} mm da esquerda e {fmt_mm(min(cy) - y0)} mm da base" + (' (usar o molde)' if kind == 'Recorte curvo' else ''))
     for i, (hx, hy, r) in enumerate(part.get('holes') or [], 1):
         rows['holes'].append(f"Furo {i}: Ø {fmt_mm(2 * r)} mm, centro a {fmt_mm(hx - x0)} mm da esquerda e {fmt_mm(hy - y0)} mm da base")
     return rows
@@ -147,16 +224,18 @@ def export_angle_templates(angles, directory):
 # ---------------------------------------------------------------- anexo técnico legível
 FIELD_PT = dict(purpose='Finalidade', users='Usuários', environment='Ambiente', tools='Ferramentas', experience='Experiência',
                 dimensions_mm='Envelope máximo (mm)', use='Uso', use_profile='Perfil de uso', support='Apoio', location='Local',
-                budget='Orçamento', deadline='Prazo', ergonomics='Ergonomia', loads='Cargas', sheet='Chapa')
+                budget='Orçamento', deadline='Prazo', ergonomics='Ergonomia', loads='Cargas', sheet='Chapa', stock='Material')
 STATUS_PT = dict(confirmed='confirmado', measured='medido', assumption='hipótese', pending='pendente', not_applicable='não se aplica',
                  documented='documentado', proposed='proposto', nominal_to_measure='nominal, a medir')
 VALUE_PT = dict(beginner='iniciante', intermediate='intermediária', advanced='avançada', stationary='parado', pushed='empurrado',
                 foot_propelled='impulsionado pelos pés', ride_on='montado', inside='dentro', outside='fora', on_top='em cima', none='nenhum',
-                ground='chão', structure='estrutura')
+                ground='chão', structure='estrutura', sheet='chapa', board='tábua', stick='sarrafo', other='outro', self='em casa',
+                supplier='pela madeireira', mixed='parte em casa, parte na madeireira')
 KEY_PT = dict(occupiable='ocupável', intended_climbing='escalada intencional', human_load='carga humana', child_use='uso infantil',
               ergonomic_fit='ajuste ergonômico', anchored='ancorado', material='material', format_mm='formato (mm)', thickness_mm='espessura (mm)',
               thickness_status='espessura', source='fonte', mode='modo', user_position='posição do usuário', weight_support='peso apoiado em',
-              floor='piso', seat='assento', secondary_modes='modos secundários', basis='base')
+              floor='piso', seat='assento', secondary_modes='modos secundários', basis='base', kind='tipo', size_mm='medidas (mm)',
+              cut_by='quem corta')
 SECTION_PT = dict(mass='Massa e centro de massa', stability='Estabilidade', load_paths='Caminhos de compressão', beams='Flexão',
                   safety='Riscos e aberturas', use_case_coverage='Casos de uso', limitations='Limitações')
 KIND_PT = dict(self_weight='peso próprio', intended_use='uso previsto', foreseeable_misuse='mau uso previsível', other='outro')
@@ -198,7 +277,8 @@ def force_diagram(stability, mass, width=440, height=230):
     from reportlab.lib.colors import HexColor
     weak = stability['weakest_direction']; k = 0 if 'X' in weak else 1
     hull = stability['support_polygon_mm']; lo = min(v[k] for v in hull); hi = max(v[k] for v in hull)
-    z0 = stability['support_plane_z_mm']; top = stability['critical_forces'][0]['application_height_mm']
+    z0 = stability['support_plane_z_mm']; pt = stability.get('weakest_point') or stability['critical_forces'][0].get('point')
+    rows_pt = [r for r in stability['critical_forces'] if r.get('point', pt) == pt]; top = rows_pt[0]['application_height_mm']
     cg = mass['center_mm'][k]; cgz = mass['center_mm'][2] - z0
     span = max(hi - lo, 1); sc = min((width - 160) / span, (height - 50) / max(top, 1)); ox = 80 - lo * sc; oy = 25
     X = lambda v: ox + v * sc; Z = lambda v: oy + v * sc
@@ -209,7 +289,7 @@ def force_diagram(stability, mass, width=440, height=230):
     d.add(Circle(X(cg), Z(cgz), 4, fillColor=ink, strokeColor=ink))
     d.add(String(X(cg) + 10, Z(cgz) - 3, f'centro de massa a {num(cgz, 0)} mm do chão', fontName='Helvetica', fontSize=8, fillColor=ink))
     axis = 'X' if k == 0 else 'Y'
-    for r in stability['critical_forces']:
+    for r in rows_pt:
         if axis not in r['direction']: continue
         sign = 1 if r['direction'][0] == '+' else -1; x = X(cg); y = Z(top); L = 45
         d.add(Line(x, y, x + sign * L, y, strokeColor=red, strokeWidth=1.4))
@@ -218,6 +298,16 @@ def force_diagram(stability, mass, width=440, height=230):
         d.add(String(x + sign * (L + 4) - (len(lab) * 4.1 if sign < 0 else 0), y + 4, lab, fontName='Helvetica', fontSize=8, fillColor=red))
     d.add(String(X(lo), 8, f'base de apoio em {axis}: {num(lo, 0)} a {num(hi, 0)} mm', fontName='Helvetica', fontSize=8, fillColor=ink))
     return d
+
+
+USE_CASE_PT = dict(forward_wheel_stop='Roda travada de frente (obstáculo, degrau)', turn_lateral='Curva com força lateral',
+                   edge_support='Apoio só na borda', front_collision='Batida de frente', rear_pull='Puxão para trás')
+USE_CASE_PT.update({k: v[0].upper() + v[1:] for k, v in SCENARIO_PT.items() if k not in USE_CASE_PT})
+
+
+def _use_case_pt(text):
+    key, sep, rest = text.partition(': ')
+    return USE_CASE_PT[key] + sep + rest if key in USE_CASE_PT else text
 
 
 def technical_sections(tech):
@@ -234,8 +324,8 @@ def technical_sections(tech):
     out.append(f"Apoio: {st['support_basis']}. Margem pedida: {num(st['requested_margin_mm'], 0)} mm.")
     if st.get('critical_forces'):
         out.append(force_diagram(st, m))
-        out.append(table([['Sentido', 'Força no topo (N)', '(kgf)', 'Distância do CM à borda (mm)']] + [[r['direction'], num(r['force_N']), num(r['force_kgf'], 2), num(r['distance_to_edge_mm'], 0)] for r in st['critical_forces']], [70, 110, 60, 180]))
-        out.append(f"Sentido mais fraco: {st['weakest_direction']}. Centro de massa a {num(st['center_of_mass_height_mm'], 0)} mm do chão; energia potencial {num(st['potential_energy_J'])} J (indicador de consequência, não energia de impacto).")
+        out.append(table([['Ponto', 'Altura (mm)', 'Sentido', 'Força (N)', '(kgf)', 'CM à borda (mm)']] + [[r.get('point', 'topo'), num(r['application_height_mm'], 0), r['direction'], num(r['force_N']), num(r['force_kgf'], 2), num(r['distance_to_edge_mm'], 0) + (' (rola antes)' if r.get('rolls_before_tipping') else '')] for r in st['critical_forces']], [90, 60, 50, 70, 50, 90]))
+        out.append(f"Sentido mais fraco: {st['weakest_direction']} (ponto: {st.get('weakest_point', 'topo')})." + (' Rodas declaradas: o objeto rola; atrito só vale com trava ou freio.' if st.get('wheels') else '') + f" Centro de massa a {num(st['center_of_mass_height_mm'], 0)} mm do chão; energia potencial {num(st['potential_energy_J'])} J (indicador de consequência, não energia de impacto).")
     out.append(table([['Caso', 'Tipo', 'Força horizontal (N)', 'Margem mínima (mm)', 'Situação']] + [[c['id'], KIND_PT.get(c['kind'], c['kind']), num(math.hypot(*c['resultant_N'][:2])), num(c['min_margin_mm'], 0),
               ('dentro da margem' if c['within_requested_margin'] else 'TOMBA ou fora da margem') + ('' if c.get('slides') is None else ('; escorrega' if c['slides'] else '; não escorrega'))] for c in st['cases']], [90, 90, 90, 90, 120]))
     out += [S(c['id'] + ': ' + c['basis']) for c in st['cases']]
@@ -253,6 +343,6 @@ def technical_sections(tech):
         for o in sf['openings']: groups.setdefault(tuple(round(v) for v in o['dimensions_mm']), []).append(o['id'])
         out.append(table([['Abertura (mm)', 'Onde', 'Faixa de atenção (cabeça 89–229 mm)']] + [[' × '.join(map(str, k)), ', '.join(v), 'sim' if any(88.9 < x < 228.6 for x in k) else 'não'] for k, v in groups.items()], [90, 250, 140]))
     uc = tech['use_case_coverage']
-    if uc['pending']: out += [H(SECTION_PT['use_case_coverage'])] + uc['pending']
+    if uc['pending']: out += [H(SECTION_PT['use_case_coverage'])] + [_use_case_pt(x) for x in uc['pending']]
     out += [H(SECTION_PT['limitations'])] + [S(x) for x in tech['limitations'] + st['limitations']]
     return out

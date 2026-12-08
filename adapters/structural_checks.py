@@ -29,37 +29,46 @@ def estimate_mass(project,densities): return mass_data(project,densities,geometr
 def contact_support(shapes,supports):
     from shapely.geometry import MultiPoint
     require(isinstance(supports,list) and supports and len(set(supports))==len(supports) and all(x in shapes for x in supports),'IDs de apoio inválidos')
-    z=min(s.BoundingBox().zmin for s in shapes.values()); points=[]; actual=[]
+    z=min(s.BoundingBox().zmin for s in shapes.values()); points=[]; actual=[]; line=[]
     for pid,s in shapes.items():
         found=[]
         for f in s.Faces():
             if f.geomType()=='PLANE' and f.normalAt().z<-.999999 and abs(f.Center().z-z)<1e-6 and f.Area()>1e-5:
                 vs=[v.Center().toTuple() for v in f.Vertices()]; found.extend((v[0],v[1]) for v in vs)
+        if not found:
+            # Contato em linha ou ponto (roda poligonal, perna inclinada, quina): vértices no plano de apoio.
+            low=[v.Center().toTuple() for v in s.Vertices() if abs(v.Center().z-z)<0.05]
+            if low: line.append(pid);found=[(v[0],v[1]) for v in low]
         if found: actual.append(pid);points.extend(found)
-    require(set(actual)==set(supports),'apoios declarados diferem das faces planas inferiores do CAD; chão rígido e plano apenas')
+    require(set(actual)==set(supports),'apoios declarados diferem das peças que tocam o chão no CAD (faces, arestas ou vértices no plano mais baixo); chão rígido e plano apenas')
     hull=MultiPoint(points).convex_hull; require(hull.geom_type=='Polygon' and hull.area>1e-5,'polígono de apoio degenerado')
     from shapely.geometry.polygon import orient
-    return z,list(orient(hull,sign=1).exterior.coords)[:-1]
+    return z,list(orient(hull,sign=1).exterior.coords)[:-1],line
 
-def critical_forces(mass,hull,z,top_z):
-    """Força horizontal no topo, na vertical do centro de massa, que leva o centro de pressão à borda do apoio,
-    em +X, −X, +Y e −Y. Corpo rígido sem deslizamento; indicador comparativo, não resistência."""
+def critical_forces(mass,hull,z,top_z,points=None):
+    """Força horizontal, na vertical do centro de massa, que leva o centro de pressão à borda do apoio, em +X, −X,
+    +Y e −Y, para cada ponto de aplicação (padrão: o topo). Use pontos realistas do objeto: alça, encosto,
+    guidão, borda onde a criança puxa. Corpo rígido sem deslizamento; indicador comparativo, não resistência."""
     from shapely.geometry import Polygon,LineString,Point
-    poly=Polygon(hull);x,y,_=mass['center_mm'];W=mass['mass_kg']*G;h=top_z-z;rows=[]
+    poly=Polygon(hull);x,y,_=mass['center_mm'];W=mass['mass_kg']*G;rows=[]
     inside=poly.contains(Point(x,y))
-    for name,(dx,dy) in (('+X',(1,0)),('-X',(-1,0)),('+Y',(0,1)),('-Y',(0,-1))):
-        far=LineString([(x,y),(x+dx*1e6,y+dy*1e6)]).intersection(poly.exterior)
-        pts=[far] if far.geom_type=='Point' else list(getattr(far,'geoms',[]))
-        d=min((Point(x,y).distance(q) for q in pts),default=0.) if inside else 0.
-        f=W*d/h if h>0 else 0.
-        rows.append(dict(direction=name,distance_to_edge_mm=d,application_height_mm=h,force_N=f,force_kgf=f/G))
+    pts_app=points or [dict(label='topo',height_mm=top_z-z,basis='ponto mais alto do modelo')]
+    for app in pts_app:
+        h=app['height_mm']
+        for name,(dx,dy) in (('+X',(1,0)),('-X',(-1,0)),('+Y',(0,1)),('-Y',(0,-1))):
+            far=LineString([(x,y),(x+dx*1e6,y+dy*1e6)]).intersection(poly.exterior)
+            pts=[far] if far.geom_type=='Point' else list(getattr(far,'geoms',[]))
+            d=min((Point(x,y).distance(q) for q in pts),default=0.) if inside else 0.
+            f=W*d/h if h>0 else 0.
+            rows.append(dict(direction=name,point=app['label'],distance_to_edge_mm=d,application_height_mm=h,force_N=f,force_kgf=f/G))
     return rows
 
-def stability_data(project,mass,shapes,supports,load_cases,support_basis,min_margin_mm,friction=None):
+def stability_data(project,mass,shapes,supports,load_cases,support_basis,min_margin_mm,friction=None,force_points=None):
     import cadquery as cq
     require(txt(support_basis) and number(min_margin_mm) and min_margin_mm>=0,'justificar apoio e margem solicitada')
     require(friction is None or (isinstance(friction,dict) and set(friction)=={'mu','basis'} and positive(friction['mu']) and friction['mu']<=1.5 and txt(friction['basis'])),'atrito: {mu, basis} com 0 < mu <= 1,5')
-    z,hull=contact_support(shapes,supports)
+    require(force_points is None or (isinstance(force_points,list) and 0<len(force_points)<=6 and all(isinstance(q,dict) and set(q)=={'label','height_mm','basis'} and txt(q['label']) and positive(q['height_mm']) and txt(q['basis']) for q in force_points)),'pontos de aplicação: [{label, height_mm acima do apoio, basis}]')
+    z,hull,line_contacts=contact_support(shapes,supports)
     require(isinstance(load_cases,list) and 1<=len(load_cases)<=50,'fornecer casos explícitos, inclusive peso próprio')
     seen=set();rows=[]
     for case in load_cases:
@@ -81,12 +90,18 @@ def stability_data(project,mass,shapes,supports,load_cases,support_basis,min_mar
         margin=min(v['margin_mm'] for v in margins)
         horizontal=math.hypot(fx,fy);slides=None if friction is None or not has_horizontal else horizontal>friction['mu']*(-fz)
         rows.append(dict(id=case['id'],kind=case['kind'],basis=case['basis'],resultant_N=[fx,fy,fz],center_of_pressure_mm=cop,min_margin_mm=margin,edge_moments=margins,within_requested_margin=margin>1e-7 and margin>=min_margin_mm,sliding_not_checked=has_horizontal and friction is None,slides=slides))
-    top=max(sh.BoundingBox().zmax for sh in shapes.values());crit=critical_forces(mass,hull,z,top);W=mass['mass_kg']*G;cg_h=mass['center_mm'][2]-z
-    slide=None if friction is None else dict(mu=friction['mu'],basis=friction['basis'],force_N=friction['mu']*W,force_kgf=friction['mu']*W/G,first_event={r['direction']:('escorrega' if friction['mu']*W<r['force_N'] else 'tomba') for r in crit})
-    return dict(**identity(project),support_plane_z_mm=z,support_parts=supports,support_polygon_mm=[list(v) for v in hull],support_basis=support_basis,requested_margin_mm=min_margin_mm,cases=rows,all_cases_within_margin=all(x['within_requested_margin'] for x in rows),critical_forces=crit,weakest_direction=min(crit,key=lambda r:r['force_N'])['direction'],center_of_mass_height_mm=cg_h,potential_energy_J=W*cg_h/1000,sliding=slide,limitations=['Forças críticas: força horizontal no topo, na vertical do centro de massa, sem deslizamento; comparam conceitos e sentidos, não são capacidade nem limite seguro. Energia potencial do centro de massa indica consequência de queda; não é energia de impacto.','Corpo rígido monolítico sobre plano horizontal, apoios não ancorados; não calcula escorregamento, deformação, atrito, resistência das juntas, impactos, ancoragem ou arrancamento. Polígono derivado dos vértices de faces de apoio; bordas curvas aproximadas conservadoramente.'])
+    top=max(sh.BoundingBox().zmax for sh in shapes.values());crit=critical_forces(mass,hull,z,top,force_points);W=mass['mass_kg']*G;cg_h=mass['center_mm'][2]-z
+    from steam_trail import _circle_diameter
+    round_contacts=[pid for pid in line_contacts if _circle_diameter(next(q for q in project['parts'] if q['id']==pid)['profile'])]
+    wheels=[c['id'] for c in project.get('components') or [] if c['kind']=='wheel']+round_contacts
+    # Peça redonda apoiada rola no próprio plano: a força nesse sentido empurra o objeto antes de tombá-lo (sem freio).
+    roll_axes={('X' if abs(q['normal'][1])>.9 else 'Y') for q in project['parts'] if q['id'] in round_contacts and abs(q['normal'][2])<.1 and max(abs(q['normal'][0]),abs(q['normal'][1]))>.9}
+    for r in crit: r['rolls_before_tipping']=r['direction'][1] in roll_axes
+    slide=None if friction is None else dict(mu=friction['mu'],basis=friction['basis'],force_N=friction['mu']*W,force_kgf=friction['mu']*W/G,first_event={r['direction']+' / '+r['point']:('escorrega' if friction['mu']*W<r['force_N'] else 'tomba') for r in crit},applies_only_without_rolling=bool(wheels))
+    return dict(**identity(project),support_plane_z_mm=z,support_parts=supports,support_polygon_mm=[list(v) for v in hull],support_basis=support_basis,requested_margin_mm=min_margin_mm,cases=rows,all_cases_within_margin=all(x['within_requested_margin'] for x in rows),critical_forces=crit,weakest_direction=min([r for r in crit if not r['rolls_before_tipping']] or crit,key=lambda r:r['force_N'])['direction'],weakest_point=min([r for r in crit if not r['rolls_before_tipping']] or crit,key=lambda r:r['force_N'])['point'],rolling_axes=sorted(roll_axes),wheels=wheels,line_contact_supports=line_contacts,center_of_mass_height_mm=cg_h,potential_energy_J=W*cg_h/1000,sliding=slide,limitations=['Rodas (componentes wheel ou peças redondas apoiadas no chão): o objeto rola; o atrito de escorregamento só vale no sentido travado ou com freio, e rampas exigem análise própria.' if wheels else 'Sem rodas declaradas.','Forças críticas: força horizontal no ponto de aplicação indicado (padrão: topo), na vertical do centro de massa, sem deslizamento; comparam conceitos e sentidos, não são capacidade nem limite seguro. Energia potencial do centro de massa indica consequência de queda; não é energia de impacto.','Corpo rígido monolítico sobre plano horizontal, apoios não ancorados; não calcula escorregamento, deformação, atrito, resistência das juntas, impactos, ancoragem ou arrancamento. Polígono derivado dos vértices de faces de apoio; bordas curvas aproximadas conservadoramente.'] + (['Apoio em linha ou ponto ('+', '.join(line_contacts)+'): contato concentrado; verificar marca no piso, afundamento e desgaste.'] if line_contacts else []))
 
-def screen_stability(project,densities,supports,load_cases,support_basis,min_margin_mm,friction=None):
-    shapes=geometry(project);return stability_data(project,mass_data(project,densities,shapes),shapes,supports,load_cases,support_basis,min_margin_mm,friction)
+def screen_stability(project,densities,supports,load_cases,support_basis,min_margin_mm,friction=None,force_points=None):
+    shapes=geometry(project);return stability_data(project,mass_data(project,densities,shapes),shapes,supports,load_cases,support_basis,min_margin_mm,friction,force_points)
 
 def path_data(project,shapes,supports,transfers):
     """Only descending compression at horizontal planar contact; not a joint calculation."""
@@ -134,12 +149,12 @@ def review_use_cases(brief,cases=None):
     if mobile:pending.append('modo móvel: triagem estática não verifica impacto, travamento de roda, curva, torção ou resistência das ligações; avaliação específica pendente')
     return dict(required=sorted(required),cases=rows,pending=pending,all_required_recorded=required<=seen,physical_verification='pending',limitations=['Registro de método/evidência externa não é execução ou validação dinâmica pelo motor.'])
 
-def review_technical(brief,project,densities,supports,load_cases,support_basis,min_margin_mm,transfers,beam_checks,risks,playground_benchmark=False,applicability_basis='',construction=None,use_cases=None,friction=None):
+def review_technical(brief,project,densities,supports,load_cases,support_basis,min_margin_mm,transfers,beam_checks,risks,playground_benchmark=False,applicability_basis='',construction=None,use_cases=None,friction=None,force_points=None):
     """One auditable report; retain M2/M3. M4–M6 are not earned by analytical screening."""
     from project_cli import verify_project
     from safety_geometry import review_safety_geometry
     v=verify_project(project);m=readiness(brief,project,v);require(m['maturity']=='M2','brief/envelope/geometry not verified');shapes=geometry(project)
-    mass=mass_data(project,densities,shapes);st=stability_data(project,mass,shapes,supports,load_cases,support_basis,min_margin_mm,friction);path=path_data(project,shapes,supports,transfers)
+    mass=mass_data(project,densities,shapes);st=stability_data(project,mass,shapes,supports,load_cases,support_basis,min_margin_mm,friction,force_points);path=path_data(project,shapes,supports,transfers)
     require(isinstance(beam_checks,list),'lista de flexão explícita');beams=[]
     for q in beam_checks:
         require(isinstance(q,dict) and 'part' in q and q['part'] in densities and 'density' not in q,'flexão deve usar densidade do projeto');beams.append(beam_screen(project,density=densities[q['part']],**q))
@@ -164,4 +179,4 @@ def review_technical(brief,project,densities,supports,load_cases,support_basis,m
         report=review_construction(brief,project,**construction);m['maturity']=report['maturity']
         if not report['specification_complete']:blocks.append('especificação construtiva incompleta')
     else:blocks.append('revalidar especificação construtiva (M3)')
-    return dict(**identity(project),brief_sha256=digest(brief),inputs_sha256=digest(dict(densities=densities,supports=supports,load_cases=load_cases,support_basis=support_basis,min_margin_mm=min_margin_mm,transfers=transfers,beam_checks=beam_checks,risks=risks,playground_benchmark=playground_benchmark,applicability_basis=applicability_basis,construction=construction,use_cases=use_cases,**({} if friction is None else dict(friction=friction)))),maturity=m,mass=mass,stability=st,load_paths=path,beams=beams,safety=safety,use_case_coverage=use_coverage,construction=report,blockers=list(dict.fromkeys(blocks)),screening_without_listed_blockers=not blocks,technical_verification_complete=False,fabrication_released=False,limitations=['Triagem analítica parcial; ausência de bloqueios listados não demonstra segurança. Não promove M4/M5/M6. Verificar casos, propriedades, apoios, ligações, travamento, tolerâncias, uso e inspeção física.'])
+    return dict(**identity(project),brief_sha256=digest(brief),inputs_sha256=digest(dict(densities=densities,supports=supports,load_cases=load_cases,support_basis=support_basis,min_margin_mm=min_margin_mm,transfers=transfers,beam_checks=beam_checks,risks=risks,playground_benchmark=playground_benchmark,applicability_basis=applicability_basis,construction=construction,use_cases=use_cases,**({} if friction is None else dict(friction=friction)),**({} if force_points is None else dict(force_points=force_points)))),maturity=m,mass=mass,stability=st,load_paths=path,beams=beams,safety=safety,use_case_coverage=use_coverage,construction=report,blockers=list(dict.fromkeys(blocks)),screening_without_listed_blockers=not blocks,technical_verification_complete=False,fabrication_released=False,limitations=['Triagem analítica parcial; ausência de bloqueios listados não demonstra segurança. Não promove M4/M5/M6. Verificar casos, propriedades, apoios, ligações, travamento, tolerâncias, uso e inspeção física.'])

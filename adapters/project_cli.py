@@ -143,6 +143,9 @@ def dispatch(req, root):
     if op=='export_print_templates':
         from print_templates import export_print_templates
         return export_print_templates(root=root,**args)
+    if op in ('export_step_guide','validate_guide'):
+        import step_guide as m
+        return m.export_step_guide(root=root,**args) if op=='export_step_guide' else m.validate_guide(**args)
     if op in ('export_builder_documents','audit_builder_documents','review_execution_plan'):
         import builder_documents as m
         return getattr(m,op)(root=root,**args) if op=='export_builder_documents' else getattr(m,op)(**args)

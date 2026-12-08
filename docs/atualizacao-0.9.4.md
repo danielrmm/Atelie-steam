@@ -108,6 +108,49 @@ Módulo novo `adapters/builder_layout.py` (camada editorial; não altera geometr
 - Cada sessão tem objetivo, pergunta, materiais, atividade, segurança, registro e os dados do projeto
   usados. Proposta livre, sem alinhamento curricular declarado (decisão pendente do autor do plugin).
 
+## Fase E — generalização
+
+Motivo: a revisão do usuário apontou que as fases A–D ficaram presas ao caso da casa de boneca. O plugin
+deve acompanhar qualquer ideia (marcenaria, circuitos, casa, oficina, artesanato) até a execução, com
+documentação no estilo das comunidades maker (Instructables, Manual Maker).
+
+### Geometria e corte (`builder_layout.py`)
+- `curve_edges` / `curved_parts`: sequências de ≥ 4 arestas menores que 30 mm são curva. Não geram
+  gabarito de ângulo; a peça entra nos moldes 1:1 e a folha de traçagem manda traçar pelo molde.
+- `cut_method(saws, cut_by, tools)`: tico-tico, circular, bancada, serrote, serra genérica ou `supplier`
+  (lista para a madeireira). Os passos de corte nomeiam o material (chapa, tábua, sarrafo).
+
+### Brief (`project_brief.py`)
+- `stock`: lista de `{kind: sheet|board|stick|other, material, size_mm, thickness_mm, thickness_status,
+  source, cut_by: self|supplier|mixed}`. Classes B/C exigem `stock` ou o antigo `sheet`.
+  `normalize_tools` devolve também o tipo de serra.
+
+### Estabilidade (`structural_checks.py`)
+- `force_points=[{label, height_mm, basis}]` (até 6): forças críticas por ponto e sentido;
+  `weakest_point`. Apoio em linha ou ponto (roda poligonal, perna inclinada) aceito e registrado em
+  `line_contact_supports`. Rodas = componentes `wheel` + peças redondas apoiadas; `rolling_axes` e
+  `rolls_before_tipping` por linha; o sentido mais fraco considera só os sentidos em que o objeto não rola.
+- Limitação: rampa, freio e torque de partida não são calculados.
+
+### Trilha STEAM (`steam_trail.py`)
+- Sessões escolhidas pelas características do projeto: envelope, maior peça, abertura, ângulos reais,
+  círculos (voltas por metro quando há rodas), movimento, tombamento, uniões, acabamento. Sem vocabulário
+  de um objeto específico.
+
+### Guia passo a passo (`step_guide.py`)
+- `validate_guide` / `export_step_guide` (também pelo `workflow.py`): introdução, materiais por tipo,
+  segurança, esquema (obrigatório como aviso em circuitos), passos curtos com imagem, conferência e
+  tarefa da criança, encerramento e fontes. Gera `guia.pdf`, `guia.md`, `guia.json` e `imagens/`.
+- Princípios em `plugin/references/documentacao-passo-a-passo.md`.
+
+### Testes
+`adapters/test_094_generic.py`: carrinho com rodas (tábuas, rodas de 48 segmentos, puxador), caixa de
+tábuas cortada pela madeireira (caderno completo) e lanterna de LED em papelão (guia sem CAD).
+O caderno do carrinho foi gerado e as páginas de corte, anexo e trilha inspecionadas. Correções que vieram
+dessa inspeção: rodas não definem "vão a medir" entre peças; cenários de uso e campos do material
+traduzidos no anexo; pendências "Definir a união" agrupadas; pergunta da trilha quando os dois sentidos
+dão quase a mesma força.
+
 ## Fora desta rodada
 - Geração automática de sarrafos para contatos de topo fino e predefinição de uniões que leve a M3.
 - Alinhamento da trilha à BNCC, faixas etárias e formato por sessão.

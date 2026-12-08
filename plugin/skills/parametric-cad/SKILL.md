@@ -21,13 +21,15 @@ repositório). Documentação: `engine/docs/`.
 ## Modelar
 - mm, origem, eixos e IDs persistentes; uma fonte única (JSON do projeto) para geometria, BOM,
   desenhos e cortes. Painéis livres: woodworking-freeform. Juntas usinadas: woodworking-joinery.
-- Componentes que não são madeira (lastro, pés, ferragens) em `components` com massa, posição e caixa.
+- Componentes que não são madeira (rodas, pés, ferragens, lastro, motor, bateria) em `components`
+  com massa, posição e caixa.
 - STEP reimportado e comparado (contagem, volume, limites); STL é malha; DXF de contorno não é CNC.
 
 ## Operações principais
 `create_project`, `modify_project`, `render_solid`, `export_project`, `export_cut_plan` (com passos de
-corte), `propose_connection_methods`, `review_construction`, `review_technical` (forças críticas ±X/±Y,
-energia potencial e, com `friction`, escorregamento), `run_corrective_plan`,
+corte), `propose_connection_methods`, `review_construction`, `review_technical` (forças críticas ±X/±Y no
+ponto de aplicação de `force_points`, rodas e sentido de rolagem, energia potencial e, com `friction`,
+escorregamento), `run_corrective_plan`,
 `export_builder_documents`, `export_project_package`, `prepare_step_view`.
 
 Scripts de famílias antigas (caixa, biblioteca 0.4, oficina 0.3) continuam em `scripts/` com seus

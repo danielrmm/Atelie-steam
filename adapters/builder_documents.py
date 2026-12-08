@@ -12,7 +12,7 @@ from pypdf.errors import PdfReadError
 from connections import fingerprint
 from project_brief import readiness,compare_revisions,digest
 from print_templates import export_print_templates,drilling_map,require
-from builder_layout import consolidate_pending,cut_steps,tracing_rows,angles_in_project,export_angle_templates,fmt_mm,fmt_dims,plain,technical_sections,MOMENTS,FIELD_PT,STATUS_PT
+from builder_layout import STOCK_WORD, consolidate_pending,cut_steps,cut_method,tracing_rows,angles_in_project,curved_parts,export_angle_templates,fmt_mm,fmt_dims,plain,technical_sections,MOMENTS,FIELD_PT,STATUS_PT
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write_json(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False))
@@ -145,6 +145,8 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
     from corrective_cycle import evidence_context as validate_context
     context=validate_context(evidence_context)
     require(guide_offset_mm is None or (number(guide_offset_mm) and 0<guide_offset_mm<300),'afastamento da régua-guia (mm) inválido')
+    # Peças curvas são traçadas por molde 1:1: entram na seleção de moldes mesmo sem pedido explícito.
+    if template_ids is not None:template_ids=list(template_ids)+[x for x in curved_parts(project) if x not in template_ids]
     registry=None
     if requirements is not None:
         from requirements_registry import review_requirements
@@ -220,17 +222,24 @@ def export_builder_documents(project,brief,book,root,construction=None,technical
       # Corte e traçagem: o iniciante precisa destes passos antes da montagem.
       matplan=json.loads((base/'99-dados/materiais.json').read_text(encoding='utf-8'));sheet=matplan.get('sheet_plan')
       margin=(book.get('cut_settings') or {}).get('margin',5)
-      cuts=cut_steps(sheet,margin,guide_offset_mm)
+      from project_brief import normalize_tools
+      tnorm=normalize_tools(brief['fields'].get('tools',{}).get('value') or []);saws=tnorm['saws']
+      stock=brief['fields'].get('stock',{}).get('value') or [];cut_by='supplier' if stock and all(x['cut_by']=='supplier' for x in stock) else 'self'
+      method=cut_method(saws,cut_by,tnorm['tools']);kinds={x['kind'] for x in stock};word=STOCK_WORD[kinds.pop()] if len(kinds)==1 else ('Chapa' if not kinds else 'Peça bruta');cuts=cut_steps(sheet,margin,guide_offset_mm,method,word)
       if cuts:
-        s += [headings('Como cortar'),'Siga a ordem: cada corte atravessa o retalho inteiro (corte guilhotinado), como no plano de corte. A lâmina passa sempre do lado da sobra, sem invadir a medida marcada. Corte e furação só pelo adulto, com a peça presa nos cavaletes ou na bancada.']
+        intro='Peça à madeireira os cortes abaixo, na ordem; confira as medidas das peças ao receber.' if method=='supplier' else 'Siga a ordem: cada corte atravessa o retalho inteiro (corte guilhotinado), como no plano de corte. A lâmina passa sempre do lado da sobra, sem invadir a medida marcada. Corte e furação só pelo adulto, com a peça presa nos cavaletes ou na bancada.'
+        s += [headings('Lista de cortes para a madeireira' if method=='supplier' else 'Como cortar'),intro]
         s += [x['text'] for x in cuts]
       s += [headings('Folhas de traçagem'),'Medidas de oficina arredondadas a 0,5 mm, a partir da borda esquerda e da base de cada peça, como no perfil das fichas. Marque com lápis e esquadro antes de cortar.']
       from connections import planar_contacts,fit_on_assembly_candidates
-      fits={x['part']:x['pairs'][0] for x in fit_on_assembly_candidates(planar_contacts(project))}
+      curved=set(curved_parts(project))
+      # Só entre painéis planos: peça redonda (roda, disco) não define vão a medir.
+      fits={x['part']:ok[0] for x in fit_on_assembly_candidates(planar_contacts(project)) if x['part'] not in curved for ok in [[q for q in x['pairs'] if not set(q['between'])&curved]] if ok}
       for p in project['parts']:
         t=tracing_rows(p);s.append(('SubX',f"{t['part']} — {t['name']}: bruto {t['blank']} mm"+(' (seção: espessura física no terceiro valor)' if t['section'] else '')))
-        if p['id'] in fits:s.append(f"Cortar depois de montar a caixa: medir o vão real entre {' e '.join(fits[p['id']]['between'])} e ajustar a medida ({fits[p['id']]['axis'].upper()}).")
+        if p['id'] in fits:s.append(f"Cortar depois de montar as peças vizinhas: medir o vão real entre {' e '.join(fits[p['id']]['between'])} e ajustar a medida ({fits[p['id']]['axis'].upper()}).")
         if t['outline']:s.append('Contorno, pontos em sequência (esquerda; base): '+' → '.join(t['outline']))
+        if t['template_note']:s.append(t['template_note'])
         s += t['cutouts']+t['holes']
       angles=angles_in_project(project)
       if angles:s += [headings('Cortes inclinados'),'Ângulos encontrados no projeto: '+', '.join(str(a).replace('.',',')+'°' for a in angles)+'. Use os gabaritos de ângulo (pasta gabaritos) para marcar a peça ou regular a sapata da serra; teste num retalho antes.']

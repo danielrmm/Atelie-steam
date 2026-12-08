@@ -17,7 +17,8 @@ Leia `../../references/regras-comuns.md`.
    alertas face × topo tratados, peças de ajuste marcadas `fit_on_assembly`, espessura medida.
 5. **Documentos renderizados, página a página:** sobreposição de texto, cotas com decimais
    impraticáveis, pendências repetidas, esquemas genéricos que não correspondem à junta, JSON cru,
-   títulos em inglês, tarefas infantis vagas.
+   títulos em inglês, tarefas infantis vagas. Guias passo a passo: passos curtos com imagem do
+   processo, conferência em cada passo, esquema elétrico em circuitos, segurança antes dos passos.
 6. **Classificar achados:** bloqueante, maior, menor, oportunidade. Corrigir, repetir os testes,
    registrar antes/depois. Não declarar aprovação com bloqueante aberto.
 7. **Status** só com evidência: `preliminar`, `verificado geometricamente`, `pendente de ensaio físico`,

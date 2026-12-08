@@ -14,7 +14,8 @@ Valem para todas as skills. Os SKILL.md descrevem o estado atual; o histórico p
   das uniões. Nenhuma delas libera fabricação ou uso. Não atribuir M4–M6 nem certificação.
 
 ## Crianças e família
-- Corte, furação, ferramentas elétricas, cola quente, solventes e ensaios de carga são do adulto.
+- Corte, furação, solda, ferramentas elétricas, cola quente, solventes, tomada e ensaios de carga são
+  do adulto.
 - Tarefas infantis são propostas por tarefa, material e supervisão, nunca obrigatórias, e precisam
   dizer o que exatamente a criança faz (ex.: "medir a altura da janela: 170 mm").
 - Não ensaiar carga com criança. Atividade pedagógica não substitui análise de risco.
@@ -36,6 +37,7 @@ Valem para todas as skills. Os SKILL.md descrevem o estado atual; o histórico p
 ## Entrega
 - Primeiro prévias PNG na conversa, depois PDFs individuais e STEP em arquivo separado; ZIP é
   complemento (`entrega-ipad.md`).
+- Documentação passo a passo (qualquer tipo de projeto): `documentacao-passo-a-passo.md`.
 - Português do Brasil, milímetros e SI. Cotas de oficina arredondadas a 0,5 mm; decimais completos só
   em dados computacionais.
 - Dados pessoais e projetos do usuário ficam fora do repositório público.

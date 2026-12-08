@@ -41,7 +41,7 @@ class Stability(unittest.TestCase):
     def test_friction(self):
         push=[dict(id='EMP',kind='foreseeable_misuse',basis='teste',forces=[dict(part='P12',point_mm=[396,115,1006],force_N=[0,-50,0],basis='teste')])]
         s=stab(self.p,SELF+push,dict(mu=0.3,basis='compensado sobre piso cerâmico, hipótese'));c=s['cases'][1]
-        self.assertFalse(c['slides']);self.assertFalse(c['sliding_not_checked']);self.assertIn(s['sliding']['first_event']['-Y'],('tomba','escorrega'))
+        self.assertFalse(c['slides']);self.assertFalse(c['sliding_not_checked']);self.assertIn(s['sliding']['first_event']['-Y / topo'],('tomba','escorrega'))
         s2=stab(self.p,SELF+push,dict(mu=0.1,basis='piso encerado, hipótese'));self.assertTrue(s2['cases'][1]['slides'])
         self.assertRaises(ValueError,stab,self.p,SELF,dict(mu=0,basis='x'))
 

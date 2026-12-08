@@ -114,3 +114,14 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 ## 0.9.4 — fase D (trilha STEAM)
 - `trilha-da-crianca.pdf` gerado com `family=true`: sessões com objetivo, pergunta, materiais, atividade,
   segurança, registro e dados reais do projeto; experimento de tombamento com maquete. 3 testes novos.
+
+## 0.9.4 — fase E (generalização: qualquer tipo de projeto)
+- Correção de sobreajuste à casa de boneca: curvas poligonais não geram gabaritos de ângulo; peças curvas
+  vão para moldes 1:1; passos de corte conforme a serra declarada ou lista para a madeireira.
+- Brief com `stock` (chapa, tábua, sarrafo, outro; quem corta); `sheet` continua válido.
+- Estabilidade: pontos de aplicação (`force_points`), apoio em linha/ponto, rodas detectadas e sentido de
+  rolagem marcado; ponto mais fraco por ponto e sentido.
+- Trilha da criança montada pelas características do projeto (círculos, rodas, aberturas, ângulos).
+- `step_guide.py`: guia passo a passo para projetos sem CAD de peças (circuito, costura, papelão, reparo),
+  com PDF, Markdown e imagens; recusa tarefa de adulto atribuída à criança. Skills reescritas para o
+  caminho ideia → execução. 20 testes em `adapters/test_094_generic.py`.
