@@ -6,7 +6,12 @@ do plugin pelos agentes ficam em `plugin/references/regras-comuns.md` e nos SKIL
 ## Produto
 - O plugin é agnóstico de host: Claude, ChatGPT ou outro assistente com Python. A oficina web é
   visualização complementar, não condição para projetar.
-- Priorizar marcenaria até 1.0; mecânica preservada, sem novas funções. Priorizar iPad na entrega,
+- Objetivo: levar uma ideia do usuário até a execução em qualquer área (marcenaria, circuitos de baixa
+  tensão, casa, oficina, artesanato). Marcenaria tem motor CAD; as demais áreas usam guia passo a passo e
+  conferências próprias, acrescentadas só quando a avaliação mostrar necessidade.
+- Evitar sobreajuste: nenhuma regra, texto ou teste pode depender de um objeto específico. Mudanças vêm de
+  falhas que se repetem no banco de avaliação (`docs/avaliacao/`), conferidas com ideias novas.
+- Mecânica preservada, sem novas funções. Priorizar iPad na entrega,
   custo adicional zero e tecnologias gratuitas/open source.
 - Público-alvo da documentação: adulto iniciante construindo com criança. O caderno precisa ensinar a
   cortar, traçar e montar com as ferramentas declaradas; o anexo técnico registra a engenharia.

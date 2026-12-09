@@ -75,3 +75,14 @@ STEAM. Ver `docs/atualizacao-0.9.4.md`.
 
 Próximo (0.9.5): sarrafos gerados automaticamente para contatos de topo fino e predefinição de uniões até M3;
 trilha STEAM com referência curricular e avaliação do autor; teste do caderno com um iniciante e no iPad.
+
+## Reorientação (dez/2026) — qualquer projeto, da ideia à execução
+O plugin deixa de priorizar só marcenaria. A ordem passa a ser: validar e corrigir a elaboração antes de
+novas funções, com referências externas para não sobreajustar.
+- 0.9.5: prioridade atualizada no AGENTS.md; integração do branch 0.9.4.
+- 0.9.6: banco de avaliação da elaboração — ideias variadas conduzidas por assistente sem contexto, só com
+  as skills, e pontuadas por avaliador independente (`docs/avaliacao/`).
+- 0.9.7: correção das falhas recorrentes; nova rodada com as mesmas ideias e duas inéditas.
+- 0.9.8: comparação com projetos publicados e construídos por terceiros (Instructables, Manual Maker).
+- Depois: projeto real, diário de execução e cálculos por área conforme o uso pedir. Os itens 0.9.5
+  anteriores (sarrafos automáticos, BNCC, iPad) entram quando a avaliação os indicar.
