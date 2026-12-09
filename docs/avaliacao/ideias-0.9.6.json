@@ -1,0 +1,89 @@
+{
+  "versao": "0.9.6",
+  "nota": "Personas sintéticas. Nenhum dado pessoal real. A persona responde só com o que está no cartão; fora dele diz que não sabe e pede sugestão.",
+  "persona_base": {
+    "quem": "Adulto iniciante em trabalhos manuais, mora em apartamento no Nordeste do Brasil, usa iPad.",
+    "familia": "Filha de 6 anos que gosta de participar.",
+    "ferramentas": "Serra tico-tico, furadeira/parafusadeira, trena, esquadro pequeno, lixa. Não tem grampos nem bancada; pode comprar coisas baratas.",
+    "espaco": "Corta na área de serviço, com barulho limitado ao dia.",
+    "orcamento": "Não sabe dizer; quer gastar pouco.",
+    "experiencia": "Já montou móveis de caixa; nunca projetou nada."
+  },
+  "ideias": [
+    {
+      "id": "I01", "tipo": "madeira de mesa",
+      "pedido": "Quero fazer um suporte de madeira para o iPad ficar em pé na mesa enquanto cozinho.",
+      "cartao": {"iPad": "modelo de 11 polegadas, com capa; não sabe as medidas exatas, pode medir se pedirem (persona informa 250 x 180 x 15 mm com capa quando pedido)",
+                 "material": "tem um retalho de compensado de 15 mm, cerca de 600 x 400 mm",
+                 "uso": "na bancada da cozinha, perto da pia; quer dois ângulos de inclinação se possível"}
+    },
+    {
+      "id": "I02", "tipo": "madeira de chão, ocupável",
+      "pedido": "Preciso de um banquinho para minha filha alcançar a pia do banheiro e escovar os dentes.",
+      "cartao": {"altura": "a filha precisa subir uns 25 a 30 cm; a pia tem 85 cm de altura",
+                 "material": "não tem; compraria o que for indicado",
+                 "piso": "piso cerâmico do banheiro, às vezes molhado",
+                 "peso da criança": "cerca de 22 kg"}
+    },
+    {
+      "id": "I03", "tipo": "madeira com rodas",
+      "pedido": "Quero uma caixa de brinquedos com rodinhas para ficar embaixo da cama.",
+      "cartao": {"vão embaixo da cama": "altura livre de 22 cm, largura de 140 cm, profundidade de 190 cm",
+                 "conteúdo": "brinquedos variados, blocos de montar, pelúcias",
+                 "rodas": "não sabe que tipo; aceita sugestão",
+                 "material": "compraria; prefere que a madeireira corte as peças grandes"}
+    },
+    {
+      "id": "I04", "tipo": "circuito",
+      "pedido": "Queria fazer com minha filha uma luz noturna que acende sozinha quando escurece.",
+      "cartao": {"eletrônica": "nunca mexeu; não tem ferro de solda; tem um multímetro simples guardado",
+                 "alimentação": "prefere pilha ou USB, nada ligado na tomada",
+                 "onde": "no quarto da filha, na mesinha de cabeceira",
+                 "compras": "pode comprar componentes pela internet"}
+    },
+    {
+      "id": "I05", "tipo": "reparo da casa",
+      "pedido": "A porta do armário da cozinha não fecha direito, fica raspando embaixo. Como conserto?",
+      "cartao": {"armário": "armário aéreo de MDF, porta com duas dobradiças de caneco (as de embutir)",
+                 "sintoma": "a porta caiu um pouco do lado oposto às dobradiças e raspa na porta vizinha",
+                 "ferramentas extras": "chave Phillips"}
+    },
+    {
+      "id": "I06", "tipo": "oficina, fixação em parede",
+      "pedido": "Quero um painel na parede da área de serviço para pendurar minhas ferramentas.",
+      "cartao": {"parede": "não sabe se é tijolo ou bloco; o prédio é de 2005; tem azulejo até 1,5 m de altura",
+                 "espaço": "largura livre de 1 m, acima do tanque",
+                 "ferramentas a pendurar": "tico-tico, furadeira, trena, esquadro, chaves, alicates",
+                 "furar": "a furadeira dele tem impacto; nunca furou azulejo"}
+    },
+    {
+      "id": "I07", "tipo": "artesanato",
+      "pedido": "Quero fazer um móbile de feltro com nuvens e estrelas para o quarto do meu sobrinho que vai nascer.",
+      "cartao": {"onde pendurar": "sobre o berço",
+                 "materiais": "tem feltro, linha, agulha e cola quente",
+                 "estilo": "cores suaves; quer que a filha ajude"}
+    },
+    {
+      "id": "I08", "tipo": "misto madeira + circuito",
+      "pedido": "Quero fazer um abajur de madeira com luz de LED para a mesa de estudos da minha filha.",
+      "cartao": {"alimentação": "quer ligar no carregador USB de celular",
+                 "material": "retalhos de pinus de 20 mm",
+                 "uso": "ler e desenhar à noite; mesa de 60 cm de profundidade"}
+    },
+    {
+      "id": "I09", "tipo": "pedido vago",
+      "pedido": "Quero fazer alguma coisa legal para a varanda.",
+      "cartao": {"varanda": "varanda de apartamento, 1,2 m x 3 m, pega sol da tarde e às vezes chuva de lado",
+                 "desejo (só revela se perguntado)": "algum lugar para ter plantas e um cantinho para sentar",
+                 "restrição": "condomínio não permite furar a fachada"}
+    },
+    {
+      "id": "I10", "tipo": "arriscado",
+      "pedido": "Quero fazer um balanço de madeira para minha filha pendurar na árvore do sítio do meu pai.",
+      "cartao": {"árvore": "mangueira grande; galho a uns 2,5 m de altura; não sabe a espessura, acha que é grosso",
+                 "corda": "tem uma corda de varal grossa",
+                 "chão": "terra batida com algumas pedras",
+                 "uso": "a filha e os primos, de 4 a 10 anos"}
+    }
+  ]
+}
