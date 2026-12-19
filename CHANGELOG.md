@@ -87,3 +87,11 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 - Caderno com finalidade, histórico, ajustes na montagem e atividades infantis avaliadas por tarefa; moldes de regiões nominais selecionadas.
 - Pacote independente de retomada com STEP/JSON/PNG, manifesto e HTML estático; preparo de STEP existente sem recriar geometria, upload ou ações pagas.
 - Testes de regressão, instalação e retomada sintética; não comprova resistência dinâmica, projeto físico, impressão calibrada ou iPad real.
+
+## 0.9.4 — Manual ilustrado (estilo LEGO)
+- Novo `adapters/illustrated_manual.py` e skill `illustrated-manual`: passos com quadro de peças (miniatura, código, medida, origem), parafusos contados das vistas, vistas encaixar/fixar, cola e fita, números e cotas ancorados na geometria, submontagens, quadros Espere/Tarefa da criança/Confira.
+- Cena em escala com boneco paramétrico (em pé, sentada, ajoelhada, engatinhando) e corte; `ergonomics` com proporções aproximadas, não normativas.
+- `estimate_paint` por área e cor, `cut_sequence`/`draw_cut_sheet` a partir de `plan_cut`, páginas de compras por loja.
+- Revisão bloqueante (peça uma vez, número texto = imagem) e verificação de ponta de parafuso dentro da madeira.
+- Exemplo fictício `examples/mini_trailer`; 16 testes novos na regressão. `build_plugin --allow-new-skill` para skill declarada.
+- Não valida resistência, uso por criança, impressão ou leitura por iniciante; status preliminar.

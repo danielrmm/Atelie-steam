@@ -9,7 +9,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def build(base_plugin,output,version):
+def build(base_plugin,output,version,allow_new_skills=()):
     base_plugin=Path(base_plugin).resolve();output=Path(output).resolve()
     if output.is_relative_to(base_plugin):raise ValueError('arquivo deve ficar fora do plugin de origem')
     manifest=json.loads((base_plugin/'plugin.json').read_text())
@@ -42,7 +42,8 @@ def build(base_plugin,output,version):
         if new!=expected:raise ValueError('mudança não autorizada nos metadados')
         before={p.relative_to(base_plugin).as_posix() for p in (base_plugin/'skills').glob('*/SKILL.md')}
         after={p.relative_to(stage).as_posix() for p in (stage/'skills').glob('*/SKILL.md')}
-        if before!=after:raise ValueError('conjunto de skills alterado')
+        allowed={f'skills/{n}/SKILL.md' for n in allow_new_skills}
+        if not before<=after or after-before!=allowed:raise ValueError('conjunto de skills alterado')
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(stage.rglob('*')):
                 if path.is_file():archive.write(path,path.relative_to(stage))
@@ -51,4 +52,5 @@ def build(base_plugin,output,version):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--base-plugin',required=True);parser.add_argument('--output',required=True);parser.add_argument('--version',required=True)
-    a=parser.parse_args();print(json.dumps(build(a.base_plugin,a.output,a.version),ensure_ascii=False))
+    parser.add_argument('--allow-new-skill',action='append',default=[],help='nome de skill nova declarada nesta versão')
+    a=parser.parse_args();print(json.dumps(build(a.base_plugin,a.output,a.version,a.allow_new_skill),ensure_ascii=False))

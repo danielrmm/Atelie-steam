@@ -66,3 +66,6 @@ Revisão nativa de duas revisões consecutivas, com base de cargas preservada, v
 
 ### 0.9.2
 Continuidade e consulta conforme docs/atualizacao-0.9.2.md. Manter como pendências de aceitação o uso no iPad físico, avaliação por iniciante/marceneiro e ensaios apropriados. Biblioteca de métodos dinâmicos/torção e dimensionamento construtivo além do domínio atual continuam dependentes de método e evidência específicos; não declarar 1.0 pela quantidade de testes.
+
+### 0.9.4
+Manual ilustrado de compra e montagem conforme docs/manual-ilustrado-0.9.4.md. Pendências: avaliação do manual impresso por iniciante com criança, integração opcional ao `workflow.py`, animação encaixar/fixar gerada pelo módulo e cálculo de fixação além da verificação geométrica.
