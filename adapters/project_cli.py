@@ -134,6 +134,12 @@ def dispatch(req, root):
     if op=='run_corrective_plan':
         from corrective_runner import run_corrective_plan
         return run_corrective_plan(**args)
+    if op in ('review_illustrated_manual','estimate_paint','cut_sequence','ergonomics'):
+        import illustrated_manual as m
+        return getattr(m,op)(**args)
+    if op in ('export_illustrated_manual','export_scene'):
+        import illustrated_manual as m
+        return getattr(m,op)(root=root,**args)
     if op=='export_project_package':
         from project_continuity import export_project_package
         return export_project_package(root=root,**args)

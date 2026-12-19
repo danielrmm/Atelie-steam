@@ -76,3 +76,6 @@ Exportar documentos com requirements, selecionar moldes e regiões úteis; o pac
 
 ## Prioridade 0.9.3 — entrega direta no iPad
 Leia `../../references/entrega-ipad.md`. Apresente primeiro prévias PNG diretamente na conversa, PDFs individuais e STEP original em link separado. ZIP é complemento para arquivamento e compartilhamento; nunca pré-requisito para consultar, revisar ou acessar o STEP. Se só houver ZIP, extraia os produtos relevantes e entregue-os individualmente. Não pedir ao usuário do iPad para descompactar quando o agente pode disponibilizar os arquivos. HTML com dependências ou links relativos não substitui essa entrega direta. Não prometer STEP interativo na conversa ou modelo já carregado no site sem teste específico.
+
+## Manual ilustrado 0.9.4
+Quando a entrega for para comprar, levar à madeireira e montar com criança, use a skill `illustrated-manual` depois do CAD e da sequência definidos. Um passo por página, peças com origem, números do texto iguais aos da imagem, tarefa da criança em todos os passos. Gere a cena em escala com a estatura real e compare as alturas antes de afirmar como a criança usa. Regenere o manual a cada revisão do CAD.

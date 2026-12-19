@@ -38,3 +38,6 @@ Consulte catálogo comercial e fontes técnicas, meça espessura e considere fol
 
 ## Prioridade 0.9.1d — documentação de construção em duas camadas
 Para projeto detalhado use `workflow.py` com `export_builder_documents`, conforme `docs/documentacao-0.9.1d.md`. Reutilize o caderno integrado e gere caderno do construtor, anexo técnico, mapa de furação e moldes A4 selecionados. Não invente dimensões, confirmação, preços, tempo, ferramentas, inspeções ou fixações. Revalide entradas de construção e triagem, mostre bloqueios e ações específicas; M2/M3 não liberam fabricação. Imprimir moldes a 100%, verificar 100 mm horizontal e 50 mm vertical fisicamente; distinguir perfil de seção de bruto, face A espelhada, furação lateral em XYZ. Criança somente em atividades seguras sem ferramentas, com adulto; sem tarefas obrigatórias. Custos/tempos parciais com base declarada. Preservar histórico e dados privados no Drive; no GitHub apenas código e testes.
+
+## Manual ilustrado 0.9.4
+Linha de parafusos no meio do sarrafo de apoio; marcas "a X mm das pontas" maiores que o recuo das peças. Uniões que podem mudar (base, rodas) só com parafuso. Proteja com fita as faixas de cola antes de pintar por dentro. Chame sarrafo de sarrafo (não "cantoneira"). Ordem de cortes numerada a partir de `plan_cut`/`cut_sequence` para a madeireira.

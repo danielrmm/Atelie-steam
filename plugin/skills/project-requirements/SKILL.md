@@ -28,3 +28,6 @@ Antes de finalizar fabricação, execute `review_technical` via `workflow.py` na
 ## Prioridade 0.9.2 — registro e modos de uso
 Consultar `../parametric-cad/engine/docs/atualizacao-0.9.2.md`. Manter requirements.json versionado com IDs, origem, estado, texto e vínculos aos valores do brief. Relê-lo a cada revisão e preservar sua ancestralidade com previous_requirements. Mudança/retirada de requisito do usuário exige sua decisão registrada; não substituir o registro anterior por uma nova lista. Retomar a partir dos arquivos, sem prometer memória automática.
 Separar classe dimensional, usuário dentro/fora, mobilidade e suporte do peso. No modo foot_propelled confirmado, usuário dentro com pés no chão pode ter occupiable=true e human_load=false, sem piso/assento e sem ancoragem fixa. Isso não dispensa carga incidental, mau uso, ergonomia e análise específica. Não usar hipótese para inventar medida, ferramenta ou confirmação real.
+
+## Manual ilustrado 0.9.4
+Registre a estatura real da criança, a postura de uso (em pé, sentada, ajoelhada) e se a base precisa ser trocável no futuro (rodas). Peça a espessura medida da chapa e as ferramentas que a pessoa já tem, para separar compras essenciais, ferramentas e opcionais por loja.

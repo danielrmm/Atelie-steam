@@ -74,3 +74,6 @@ Oferecer PNG independente e HTML com prévia embutida sem JS e importação manu
 
 ## Prioridade 0.9.3 — entrega direta no iPad
 Leia `../../references/entrega-ipad.md`. Apresente primeiro prévias PNG diretamente na conversa, PDFs individuais e STEP original em link separado. ZIP é complemento para arquivamento e compartilhamento; nunca pré-requisito para consultar, revisar ou acessar o STEP. Se só houver ZIP, extraia os produtos relevantes e entregue-os individualmente. Não pedir ao usuário do iPad para descompactar quando o agente pode disponibilizar os arquivos. HTML com dependências ou links relativos não substitui essa entrega direta. Não prometer STEP interativo na conversa ou modelo já carregado no site sem teste específico.
+
+## Manual ilustrado 0.9.4
+Para montagem por iniciante prefira o padrão de `../illustrated-manual/SKILL.md`: vistas encaixar (peça afastada, seta, cola em amarelo) e fixar (parafusos em vermelho), etiquetas código·medida e cotas cinza discretas só do que se mede no passo. Resolva colisão de etiquetas com deslocamento e linha de chamada; números ancorados na geometria, nunca soltos.
